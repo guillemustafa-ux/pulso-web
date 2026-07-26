@@ -26,3 +26,7 @@ dist-ssr
 .vercel
 .env*
 .llave-muro.txt
+
+# bitacora-build (borradores locales, no publicar en el repo)
+borradores/
+.bitacora-estado.json

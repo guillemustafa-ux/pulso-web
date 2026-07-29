@@ -1,4 +1,4 @@
-/* Base — reset mínimo, tipografía y layout responsive */
+/* Base v3 — reset mínimo, tipografía, foco y layout del taller nocturno */
 * {
   box-sizing: border-box;
 }
@@ -9,29 +9,52 @@ html {
 
 body {
   margin: 0;
-  background: var(--papel);
-  color: var(--tinta);
-  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  background: var(--carbon);
+  color: var(--hueso);
+  font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
   font-size: 17px;
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
 h1,
 h2,
 h3 {
+  /* jerarquía por tamaño y aire, nunca por bold */
   font-family: 'Bricolage Grotesque', 'Segoe UI Semibold', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 500;
   margin: 0;
 }
 
 a {
-  color: inherit;
+  color: var(--ember);
+  text-decoration: none;
 }
 
-/* el cursor es una aguja: el mouse cose la gran tela (solo puntero fino) */
+a:hover {
+  color: var(--ember-claro);
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--carbon);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* el cursor es un estilete de luz: punta ember, mango hueso (solo puntero fino) */
 @media (pointer: fine) {
   body {
     cursor:
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><line x1='3' y1='3' x2='19' y2='19' stroke='%23221A12' stroke-width='2.5' stroke-linecap='round'/><circle cx='21' cy='21' r='2.6' fill='none' stroke='%23221A12' stroke-width='1.8'/><path d='M23 23Q27 25 25.5 27.5' fill='none' stroke='%23FF5B35' stroke-width='1.6' stroke-linecap='round'/></svg>")
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><line x1='10' y1='10' x2='24' y2='24' stroke='%23F3ECDD' stroke-width='3' stroke-linecap='round'/><line x1='3' y1='3' x2='11' y2='11' stroke='%23FF5B35' stroke-width='2.6' stroke-linecap='round'/><circle cx='3.2' cy='3.2' r='1.6' fill='%23FF5B35'/></svg>")
         3 3,
       auto;
   }
@@ -42,63 +65,41 @@ a {
   }
 }
 
-img {
-  max-width: 100%;
-  display: block;
-}
-
-/* la gran tela: trama tejida (hilos vertical/horizontal) + grano de la identidad */
-.grain {
-  background-image:
-    repeating-linear-gradient(0deg, rgba(34, 26, 18, 0.03) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(90deg, rgba(34, 26, 18, 0.03) 0 1px, transparent 1px 4px),
-    radial-gradient(rgba(34, 26, 18, 0.05) 1px, transparent 1px),
-    radial-gradient(rgba(34, 26, 18, 0.04) 1px, transparent 1px);
-  background-size:
-    4px 4px,
-    4px 4px,
-    3px 3px,
-    5px 5px;
-  background-position:
-    0 0,
-    0 0,
-    0 0,
-    2px 2px;
-}
-
 .wrap {
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: clamp(24px, 5vw, 56px) clamp(20px, 5vw, 64px) clamp(48px, 7vw, 80px);
+  padding: 0 clamp(20px, 4vw, 32px);
 }
 
 main {
-  margin-top: clamp(48px, 7vw, 72px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(80px, 12vw, 130px);
+  padding-bottom: clamp(80px, 12vw, 140px);
 }
 
 section {
-  margin-bottom: clamp(48px, 7vw, 72px);
-  scroll-margin-top: 24px;
-}
-
-h2.section-title {
-  font-size: clamp(18px, 2.5vw, 22px);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin: 0 0 18px;
-  padding-top: 4px;
-  font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
-}
-
-h2.section-title::before {
-  content: '// ';
-  color: var(--ember);
+  scroll-margin-top: 90px;
 }
 
 .meta-mono {
   font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
-  font-size: 15px;
-  color: var(--tinta);
-  opacity: 0.65;
+  font-size: 12px;
+  color: var(--ceniza);
+}
+
+/* Reduced motion: el taller se queda quieto pero entero — todo visible, nada girando.
+   (Los guards de JS apagan tilt/parallax/chispas; esto apaga lo que anima el CSS.) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

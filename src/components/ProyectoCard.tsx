@@ -1,53 +1,90 @@
+import { useRef, useState } from 'react';
 import type { Proyecto } from '../content/proyectos';
-import Latido from './Latido';
-import Alfiler from './Alfiler';
-import Broche from './Broche';
+import Lightbox from './Lightbox';
+import { useReducedMotion } from '../lib/useReducedMotion';
 
-const COLOR_BROCHE: Record<string, string> = {
-  mostaza: '#FF5B35', // broche ember sobre tela mostaza
-  verde: '#F2B705', // broche mostaza sobre tela verde
+// Anatomía v3: imagen revelada en "tinta del taller" (la original a color solo
+// en el lightbox), kicker + estado, título, badge/lockup, chips, link honesto.
+const ESTADOS: Record<
+  Proyecto['estado'],
+  { texto: string; clase: string; dot: boolean }
+> = {
+  live: { texto: 'live', clase: 'estado-live', dot: true },
+  'en construcción': { texto: 'en obra', clase: 'estado-obra', dot: true },
+  privado: { texto: 'privado', clase: 'estado-privado', dot: false },
+  código: { texto: '</> código', clase: 'estado-codigo', dot: false },
 };
 
 export default function ProyectoCard({ proyecto }: { proyecto: Proyecto }) {
-  const esMuestra = Boolean(proyecto.retazo);
+  const [lightbox, setLightbox] = useState(false);
+  const cardRef = useRef<HTMLElement>(null);
+  const rm = useReducedMotion();
+  const estado = ESTADOS[proyecto.estado];
+
   const clases = [
     'proyecto-card',
     'reveal',
-    esMuestra ? `retazo retazo-${proyecto.retazo}` : 'terminado',
-    proyecto.tinte ? `tinte-${proyecto.tinte}` : '',
+    proyecto.estado === 'en construcción' ? 'en-obra' : '',
+    proyecto.estado === 'privado' ? 'apagada' : '',
   ]
     .filter(Boolean)
     .join(' ');
 
+  // Tilt 3D: la tarjeta se inclina siguiendo el cursor (solo puntero fino).
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (rm || e.pointerType !== 'mouse') return;
+    const card = cardRef.current;
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+    card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+  };
+
+  const onPointerLeave = () => {
+    if (cardRef.current) cardRef.current.style.transform = '';
+  };
+
   return (
-    <article className={clases}>
-      {esMuestra ? <Broche color={COLOR_BROCHE[proyecto.retazo!]} /> : <Alfiler />}
-
-      {proyecto.esPulsoDeX ? (
-        <div className="lockup">
-          <span className="marca">PULSO</span>
-          <span className="dot">·</span>
-          <span className="hija">{proyecto.esPulsoDeX}</span>
-        </div>
-      ) : (
-        <h3>{proyecto.nombre}</h3>
+    <article
+      ref={cardRef}
+      className={clases}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+    >
+      {proyecto.imagen && (
+        <button
+          type="button"
+          className="card-img"
+          onClick={() => setLightbox(true)}
+          aria-label={`ver ${proyecto.nombre} en color`}
+        >
+          <div
+            className="card-img-tinta"
+            role="img"
+            aria-label={proyecto.nombre}
+            style={{ backgroundImage: `url('${proyecto.imagen}')` }}
+          />
+        </button>
       )}
 
-      {proyecto.esPulsoDeX && (
-        <span className="pill">
-          <Latido strokeWidth={14} className="mini-pulse" />
-          {proyecto.nombre}
+      <div className="card-cab">
+        <span className="card-kicker">{proyecto.kicker}</span>
+        <span className={`estado ${estado.clase}`}>
+          {estado.dot && <span className="estado-dot" aria-hidden="true" />}
+          {estado.texto}
         </span>
-      )}
+      </div>
 
-      {proyecto.nacioEnPulso && (
-        <div>
-          <span className="pill">nació en pulso</span>
-          <div className="founder-strip" />
-        </div>
-      )}
+      <div className="card-cuerpo">
+        <h3 className="card-titulo">{proyecto.nombre}</h3>
 
-      <p className="descripcion">{proyecto.descripcion}</p>
+        {proyecto.nacioEnPulso && <span className="badge-nacio">nació en pulso</span>}
+
+        {proyecto.esPulsoDeX && <span className="lockup">PULSO · de {proyecto.esPulsoDeX}</span>}
+
+        <p className="descripcion">{proyecto.descripcion}</p>
+      </div>
 
       {proyecto.detalles && (
         <div className="chips">
@@ -59,19 +96,20 @@ export default function ProyectoCard({ proyecto }: { proyecto: Proyecto }) {
         </div>
       )}
 
-      {proyecto.url ? (
-        <a className="link-vivo" href={proyecto.url} target="_blank" rel="noopener noreferrer">
+      {proyecto.url && (
+        <a className="card-link" href={proyecto.url} target="_blank" rel="noopener noreferrer">
           {proyecto.url.includes('github.com') ? 'ver el código →' : 'probar en vivo →'}
         </a>
-      ) : null}
+      )}
 
-      {proyecto.estado === 'live' ? (
-        <span className="estado-live">
-          <span className="dot" />
-          live
-        </span>
-      ) : (
-        <span className="tag-costura">{proyecto.estado}</span>
+      {proyecto.footNote && <span className="card-foot">{proyecto.footNote}</span>}
+
+      {lightbox && proyecto.imagen && (
+        <Lightbox
+          src={proyecto.imagen}
+          alt={`${proyecto.nombre} — captura original`}
+          onCerrar={() => setLightbox(false)}
+        />
       )}
     </article>
   );

@@ -5,13 +5,14 @@ import Proyectos from './components/Proyectos';
 import Bitacora from './components/Bitacora';
 import Muro from './components/Muro';
 import Footer from './components/Footer';
+import UniversoFondo from './components/UniversoFondo';
+import NavSuperior from './components/NavSuperior';
 import AgujaCursor from './components/AgujaCursor';
 import LienzoModal from './components/LienzoModal';
 import { PincelProvider } from './lib/pincel';
 
 export default function App() {
-  // apariciones/desapariciones al scrollear: .reveal gana .visible al entrar
-  // al viewport y la pierde al salir
+  // reveal al scrollear, one-shot: la sección aparece al entrar al viewport y se queda
   useEffect(() => {
     const elementos = document.querySelectorAll('.reveal');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -20,19 +21,32 @@ export default function App() {
     }
     const observer = new IntersectionObserver(
       (entries) =>
-        entries.forEach((e) => e.target.classList.toggle('visible', e.isIntersecting)),
-      { threshold: 0.12 },
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.1 },
     );
-    elementos.forEach((el) => observer.observe(el));
+    elementos.forEach((el) => {
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.88) {
+        observer.observe(el);
+      } else {
+        el.classList.add('visible');
+      }
+    });
     return () => observer.disconnect();
   }, []);
 
   return (
     <PincelProvider>
+      <UniversoFondo />
+      <NavSuperior />
       <AgujaCursor />
       <LienzoModal />
+      <Hero />
       <div className="wrap">
-        <Hero />
         <main>
           <Manifiesto />
           <Proyectos />

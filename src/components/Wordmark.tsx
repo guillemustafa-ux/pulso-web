@@ -1,10 +1,12 @@
 import Latido from './Latido';
 
-export default function Wordmark({ animado = false }: { animado?: boolean }) {
+// El wordmark 3D: "pulso" extruido en tonos brasa, con el latido clavado
+// sobre las letras "ul" (regla dura: left 24.5% / top 24% / width 55%).
+export default function Wordmark() {
   return (
-    <div className="wordmark">
-      <span>pulso</span>
-      <Latido className="pulse-overlay" animado={animado} />
-    </div>
+    <>
+      <div className="wordmark-texto">pulso</div>
+      <Latido className="pulse-overlay" conRayito />
+    </>
   );
 }

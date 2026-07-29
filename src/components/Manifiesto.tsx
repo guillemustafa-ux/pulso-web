@@ -1,14 +1,15 @@
+import SeccionHeader from './SeccionHeader';
+
 // Manifiesto — texto literal de pulso-marca/VOZ.md §1 (v2.1 del 17/07), cero reescritura
 export default function Manifiesto() {
   return (
-    <section id="manifiesto">
-      <h2 className="section-title">Manifiesto</h2>
-      <div className="manifiesto reveal">
-        <p>
-          Pulso: un taller con la puerta abierta. Comparto mis proyectos como están en este
-          momento — mientras se rompen, mientras los arreglo, mientras arrancan por primera
-          vez.
-        </p>
+    <section id="manifiesto" className="manifiesto reveal">
+      <SeccionHeader numero="01" nombre="manifiesto" />
+      <p className="manifiesto-lead">
+        Pulso: un taller con la puerta abierta. Comparto mis proyectos como están en este
+        momento — mientras se rompen, mientras los arreglo, mientras arrancan por primera vez.
+      </p>
+      <div className="manifiesto-cuerpo">
         <p>
           Acá vas a ver todo lo que ando construyendo: un exchange que todavía no es exchange, un
           bot que manda alertas a las seis de la mañana, un sistema pensado para servirle a otra
@@ -24,8 +25,8 @@ export default function Manifiesto() {
           va construyendo. Ahora sí — con tu devo, tu comentario, tu opinión, tu huella. Ahí es
           donde se completa el ciclo.
         </p>
-        <div className="meta-mono">día uno 14/07 · manifiesto v2.1 17/07 · pulso</div>
       </div>
+      <div className="meta-mono">día uno 14/07 · manifiesto v2.1 17/07 · pulso</div>
     </section>
   );
 }

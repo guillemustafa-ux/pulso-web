@@ -1,13 +1,15 @@
-/* Tokens de identidad PULSO — fuente: pulso-marca/design/identidad-visual-pulso.html */
+/* Tokens v3 «taller nocturno» — fuente: handoff design_handoff_pulso_taller_nocturno
+   (ADDENDUM v3 FINAL). El taller quedó a oscuras y se sigue trabajando: brasa, no neón. */
 :root {
-  --papel: #f3ecdd;
-  --tinta: #221a12;
-  --oscuro: #211911;
-  --crema: #f3ecdd;
-  --ember: #ff5b35;
-  --mostaza: #f2b705;
-  --exchange: #1ecbc0;
-  --verde: #8bc061; /* retazo verde claro — junto a ember y mostaza, los colores de "lo que se está haciendo" */
-  --ocre: #e09a4a; /* naranja/ocre — tinte de tela para tarjetas terminadas, pedido de Guille 16/07 */
-  --borde: rgba(34, 26, 18, 0.16);
+  --carbon: #191410; /* fondo — negro CÁLIDO, nunca azulado */
+  --placa: #241c13; /* superficies: tarjetas, paneles */
+  --linea: #3a3022; /* bordes, grilla, reglas */
+  --hueso: #f3ecdd; /* texto principal — el viejo papel ahora es la luz */
+  --ceniza: #a8998a; /* texto secundario, metadatos */
+  --ember: #ff5b35; /* la firma — latido, foco, estados vivos. Línea y punto, jamás área */
+  --ember-claro: #ff8a5c; /* hover de links */
+  --rayito: #ff2412; /* el pulso que viaja por el latido */
+  --mostaza: #f2b705; /* acento "en obra" */
+  --verde: #8bc061; /* dot live */
+  --turquesa: #1ecbc0; /* RESERVADO: solo filete bajo "nació en pulso" */
 }

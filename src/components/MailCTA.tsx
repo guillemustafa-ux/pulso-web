@@ -33,15 +33,15 @@ export default function MailCTA() {
 
   return (
     <form className="mail-cta" onSubmit={enviar}>
-      <label htmlFor="mail-cta-input">
-        ¿Querés que te avise cuando salga algo nuevo? Dejá tu mail.
+      <label className="mail-cta-titulo" htmlFor="mail-cta-input">
+        Dejame tu mail y te comparto mis proyectos antes que nadie.
       </label>
       <div className="mail-cta-fila">
         <input
           id="mail-cta-input"
           type="email"
           required
-          placeholder="tu mail"
+          placeholder="tu@mail.com"
           value={mail}
           onChange={(e) => setMail(e.target.value)}
         />

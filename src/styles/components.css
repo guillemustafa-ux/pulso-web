@@ -496,11 +496,6 @@ header.hero {
     raybeat 3.7s ease-in-out 0.9s infinite;
 }
 
-/* variante simple (footer, latidos perdidos): trazo quieto con glow */
-.latido-simple path {
-  animation: beatglow 1.8s ease-in-out infinite;
-}
-
 .hero-bio {
   margin: 0;
   max-width: 46ch;
@@ -1249,6 +1244,8 @@ footer.cierre {
 }
 
 .mail-cta-titulo {
+  font-family: 'Bricolage Grotesque', 'Segoe UI Semibold', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 500;
   font-size: 26px;
 }
 
@@ -1303,10 +1300,6 @@ footer.cierre {
 
 .cierre-firma {
   padding-top: 20px;
-}
-
-.mini-pulse {
-  width: 96px;
 }
 
 /* ===== Línea de vida (rail derecho) ===== */

@@ -61,7 +61,7 @@ export default function ProyectoCard({ proyecto }: { proyecto: Proyecto }) {
 
       {proyecto.url ? (
         <a className="link-vivo" href={proyecto.url} target="_blank" rel="noopener noreferrer">
-          probar en vivo →
+          {proyecto.url.includes('github.com') ? 'ver el código →' : 'probar en vivo →'}
         </a>
       ) : null}
 

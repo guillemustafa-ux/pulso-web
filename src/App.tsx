@@ -6,9 +6,7 @@ import Bitacora from './components/Bitacora';
 import Muro from './components/Muro';
 import Footer from './components/Footer';
 import AgujaCursor from './components/AgujaCursor';
-import Atril from './components/Atril';
 import LienzoModal from './components/LienzoModal';
-import Guia from './components/Guia';
 import { PincelProvider } from './lib/pincel';
 
 export default function App() {
@@ -32,9 +30,7 @@ export default function App() {
   return (
     <PincelProvider>
       <AgujaCursor />
-      <Atril />
       <LienzoModal />
-      <Guia />
       <div className="wrap">
         <Hero />
         <main>

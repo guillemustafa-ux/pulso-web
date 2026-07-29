@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 
-// El pincel del taller: ajustes compartidos entre el modo pincel (pintar la
-// página) y el lienzo del atril. Paleta del canal, sin turquesa (reservado).
+// El pincel del taller: ajustes del lienzo donde el visitante deja su
+// huella. Paleta del canal, sin turquesa (reservado).
 export type Trama = 'solido' | 'seco' | 'tela';
 export type Ajustes = { color: string; grosor: number; trama: Trama };
 
@@ -17,8 +17,8 @@ export const TRAMAS: { id: Trama; nombre: string }[] = [
   { id: 'tela', nombre: 'tela' },
 ];
 
-// Se pinta SOLO en el lienzo del Atril (decisión de Guille 17/07: la página
-// no se pinta más — el modo pincel de página completo se quitó).
+// Se pinta SOLO en el lienzo (decisión de Guille 17/07: la página no se
+// pinta más — el modo pincel de página completo se quitó).
 type PincelCtx = {
   lienzoAbierto: boolean;
   setLienzoAbierto: (v: boolean) => void;

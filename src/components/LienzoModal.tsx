@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePincel, trazo, COLORES, GROSORES, TRAMAS } from '../lib/pincel';
 
-// El lienzo del atril: acá el visitante deja su huella — dibujo, texto,
-// lo que quiera. Se guarda en el muro y entra al compilado de la semana.
+// El lienzo: acá el visitante deja su huella — dibujo, texto, lo que
+// quiera. Se abre desde el muro, se guarda ahí y entra al compilado semanal.
 const ANCHO = 480;
 const ALTO = 320;
 const MAX_POR_DIA = 3;
@@ -99,8 +99,6 @@ export default function LienzoModal() {
       if (!res.ok) throw new Error();
       sumarCupo();
       setEstado('enviada');
-      // le avisa al recorrido del taller (el guía) que la etapa está cumplida
-      window.dispatchEvent(new Event('pulso:huella'));
     } catch {
       setEstado('error');
     }
@@ -142,7 +140,7 @@ export default function LienzoModal() {
               onPointerLeave={soltar}
             />
             <div className="lienzo-herramientas">
-              <div className="atril-swatches">
+              <div className="lienzo-swatches">
                 {COLORES.map((c) => (
                   <button
                     key={c}
@@ -153,7 +151,7 @@ export default function LienzoModal() {
                   />
                 ))}
               </div>
-              <div className="atril-opciones">
+              <div className="lienzo-opciones">
                 {GROSORES.map((g) => (
                   <button
                     key={g.px}
@@ -164,7 +162,7 @@ export default function LienzoModal() {
                   </button>
                 ))}
               </div>
-              <div className="atril-opciones">
+              <div className="lienzo-opciones">
                 {TRAMAS.map((t) => (
                   <button
                     key={t.id}

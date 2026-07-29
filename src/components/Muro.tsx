@@ -39,18 +39,21 @@ export default function Muro() {
     <section id="muro" className="reveal">
       <h2 className="section-title">El muro de los que pasan</h2>
       <p className="muro-intro">
-        El lienzo está en el atril, arriba a la derecha: dejá tu dibujo, tu firma, lo que
-        quieras. Las últimas huellas quedan acá; todas entran al compilado de la semana.
+        Dejá tu dibujo, tu firma, lo que quieras. Las últimas huellas quedan acá; todas
+        entran al compilado de la semana.
       </p>
       <p className="muro-disclaimer">
         Esto lo dibuja la gente que pasa, en vivo y sin filtro previo. Lo que no va, lo saco.
         Si ves algo que no va, avisame por IG.
       </p>
+      <button className="muro-dejar" onClick={() => setLienzoAbierto(true)}>
+        dejá tu huella →
+      </button>
 
       {cargado && huellas.length === 0 && (
-        <button className="muro-vacio" onClick={() => setLienzoAbierto(true)}>
-          <span className="annot">todavía no hay huellas — dejá la primera ↗</span>
-        </button>
+        <p className="muro-vacio">
+          <span className="annot">todavía no hay huellas — dejá la primera ↑</span>
+        </p>
       )}
 
       {huellas.length > 0 && (

@@ -176,6 +176,47 @@ desktop (1280) + mobile (390). Chequear siempre: latido clavado sobre "ul", turq
 - Footer con CTA "dejá tu mail" (`MailCTA.tsx`, FormSubmit) + copy propio en "vos" singular,
   ambos dictaminados aptos por el guardián el 17/07.
 
+## v2.6 — cuatro proyectos más y el estado "código" (28/07/2026)
+
+- **4 tarjetas nuevas** en `proyectos.ts` (vienen del portfolio de Upwork, ahora con
+  evidencia real detrás): `shieldedpay` (pagos privados en Ethereum, stealth + privacy
+  pool ZK, demo en shieldedpay.vercel.app), `clean handoff` (agente de voz Vapi + Node/TS
+  con handoff estructurado, demo por micrófono en clean-handoff.onrender.com/demo),
+  `market intelligence agent` (Cloudflare Workers + memoria KV, reportes por Telegram) y
+  `lead scoring bot` (n8n, scoring HOT/COLD).
+- **Se subieron 2 repos que no existían en GitHub** (28/07): `guillemustafa-ux/n8n-ia-demo`
+  (tenía git local sin remoto) y `guillemustafa-ux/crypto-musta-agent` (no tenía ni
+  `git init`; se le escribió el README). El market intelligence agent se verificó VIVO con
+  `wrangler deployments list` + `curl .../status` (lastRun del día) — por eso va `live`
+  aunque el link sea al repo.
+- **Nuevo valor de estado: `'código'`** — para trabajo terminado y público en GitHub pero
+  sin instancia corriendo (lead scoring bot). No es "en construcción" (no falta nada) ni
+  "privado" (el código SÍ es público).
+- **`ProyectoCard.tsx` cambia el texto del link según el destino**: `"ver el código →"` si
+  la url contiene `github.com`, `"probar en vivo →"` si es una demo real. Regla de marca:
+  no prometer una demo donde no la hay.
+
+## v3 «BRASA» — dirección de arte nueva, EN MOCKUP (28/07/2026)
+
+Guille pidió rediseño de TODO el sitio hacia una estética futurista, conservando lema, voz,
+latido y ember. El prompt de encargo quedó en `docs/prompt-direccion-arte-v3.md` (incluye
+las dos tensiones que había que resolver: no colisionar con la cara de Exchange, y qué pasa
+con Apeles). La respuesta es el mockup `mockups/v3-brasa.html` + captura
+`v3-brasa-hero-desktop.png`. TODAVÍA NO ESTÁ PORTADA al sitio real.
+
+- **Concepto madre**: "el taller quedó a oscuras y se sigue trabajando" — **brasa, no
+  neón**. Así esquiva el choque con PULSO Exchange (violeta/turquesa, frío, glassy): el
+  ember no es un neón, es una brasa de luz cálida y tenue.
+- **Tokens v3**: `--carbon #191410` (fondo, negro CÁLIDO, nunca azulado), `--placa #241C13`
+  (superficies), `--linea #3A3022` (bordes), `--hueso #F3ECDD` (texto — el viejo papel
+  ahora es la luz), `--ceniza #A8998A` (secundario), `--ember #FF5B35` (la firma, intacta),
+  `--mostaza`, `--verde`, `--turquesa` (sigue reservado al filete de "nació en pulso").
+- **Materialidad**: se va la trama de tela; entra cuadrícula milimetrada de plano técnico +
+  una luz cálida respirando detrás. **El grano sobrevive** (el carbón tiene textura).
+- **Tipografía**: vuelve a Bricolage + IBM Plex Sans/Mono + Caveat. **Se cae Shantell Sans.**
+- **Apeles no se vuelve robot: enciende el candil.** El taller se apagó, él sigue igual.
+- **Cursor**: "estilete de luz" (punta ember, mango hueso) reemplaza a la aguja con puntadas.
+
 ## Pendientes
 
 1. Guille: pegar la URL en la bio de IG (@pulso.envozalta) — reemplaza el link a Exchange.
@@ -185,7 +226,14 @@ desktop (1280) + mobile (390). Chequear siempre: latido clavado sobre "ul", turq
    falta elección de Guille → dictamen del guardián → actualizar VOZ.md §1 + Manifiesto.tsx
    (+ opcional editar caption del post #1 en IG).
 4. Si la dirección de arte v2/v2.1 queda firme: registrarla en pulso-marca/IDENTIDAD.md.
+   OJO: si se porta la v3 BRASA, IDENTIDAD.md queda directamente MINTIENDO — hoy describe
+   papel, tela e hilo de sisal, y el sitio pasaría a carbón y brasa.
 5. Decisión de Guille pendiente: ¿renombrar la tarjeta "aa smart wallet" a algo menos críptico?
+6. **Portar v3 BRASA al sitio real** — Guille lo mandó a ejecutar en otra conversación
+   (28/07 noche). El mockup `mockups/v3-brasa.html` es la fuente de verdad de los tokens.
+   Al portar, revisar que sigan en pie: latido clavado sobre "ul", turquesa SOLO bajo
+   "nació en pulso", los 4 estados de tarjeta (live / en construcción / privado / código),
+   y que Apeles conserve el corazón que late.
 
 Dictamen del guardian-de-marca (17/07): copy APTO para deploy con correcciones YA aplicadas
 en `proyectos.ts` (Exchange: evidencia en vez de promesa de Play; ulises deco: sin deficit

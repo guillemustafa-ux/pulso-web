@@ -196,13 +196,14 @@ desktop (1280) + mobile (390). Chequear siempre: latido clavado sobre "ul", turq
   la url contiene `github.com`, `"probar en vivo →"` si es una demo real. Regla de marca:
   no prometer una demo donde no la hay.
 
-## v3 «BRASA» — dirección de arte nueva, EN MOCKUP (28/07/2026)
+## v3 «BRASA» — dirección de arte nueva (28/07/2026) [SUPERADA por v3 TALLER NOCTURNO]
 
 Guille pidió rediseño de TODO el sitio hacia una estética futurista, conservando lema, voz,
 latido y ember. El prompt de encargo quedó en `docs/prompt-direccion-arte-v3.md` (incluye
 las dos tensiones que había que resolver: no colisionar con la cara de Exchange, y qué pasa
-con Apeles). La respuesta es el mockup `mockups/v3-brasa.html` + captura
-`v3-brasa-hero-desktop.png`. TODAVÍA NO ESTÁ PORTADA al sitio real.
+con Apeles). OJO: el mockup `mockups/v3-brasa.html` que se menciona abajo NUNCA se guardó
+en el repo — la dirección de arte evolucionó en otra conversación al handoff "taller
+nocturno" (ver sección v3 TALLER NOCTURNO), que es lo que quedó PORTADO al sitio real.
 
 - **Concepto madre**: "el taller quedó a oscuras y se sigue trabajando" — **brasa, no
   neón**. Así esquiva el choque con PULSO Exchange (violeta/turquesa, frío, glassy): el
@@ -217,23 +218,88 @@ con Apeles). La respuesta es el mockup `mockups/v3-brasa.html` + captura
 - **Apeles no se vuelve robot: enciende el candil.** El taller se apagó, él sigue igual.
 - **Cursor**: "estilete de luz" (punta ember, mango hueso) reemplaza a la aguja con puntadas.
 
+## v3 «TALLER NOCTURNO» — PORTADA al sitio real (29/07/2026)
+
+Port completo del handoff de diseño `design_handoff_pulso_taller_nocturno` (README con
+"ADDENDUM v3 FINAL" = fuente de verdad + prototipo `PULSO Web v3.dc.html` + 14 imágenes;
+el zip vino de la conversación de dirección de arte). Concepto madre: "el taller quedó a
+oscuras y se sigue trabajando" — **brasa, no neón**.
+
+- **Tokens** (`tokens.css`): `--carbon #191410` (fondo) · `--placa #241C13` · `--linea
+  #3A3022` · `--hueso #F3ECDD` · `--ceniza #A8998A` · `--ember #FF5B35` (firma) ·
+  `--ember-claro #FF8A5C` · `--rayito #FF2412` · `--mostaza` · `--verde` (dot live) ·
+  `--turquesa` (SOLO el filete de `.badge-nacio` — verificado único uso).
+- **Fuentes AUTOHOSPEDADAS** vía @fontsource (imports en `main.tsx`): Bricolage 500
+  (títulos, nunca bold), IBM Plex Sans 400/500, IBM Plex Mono 400/500, Caveat 500/600.
+  Sin Google Fonts, sin Shantell Sans, cero CDNs.
+- **APELES, EL ATRIL Y EL RECORRIDO: ELIMINADOS** (decisión de Guille 29/07, según el
+  addendum). Se borraron `Guia.tsx`, `MaestroAvatar.tsx`, `Atril.tsx`, `api/guia.ts` (viven
+  en historial git). La env `GEMINI_API_KEY` de Vercel quedó sin uso (opcional limpiarla).
+  El **LienzoModal sobrevive**: se abre con el botón "dejá tu huella →" del muro; cupo
+  3/día, `/api/huellas`, `/api/borrar` y admin `?llave=` intactos.
+- **LineaDeVida.tsx** (reemplaza al guía): rail fijo derecho, fill ember = % de scroll,
+  6 nodos (el latido / manifiesto / lo que está latiendo / bitácora / muro / se completa
+  el ciclo), el activo late `heartbeat`; click navega con `scrollTo` (NO scrollIntoView);
+  oculto <760px.
+- **Hero 3D CSS puro**: wordmark extruido (8 capas text-shadow tonos brasa) + parallax
+  con el cursor (`[data-depth]`, rAF); click en "pulso" redibuja el latido y suelta ráfaga
+  de chispas (evento `pulso:chispas`). **Latido nuevo** en `Latido.tsx` (único dueño del
+  path ECG, exporta `LATIDO_PATH`): doble trazo — base ember 0.55 (drawbeat+beatglow) +
+  "rayito" #FF2412 que viaja (pulsetravel 1.8s) y late IRREGULAR (raybeat 3.7s). Clavado
+  sobre "ul": left 24.5% / top 24% / width 55% (regla dura). Bio del hero NUEVA (literal
+  del addendum: "Creo mundos, sistemas, formas de contar…").
+- **UniversoFondo.tsx**: grilla milimetrada + luz cálida respirando (worldbeat 3.7s, el
+  mismo ritmo irregular) + grano feTurbulence + 14 motas que viajan/titilan + 2 cometas +
+  "latidos perdidos" (cada 22s un mini-ECG se dibuja en posición aleatoria, JS).
+- **14 tarjetas** (`proyectos.ts`, tipo nuevo: +`kicker`/`imagen`/`footNote`, −`retazo`/
+  `tinte`): las 8 de v2.6 + rwa yield protocol, botpass, yieldvault & asyncvault,
+  scraping & arbitrage agents (→ crypto-arb-monitor), trading alert system (privado),
+  telegram broker bot (privado), futures trading bot (privado). **ulises deco EXCLUIDA**
+  por ahora (vuelve con estado 'en construcción' cuando Guille lo pida). Imagen con
+  filtro **"tinta del taller"** (grayscale+sepia+hue-rotate cálido); la original a color
+  SOLO en `Lightbox.tsx` al click. Tilt 3D al hover (pointer fine). pulso de sol tiene
+  descripción nueva (fabricante B2B de fragancias, KV, 17 empresas) — dictamen heredado
+  del handoff.
+- **futures trading bot quedó "privado" SIN link**: el scan de la Etapa 0 encontró el
+  historial de `crypto-trading-bot` limpio de secretos, PERO el código vivo tiene
+  endpoints sin auth (POST /config, /pause, /resume, /reset-metrics en src/index.ts) y la
+  AUDITORIA-SEGURIDAD.md versionada expone 30 hallazgos (7 críticos, algunos de
+  crypto-spot-bot, otro repo privado). NO publicar hasta arreglar eso.
+- **Bitácora** ("Lo que fue pasando"): chips de tipo (hito ember / proceso mostaza /
+  resultado verde), captura en ventana con tinta + lightbox, terminal + anotación Caveat
+  para tipo proceso. `bitacora.ts` (parser) NO cambió.
+- **ChispasCursor.tsx** (reemplaza AgujaCursor): estilete de luz — chispas que caen y se
+  apagan (lightfade), umbral 15px, cap 50 nodos, DOM imperativo.
+- **SeccionHeader.tsx**: kicker mono `[ 0N // nombre ]` + cursor blink + ornamento de
+  circuito con luz (circuitflow) en las 4 secciones.
+- **Reveal one-shot** (App.tsx): la sección aparece al entrar al viewport y SE QUEDA
+  (antes aparecía/desaparecía).
+- Todo el movimiento respeta `prefers-reduced-motion` (kill-switch CSS en base.css +
+  guards JS con `useReducedMotion.ts`); foco visible ember; `::selection` ember.
+- OJO CSS heredado: shorthand `animation` SIEMPRE con nombre (el minificador colapsa el
+  anónimo a `animation:none`) — centinela comentado junto a los keyframes.
+- Capturas: `capturas/v3-hero-desktop-1280.png`, `v3-completo-desktop-1280.png`,
+  `v3-mobile-390.png`.
+
 ## Pendientes
 
 1. Guille: pegar la URL en la bio de IG (@pulso.envozalta) — reemplaza el link a Exchange.
 2. FormSubmit: al llegar el primer mail, activar la cuenta y reemplazar el mail plano del
    endpoint en `MailCTA.tsx` por el alias random que dan (no dejar el Gmail expuesto).
-3. Manifiesto v2 en afirmativo/hospitalidad: versiones A y B de voz-de-marca entregadas,
-   falta elección de Guille → dictamen del guardián → actualizar VOZ.md §1 + Manifiesto.tsx
-   (+ opcional editar caption del post #1 en IG).
-4. Si la dirección de arte v2/v2.1 queda firme: registrarla en pulso-marca/IDENTIDAD.md.
-   OJO: si se porta la v3 BRASA, IDENTIDAD.md queda directamente MINTIENDO — hoy describe
-   papel, tela e hilo de sisal, y el sitio pasaría a carbón y brasa.
-5. Decisión de Guille pendiente: ¿renombrar la tarjeta "aa smart wallet" a algo menos críptico?
-6. **Portar v3 BRASA al sitio real** — Guille lo mandó a ejecutar en otra conversación
-   (28/07 noche). El mockup `mockups/v3-brasa.html` es la fuente de verdad de los tokens.
-   Al portar, revisar que sigan en pie: latido clavado sobre "ul", turquesa SOLO bajo
-   "nació en pulso", los 4 estados de tarjeta (live / en construcción / privado / código),
-   y que Apeles conserve el corazón que late.
+3. **pulso-marca/IDENTIDAD.md quedó MINTIENDO**: describe papel, tela e hilo de sisal, y el
+   sitio ya es carbón y brasa (v3 taller nocturno). Registrar la v3 allá.
+4. Decisión de Guille pendiente: ¿renombrar la tarjeta "aa smart wallet" a algo menos críptico?
+5. **og-pulso.png sigue siendo crema** — rehacer la imagen OG en la estética carbón/brasa.
+6. **ulises deco**: reincorporar la tarjeta (estado 'en construcción') cuando Guille lo pida.
+7. **Publicar crypto-trading-bot**: antes hay que (a) poner auth Bearer `ADMIN_TOKEN` a los
+   endpoints mutantes de src/index.ts (patrón ya existente en el signals worker del mismo
+   repo) y (b) revisar los críticos de AUDITORIA-SEGURIDAD.md que tocan este repo (además
+   expone hallazgos de crypto-spot-bot). Recién ahí la tarjeta "futures trading bot" pasa a
+   '</> código' con link.
+8. Ubicar el código de "trading alert system" (dhan) y "telegram broker bot" (xm) — no
+   están en GitHub ni en carpetas visibles; si se publican, sus tarjetas pasan a link real.
+9. La cuenta pendiente del manifiesto v2 en afirmativo (versiones A/B de voz-de-marca)
+   quedó vigente — el texto portado sigue siendo el v2.1 literal.
 
 Dictamen del guardian-de-marca (17/07): copy APTO para deploy con correcciones YA aplicadas
 en `proyectos.ts` (Exchange: evidencia en vez de promesa de Play; ulises deco: sin deficit

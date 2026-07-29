@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { usePincel } from '../lib/pincel';
+import SeccionHeader from './SeccionHeader';
 
 // El muro: las huellas que deja la gente que pasa. Espacio de visitantes,
 // separado de la voz del canal (salvaguarda del guardián). Muestra las
@@ -37,7 +38,7 @@ export default function Muro() {
 
   return (
     <section id="muro" className="reveal">
-      <h2 className="section-title">El muro de los que pasan</h2>
+      <SeccionHeader numero="04" nombre="muro de huellas" titulo="Los que pasaron por acá" />
       <p className="muro-intro">
         Dejá tu dibujo, tu firma, lo que quieras. Las últimas huellas quedan acá; todas
         entran al compilado de la semana.

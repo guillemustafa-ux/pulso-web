@@ -7,6 +7,7 @@ import Muro from './components/Muro';
 import Footer from './components/Footer';
 import UniversoFondo from './components/UniversoFondo';
 import NavSuperior from './components/NavSuperior';
+import LineaDeVida from './components/LineaDeVida';
 import AgujaCursor from './components/AgujaCursor';
 import LienzoModal from './components/LienzoModal';
 import { PincelProvider } from './lib/pincel';
@@ -43,6 +44,7 @@ export default function App() {
     <PincelProvider>
       <UniversoFondo />
       <NavSuperior />
+      <LineaDeVida />
       <AgujaCursor />
       <LienzoModal />
       <Hero />

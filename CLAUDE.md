@@ -260,11 +260,9 @@ oscuras y se sigue trabajando" — **brasa, no neón**.
   SOLO en `Lightbox.tsx` al click. Tilt 3D al hover (pointer fine). pulso de sol tiene
   descripción nueva (fabricante B2B de fragancias, KV, 17 empresas) — dictamen heredado
   del handoff.
-- **futures trading bot quedó "privado" SIN link**: el scan de la Etapa 0 encontró el
-  historial de `crypto-trading-bot` limpio de secretos, PERO el código vivo tiene
-  endpoints sin auth (POST /config, /pause, /resume, /reset-metrics en src/index.ts) y la
-  AUDITORIA-SEGURIDAD.md versionada expone 30 hallazgos (7 críticos, algunos de
-  crypto-spot-bot, otro repo privado). NO publicar hasta arreglar eso.
+- **futures trading bot: PUBLICADO el 30/07** (`'</> código'` con link a
+  `github.com/guillemustafa-ux/crypto-trading-bot`). Antes hubo que cerrar la API de los
+  DOS bots — ver la sección "Seguridad de los bots" abajo.
 - **Bitácora** ("Lo que fue pasando"): chips de tipo (hito ember / proceso mostaza /
   resultado verde), captura en ventana con tinta + lightbox, terminal + anotación Caveat
   para tipo proceso. `bitacora.ts` (parser) NO cambió.
@@ -281,6 +279,31 @@ oscuras y se sigue trabajando" — **brasa, no neón**.
 - Capturas: `capturas/v3-hero-desktop-1280.png`, `v3-completo-desktop-1280.png`,
   `v3-mobile-390.png`.
 
+## Seguridad de los bots (30/07/2026) — fuera de pulso-web, pero condicionó la vidriera
+
+Para poder publicar `crypto-trading-bot` hubo que cerrarle la API. En el camino apareció
+algo peor: **`crypto-spot-bot` estaba vivo y con la API abierta**, y su `POST /exit-all`
+liquidaba TODAS las posiciones sin pedir nada. Los dos bots operan en **testnet**
+(`isTestnet: true`), así que nunca hubo plata real en riesgo — sí el experimento público
+de 6 meses.
+
+- **Patrón compartido** (`src/auth.ts` + `src/env.ts` en cada repo): guard Bearer con
+  comparación en tiempo constante, 503 si falta `ADMIN_TOKEN` (nunca abre por omisión),
+  `isTestnet()` como única lectura de `BYBIT_TESTNET` con limpieza de comillas (antes eran
+  7 lecturas sueltas con `.trim()`: una env var con comillas podía hacerle creer al bot que
+  estaba en testnet), y `POST /config` que solo acepta claves conocidas y del mismo tipo.
+- **trading-bot**: públicos quedan `/` (HTML sin datos) y `/ping`; el dashboard pide el
+  token por prompt y lo guarda en sessionStorage.
+- **spot-bot**: su dashboard se arma en el servidor (el HTML ya trae balance y holdings),
+  así que ahí la sesión va por **cookie** HttpOnly + Secure + SameSite=Strict, con pantalla
+  de acceso y `POST /login`. SameSite=Strict además corta el CSRF hacia `/exit-all`.
+  **No tenía git**: se le hizo `git init` con `.gitignore` (el `.dev.vars` con las API keys
+  quedó fuera, verificado). Sin remoto — vive local.
+- Los dos tienen su `ADMIN_TOKEN` cargado como secret y deployados; 11 verificaciones
+  contra producción en verde por bot (401 sin token, 200 con token, dashboard funcionando).
+- **Los tokens los tiene Guille** (se los pasé en el chat del 30/07). Si se pierden:
+  `npx wrangler secret put ADMIN_TOKEN` en la carpeta del bot y listo.
+
 ## Pendientes
 
 1. Guille: pegar la URL en la bio de IG (@pulso.envozalta) — reemplaza el link a Exchange.
@@ -291,13 +314,20 @@ oscuras y se sigue trabajando" — **brasa, no neón**.
 4. Decisión de Guille pendiente: ¿renombrar la tarjeta "aa smart wallet" a algo menos críptico?
 5. **og-pulso.png sigue siendo crema** — rehacer la imagen OG en la estética carbón/brasa.
 6. **ulises deco**: reincorporar la tarjeta (estado 'en construcción') cuando Guille lo pida.
-7. **Publicar crypto-trading-bot**: antes hay que (a) poner auth Bearer `ADMIN_TOKEN` a los
-   endpoints mutantes de src/index.ts (patrón ya existente en el signals worker del mismo
-   repo) y (b) revisar los críticos de AUDITORIA-SEGURIDAD.md que tocan este repo (además
-   expone hallazgos de crypto-spot-bot). Recién ahí la tarjeta "futures trading bot" pasa a
-   '</> código' con link.
+7. **Bugs de los bots que siguen abiertos** (documentados en la AUDITORIA-SEGURIDAD.md de
+   crypto-trading-bot, ahora pública): C2 en trading-bot y A1 en spot-bot — una posición
+   abierta en un símbolo que se deshabilita (o que rota fuera del set activo) queda en KV
+   **sin que nadie evalúe su stop-loss**. El arreglo tiene que unir los símbolos activos
+   con los que tengan holding en KV, pero SEPARANDO gestionar-salida de buscar-entrada: si
+   se suman sin más, el bot abriría posiciones nuevas en símbolos apagados. También siguen
+   abiertos C1 (`marketUnit` en Market BUY de spot — ojo: aplica SOLO al spot-bot, el
+   trading-bot usa `category: 'linear'` donde qty ya es cantidad base) y A5 (compra sin
+   lock en spot).
 8. Ubicar el código de "trading alert system" (dhan) y "telegram broker bot" (xm) — no
    están en GitHub ni en carpetas visibles; si se publican, sus tarjetas pasan a link real.
+   Son las 2 tarjetas que siguen en 'privado'.
+10. El dashboard del spot-bot dice "código 100% público en GitHub" pero ese repo sigue
+    siendo local, sin remoto. O se publica, o se corrige el copy.
 9. La cuenta pendiente del manifiesto v2 en afirmativo (versiones A/B de voz-de-marca)
    quedó vigente — el texto portado sigue siendo el v2.1 literal.
 

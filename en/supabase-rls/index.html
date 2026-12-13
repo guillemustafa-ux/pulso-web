@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supabase RLS self-check and tenant isolation test | pulso</title>
+    <meta
+      name="description"
+      content="Your Supabase Security Advisor is green. Run a free read-only SQL self-check, then let a test try to read another tenant's rows. PASS or HOLD verdict."
+    />
+    <link rel="canonical" href="https://pulso-envozalta.vercel.app/en/supabase-rls/" />
+    <link rel="alternate" hreflang="en" href="https://pulso-envozalta.vercel.app/en/supabase-rls/" />
+    <link rel="alternate" hreflang="es" href="https://pulso-envozalta.vercel.app/es/supabase-rls/" />
+    <link rel="alternate" hreflang="x-default" href="https://pulso-envozalta.vercel.app/en/supabase-rls/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#191410" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="pulso" />
+    <meta property="og:title" content="Your Supabase Security Advisor is green. Can a signed-in user still read another customer's rows?" />
+    <meta
+      property="og:description"
+      content="The Advisor checks how your policies look. A test checks what they allow. Free read-only self-check, and a tenant isolation test with a PASS or HOLD verdict."
+    />
+    <meta property="og:url" content="https://pulso-envozalta.vercel.app/en/supabase-rls/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_AR" />
+    <meta property="og:image" content="https://pulso-envozalta.vercel.app/og-pulso.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="module" src="/src/supabase-rls/page.ts"></script>
+  </head>
+  <body>
+    <div class="fondo" aria-hidden="true">
+      <div class="fondo-grilla"></div>
+      <div class="fondo-luz"></div>
+      <div class="fondo-grano"></div>
+    </div>
+
+    <header class="barra">
+      <a class="marca" href="/"><span class="punto-latido" aria-hidden="true"></span>pulso</a>
+      <nav class="idioma" aria-label="Language">
+        <span aria-current="page">EN</span>
+        <a href="/es/supabase-rls/" hreflang="es" lang="es" data-set-lang="es">ES</a>
+      </nav>
+    </header>
+
+    <div class="columna">
+      <div class="aviso-idioma" data-es-notice hidden lang="es">
+        <p>
+          Esta página también está en español.
+          <a href="/es/supabase-rls/" hreflang="es" data-set-lang="es">Leer en español →</a>
+        </p>
+        <button type="button" class="aviso-cerrar" data-dismiss aria-label="Cerrar aviso">×</button>
+      </div>
+    </div>
+
+    <main class="columna">
+      <section class="rls-hero" aria-labelledby="titulo">
+        <div class="kicker">
+          [ supabase // row level security ] <span class="kicker-cursor" aria-hidden="true">▌</span>
+        </div>
+        <h1 id="titulo">
+          <span class="h1-contexto">Your Supabase Security Advisor is green.</span>
+          <span class="h1-pregunta">Can a signed-in user still read another customer's rows?</span>
+        </h1>
+        <p class="rls-lead">
+          The Advisor checks how your policies look. <strong>A test checks what they allow.</strong>
+        </p>
+        <div class="acciones">
+          <a class="boton" href="#self-check">Run the free self-check ↓</a>
+          <a class="link-mono" href="#test">What the paid test does →</a>
+        </div>
+      </section>
+
+      <section class="rls-seccion" id="self-check" aria-labelledby="h-self-check">
+        <div class="kicker">[ 01 // free self-check ]</div>
+        <div class="titulo-con-nota">
+          <h2 id="h-self-check">A free, read-only self-check</h2>
+          <span class="anotacion" aria-hidden="true">changes nothing</span>
+        </div>
+        <ul class="lista">
+          <li>It reads structure only: policies, grants, views and functions.</li>
+          <li>It reads no rows of your data.</li>
+          <li>It is one SELECT, so it changes nothing.</li>
+          <li>Nothing leaves your project: the results stay in your SQL Editor.</li>
+        </ul>
+
+        <h3>How to run it</h3>
+        <ol class="pasos" aria-label="Steps">
+          <li><span>Dashboard</span></li>
+          <li><span>SQL Editor</span></li>
+          <li><span>New query</span></li>
+          <li><span>paste</span></li>
+          <li><span>Run</span></li>
+        </ol>
+
+        <figure class="sql">
+          <div class="sql-barra">
+            <span class="sql-nombre">rls-self-check.sql</span>
+            <div class="sql-acciones">
+              <button
+                type="button"
+                class="boton-chico"
+                data-sql-copy
+                data-label="Copy"
+                data-copied="Copied"
+                data-failed="The browser blocked copying. The script is selected: press Ctrl+C (Cmd+C on a Mac)."
+                disabled
+              >Copy</button>
+              <a class="boton-chico" href="/supabase-rls/rls-self-check.sql" download>Download</a>
+            </div>
+          </div>
+          <pre class="sql-codigo" tabindex="0" aria-label="Self-check SQL"><code data-sql-code>Loading the script…</code></pre>
+          <figcaption
+            class="sql-estado"
+            data-sql-status
+            data-load-error="The script did not load here. Use Download."
+            aria-live="polite"
+          ></figcaption>
+        </figure>
+        <noscript>
+          <p class="secundario">The script shows here with JavaScript on. Download works without it.</p>
+        </noscript>
+
+        <h3>How to read the results</h3>
+        <p>Each row is one finding, with a level:</p>
+        <ul class="niveles">
+          <li class="nivel-high">high</li>
+          <li class="nivel-medium">medium</li>
+          <li class="nivel-info">info</li>
+        </ul>
+        <ul class="lista">
+          <li>A finding is a shape worth testing, not proof of a leak.</li>
+          <li>
+            A clean result is not a PASS. The script reads how your policies are written; only a test
+            shows what they allow.
+          </li>
+        </ul>
+      </section>
+
+      <section class="rls-seccion" id="test" aria-labelledby="h-test">
+        <div class="kicker">[ 02 // the paid test ]</div>
+        <h2 id="h-test">What the paid test does</h2>
+        <p>
+          From your <code>supabase/migrations</code> folder or a schema-only dump (no rows, no access
+          to your project), I rebuild your schema on a local Supabase, log in as test users of two
+          tenants, and try to cross the line:
+        </p>
+        <ul class="lista">
+          <li>read the other tenant's rows, through tables, views and RPC functions</li>
+          <li>insert into it, update or delete its rows</li>
+          <li>move one of my rows into the other tenant</li>
+          <li>read anything with the public anon key</li>
+          <li>grant myself a tenant by editing my own user metadata</li>
+        </ul>
+
+        <h3>What you get</h3>
+        <ul class="entregables">
+          <li>
+            <strong>A written report</strong>
+            <span>Ranked by severity. Each finding comes with the test that shows it.</span>
+          </li>
+          <li>
+            <strong>A SQL fix file</strong>
+            <span>Ready to apply.</span>
+          </li>
+          <li>
+            <strong>A PASS or HOLD verdict</strong>
+            <span>Based on the tests that ran.</span>
+          </li>
+          <li>
+            <strong>The test suite</strong>
+            <span>Yours to rerun after every migration.</span>
+          </li>
+        </ul>
+        <dl class="veredictos">
+          <dt class="veredicto-hold">HOLD</dt>
+          <dd>At least one test showed a user crossing into another tenant's data. Each finding has its fix file.</dd>
+          <dt class="veredicto-pass">PASS</dt>
+          <dd>
+            No test crossed in the schema you sent. A change made only in the dashboard is missing
+            from those files, so it is not tested. The report lists what was not.
+          </dd>
+        </dl>
+        <p class="secundario">
+          I delete my copies of your files and the rebuilt database when the order closes.
+        </p>
+      </section>
+
+      <section class="rls-seccion" id="price" aria-labelledby="h-price">
+        <div class="kicker">[ 03 // price ]</div>
+        <h2 id="h-price">Order it on Upwork</h2>
+        <div class="precio">
+          <div class="precio-monto">
+            <span class="precio-cifra">USD 99</span>
+            <span class="precio-detalle">launch price · first 3 orders · Starter</span>
+          </div>
+          <p>
+            Starter covers up to 8 tables and 5 views or RPC functions. Plans are priced by the
+            number of tables in your public schema.
+          </p>
+          <div>
+            <a
+              class="boton"
+              href="https://www.upwork.com/services/product/development-it-a-tenant-isolation-test-of-your-supabase-rls-with-a-pass-or-hold-verdict-2131957839988033336"
+              target="_blank"
+              rel="noopener"
+            >Order on Upwork <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="rls-seccion" id="method" aria-labelledby="h-method">
+        <div class="kicker">[ 04 // method in public ]</div>
+        <h2 id="h-method">The method is public</h2>
+        <p>
+          It is on GitHub:
+          <a href="https://github.com/guillemustafa-ux/supabase-rls-proof" target="_blank" rel="noopener"
+            >supabase-rls-proof</a
+          >. Every finding is a test you can rerun, not a guess.
+        </p>
+        <p>
+          I work with Claude Code, and your schema files go through it. That is why I ask for the
+          schema only, with no rows.
+        </p>
+        <p>
+          All communication is in writing, on Upwork. If you want to go through the findings live,
+          the order includes one session of up to 60 minutes by text chat. No voice or video calls.
+        </p>
+      </section>
+    </main>
+
+    <footer class="rls-pie columna">
+      <p>
+        <span class="secundario">Out of scope:</span> edge functions, storage buckets, auth
+        settings, app code and production data.
+      </p>
+      <p>
+        <a href="/">← Back to pulso</a><span class="secundario">, where I build in public (in Spanish).</span>
+      </p>
+      <div class="firma">pulso · se construye en voz alta · 2026</div>
+    </footer>
+  </body>
+</html>

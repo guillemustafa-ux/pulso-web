@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Language chooser: redirects to /en/ or /es/ and stays out of the index. -->
+    <meta name="robots" content="noindex" />
+    <title>Supabase RLS self-check | pulso</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#191410" />
+
+    <!-- Link previews: social crawlers do not run the redirect, so they read these. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="pulso" />
+    <meta property="og:title" content="Your Supabase Security Advisor is green. Can a signed-in user still read another customer's rows?" />
+    <meta
+      property="og:description"
+      content="The Advisor checks how your policies look. A test checks what they allow. Free read-only self-check, and a tenant isolation test with a PASS or HOLD verdict."
+    />
+    <meta property="og:url" content="https://pulso-envozalta.vercel.app/en/supabase-rls/" />
+    <meta property="og:image" content="https://pulso-envozalta.vercel.app/og-pulso.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #191410;
+        color: #f3ecdd;
+        font-family: system-ui, sans-serif;
+      }
+
+      a {
+        color: #ff5b35;
+      }
+
+      .eleccion {
+        padding: 48px 24px;
+        font-size: 18px;
+      }
+    </style>
+    <script type="module" src="/src/supabase-rls/chooser.ts"></script>
+  </head>
+  <body>
+    <noscript>
+      <p class="eleccion">
+        <a href="/en/supabase-rls/" hreflang="en">English</a> ·
+        <a href="/es/supabase-rls/" hreflang="es" lang="es">Español</a>
+      </p>
+    </noscript>
+  </body>
+</html>

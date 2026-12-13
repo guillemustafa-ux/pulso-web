@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chequeo de RLS en Supabase y test de aislamiento | pulso</title>
+    <meta
+      name="description"
+      content="Tu Security Advisor de Supabase está en verde. Corré un chequeo SQL gratis y de solo lectura, y dejá que un test intente leer las filas de otro tenant."
+    />
+    <link rel="canonical" href="https://pulso-envozalta.vercel.app/es/supabase-rls/" />
+    <link rel="alternate" hreflang="en" href="https://pulso-envozalta.vercel.app/en/supabase-rls/" />
+    <link rel="alternate" hreflang="es" href="https://pulso-envozalta.vercel.app/es/supabase-rls/" />
+    <link rel="alternate" hreflang="x-default" href="https://pulso-envozalta.vercel.app/en/supabase-rls/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#191410" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="pulso" />
+    <meta property="og:title" content="Tu Security Advisor de Supabase está en verde. ¿Un usuario logueado igual puede leer las filas de otro cliente?" />
+    <meta
+      property="og:description"
+      content="El Advisor mira cómo se ven tus políticas. Un test mira qué permiten. Chequeo gratis de solo lectura, y un test de aislamiento entre tenants con veredicto PASS o HOLD."
+    />
+    <meta property="og:url" content="https://pulso-envozalta.vercel.app/es/supabase-rls/" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://pulso-envozalta.vercel.app/og-pulso.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="module" src="/src/supabase-rls/page.ts"></script>
+  </head>
+  <body>
+    <div class="fondo" aria-hidden="true">
+      <div class="fondo-grilla"></div>
+      <div class="fondo-luz"></div>
+      <div class="fondo-grano"></div>
+    </div>
+
+    <header class="barra">
+      <a class="marca" href="/"><span class="punto-latido" aria-hidden="true"></span>pulso</a>
+      <nav class="idioma" aria-label="Idioma">
+        <a href="/en/supabase-rls/" hreflang="en" lang="en" data-set-lang="en">EN</a>
+        <span aria-current="page">ES</span>
+      </nav>
+    </header>
+
+    <main class="columna">
+      <section class="rls-hero" aria-labelledby="titulo">
+        <div class="kicker">
+          [ supabase // row level security ] <span class="kicker-cursor" aria-hidden="true">▌</span>
+        </div>
+        <h1 id="titulo">
+          <span class="h1-contexto">Tu Security Advisor de Supabase está en verde.</span>
+          <span class="h1-pregunta">¿Un usuario logueado igual puede leer las filas de otro cliente?</span>
+        </h1>
+        <p class="rls-lead">
+          El Advisor mira cómo se ven tus políticas. <strong>Un test mira qué permiten.</strong>
+        </p>
+        <div class="acciones">
+          <a class="boton" href="#chequeo">Correr el chequeo gratis ↓</a>
+          <a class="link-mono" href="#test">Qué hace el test pago →</a>
+        </div>
+      </section>
+
+      <section class="rls-seccion" id="chequeo" aria-labelledby="h-chequeo">
+        <div class="kicker">[ 01 // chequeo gratis ]</div>
+        <div class="titulo-con-nota">
+          <h2 id="h-chequeo">Un chequeo gratis, de solo lectura</h2>
+          <span class="anotacion" aria-hidden="true">no cambia nada</span>
+        </div>
+        <ul class="lista">
+          <li>Lee solo la estructura: políticas, grants, vistas y funciones.</li>
+          <li>No lee ninguna fila de tus datos.</li>
+          <li>Es un único SELECT: no cambia nada.</li>
+          <li>No sale nada de tu proyecto: el resultado queda en tu SQL Editor.</li>
+        </ul>
+
+        <h3>Cómo correrlo</h3>
+        <ol class="pasos" aria-label="Pasos">
+          <li><span>Dashboard</span></li>
+          <li><span>SQL Editor</span></li>
+          <li><span>New query</span></li>
+          <li><span>pegás el script</span></li>
+          <li><span>Run</span></li>
+        </ol>
+
+        <figure class="sql">
+          <div class="sql-barra">
+            <span class="sql-nombre">rls-self-check.sql</span>
+            <div class="sql-acciones">
+              <button
+                type="button"
+                class="boton-chico"
+                data-sql-copy
+                data-label="Copiar"
+                data-copied="Copiado"
+                data-failed="El navegador no dejó copiar. El script quedó seleccionado: apretá Ctrl+C (Cmd+C en Mac)."
+                disabled
+              >Copiar</button>
+              <a class="boton-chico" href="/supabase-rls/rls-self-check.sql" download>Descargar</a>
+            </div>
+          </div>
+          <pre class="sql-codigo" tabindex="0" aria-label="SQL del chequeo"><code data-sql-code>Cargando el script…</code></pre>
+          <figcaption
+            class="sql-estado"
+            data-sql-status
+            data-load-error="El script no cargó acá. Usá Descargar."
+            aria-live="polite"
+          ></figcaption>
+        </figure>
+        <noscript>
+          <p class="secundario">El script aparece acá con JavaScript prendido. Descargar anda igual.</p>
+        </noscript>
+
+        <h3>Cómo leer el resultado</h3>
+        <p>Cada fila es un hallazgo, con su nivel:</p>
+        <ul class="niveles">
+          <li class="nivel-high">high</li>
+          <li class="nivel-medium">medium</li>
+          <li class="nivel-info">info</li>
+        </ul>
+        <ul class="lista">
+          <li>Un hallazgo es una forma que vale la pena testear, no la prueba de una fuga.</li>
+          <li>
+            Un resultado limpio no es un PASS. El script lee cómo están escritas tus políticas; lo
+            que permiten lo muestra un test.
+          </li>
+        </ul>
+      </section>
+
+      <section class="rls-seccion" id="test" aria-labelledby="h-test">
+        <div class="kicker">[ 02 // el test pago ]</div>
+        <h2 id="h-test">Qué hace el test pago</h2>
+        <p>
+          Con tu carpeta <code>supabase/migrations</code> o un dump solo de esquema (sin filas, sin
+          acceso a tu proyecto), rearmo tu esquema en un Supabase local, entro como usuarios de
+          prueba de dos tenants y trato de cruzar la línea:
+        </p>
+        <ul class="lista">
+          <li>leer las filas del otro tenant, por tablas, vistas y funciones RPC</li>
+          <li>insertar en él, o modificar o borrar sus filas</li>
+          <li>mover una fila mía al otro tenant</li>
+          <li>leer lo que sea con la anon key pública</li>
+          <li>darme un tenant editando mi propia user metadata</li>
+        </ul>
+
+        <h3>Qué te llevás</h3>
+        <ul class="entregables">
+          <li>
+            <strong>Un informe escrito</strong>
+            <span>Ordenado por severidad. Cada hallazgo viene con el test que lo muestra.</span>
+          </li>
+          <li>
+            <strong>Un archivo SQL con el arreglo</strong>
+            <span>Listo para aplicar.</span>
+          </li>
+          <li>
+            <strong>Un veredicto PASS o HOLD</strong>
+            <span>Sale de los tests que corrieron.</span>
+          </li>
+          <li>
+            <strong>La suite de tests</strong>
+            <span>Para volver a correrla después de cada migración.</span>
+          </li>
+        </ul>
+        <dl class="veredictos">
+          <dt class="veredicto-hold">HOLD</dt>
+          <dd>Al menos un test mostró a un usuario entrando a los datos de otro tenant. Cada hallazgo trae su archivo de arreglo.</dd>
+          <dt class="veredicto-pass">PASS</dt>
+          <dd>
+            Ningún test cruzó en el esquema que mandaste. Un cambio hecho solo en el dashboard no
+            está en esos archivos, así que no se testea. El informe lista lo que quedó afuera.
+          </dd>
+        </dl>
+        <p class="secundario">
+          Borro mis copias de tus archivos y la base rearmada cuando cierra el pedido.
+        </p>
+      </section>
+
+      <section class="rls-seccion" id="precio" aria-labelledby="h-precio">
+        <div class="kicker">[ 03 // precio ]</div>
+        <h2 id="h-precio">Lo pedís en Upwork</h2>
+        <div class="precio">
+          <div class="precio-monto">
+            <span class="precio-cifra">USD 99</span>
+            <span class="precio-detalle">precio de lanzamiento · primeros 3 pedidos · Starter</span>
+          </div>
+          <p>
+            Starter cubre hasta 8 tablas y 5 vistas o funciones RPC. Los planes van por cantidad de
+            tablas de tu esquema public. La ficha de Upwork está en inglés.
+          </p>
+          <div>
+            <a
+              class="boton"
+              href="https://www.upwork.com/services/product/development-it-a-tenant-isolation-test-of-your-supabase-rls-with-a-pass-or-hold-verdict-2131957839988033336"
+              target="_blank"
+              rel="noopener"
+            >Pedirlo en Upwork <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="rls-seccion" id="metodo" aria-labelledby="h-metodo">
+        <div class="kicker">[ 04 // el método, a la vista ]</div>
+        <h2 id="h-metodo">El método es público</h2>
+        <p>
+          Está en GitHub:
+          <a href="https://github.com/guillemustafa-ux/supabase-rls-proof" target="_blank" rel="noopener"
+            >supabase-rls-proof</a
+          >. Cada hallazgo es un test que podés volver a correr, no una suposición.
+        </p>
+        <p>
+          Trabajo con Claude Code, y tus archivos de esquema pasan por ahí. Por eso te pido solo el
+          esquema, sin filas.
+        </p>
+        <p>
+          Todo por escrito, en Upwork. Si querés repasar los hallazgos en vivo, el pedido incluye una
+          sesión de hasta 60 minutos por chat de texto. Sin llamadas de voz ni video.
+        </p>
+      </section>
+    </main>
+
+    <footer class="rls-pie columna">
+      <p>
+        <span class="secundario">Fuera de alcance:</span> edge functions, buckets de storage,
+        configuración de auth, código de la app y datos de producción.
+      </p>
+      <p><a href="/">← Volver a pulso</a></p>
+      <div class="firma">pulso · se construye en voz alta · 2026</div>
+    </footer>
+  </body>
+</html>

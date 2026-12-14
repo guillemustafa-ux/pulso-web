@@ -149,8 +149,8 @@
         <h2 id="h-test">What the paid test does</h2>
         <p>
           From your <code>supabase/migrations</code> folder or a schema-only dump (no rows, no access
-          to your project), I rebuild your schema on a local Supabase, log in as test users of two
-          tenants, and try to cross the line:
+          to your project), I rebuild your schema on a throwaway Supabase project of my own, never on
+          my computer, log in as test users of two tenants, and try to cross the line:
         </p>
         <ul class="lista">
           <li>read the other tenant's rows, through tables, views and RPC functions</li>
@@ -184,12 +184,12 @@
           <dd>At least one test showed a user crossing into another tenant's data. Each finding has its fix file.</dd>
           <dt class="veredicto-pass">PASS</dt>
           <dd>
-            No test crossed in the schema you sent. A change made only in the dashboard is missing
-            from those files, so it is not tested. The report lists what was not.
+            No test crossed in the schema you sent. If you sent a migrations folder, a change made
+            only in the dashboard is not in it, so it is not tested. The report lists what was not.
           </dd>
         </dl>
         <p class="secundario">
-          I delete my copies of your files and the rebuilt database when the order closes.
+          I delete my copies of your files and the throwaway project when the order closes.
         </p>
       </section>
 

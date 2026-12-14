@@ -139,8 +139,8 @@
         <h2 id="h-test">Qué hace el test pago</h2>
         <p>
           Con tu carpeta <code>supabase/migrations</code> o un dump solo de esquema (sin filas, sin
-          acceso a tu proyecto), rearmo tu esquema en un Supabase local, entro como usuarios de
-          prueba de dos tenants y trato de cruzar la línea:
+          acceso a tu proyecto), rearmo tu esquema en un proyecto Supabase descartable mío, nunca en
+          mi computadora, entro como usuarios de prueba de dos tenants y trato de cruzar la línea:
         </p>
         <ul class="lista">
           <li>leer las filas del otro tenant, por tablas, vistas y funciones RPC</li>
@@ -174,12 +174,13 @@
           <dd>Al menos un test mostró a un usuario entrando a los datos de otro tenant. Cada hallazgo trae su archivo de arreglo.</dd>
           <dt class="veredicto-pass">PASS</dt>
           <dd>
-            Ningún test cruzó en el esquema que mandaste. Un cambio hecho solo en el dashboard no
-            está en esos archivos, así que no se testea. El informe lista lo que quedó afuera.
+            Ningún test cruzó en el esquema que mandaste. Si mandaste la carpeta de migraciones, un
+            cambio hecho solo en el dashboard no está en ella, así que no se testea. El informe lista
+            lo que quedó afuera.
           </dd>
         </dl>
         <p class="secundario">
-          Borro mis copias de tus archivos y la base rearmada cuando cierra el pedido.
+          Borro mis copias de tus archivos y el proyecto descartable cuando cierra el pedido.
         </p>
       </section>
 

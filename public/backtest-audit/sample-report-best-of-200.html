@@ -7,8 +7,8 @@
 <style>
 :root { --bg: #ffffff; --fg: #1d232b; --muted: #5b6573; --line: #d5dae1; --panel: #f5f7fa; --accent: #2f5d9e;
   --pass: #1f7a3f; --warn: #9a6200; --fail: #b3261e; --na: #5b6573; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #14181d; --fg: #e3e7ec; --muted: #9aa4b1; --line: #2e353e; --panel: #1b2027; --accent: #7fa7e0;
+@media screen {
+  :root { color-scheme: dark; --bg: #14181d; --fg: #e3e7ec; --muted: #9aa4b1; --line: #2e353e; --panel: #1b2027; --accent: #7fa7e0;
     --pass: #5cc47f; --warn: #e0a83a; --fail: #f07a70; --na: #9aa4b1; }
 }
 * { box-sizing: border-box; }
@@ -45,7 +45,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; border-top: 
 </style>
 </head>
 <body>
-<p style="margin:0 0 16px;padding:8px 12px;border:1px solid #b7791f;border-radius:6px;background:#fff8e1;color:#5c3d00;font-weight:600">Sample report &middot; synthetic data. <a href="/en/backtest-audit/" style="color:#5c3d00">Back to the checklist</a></p>
+<p style="margin:0 0 16px;padding:8px 12px;border:1px solid var(--warn);border-radius:6px;background:var(--panel);color:var(--warn);font-weight:600">Sample report &middot; synthetic data. <a href="/en/backtest-audit/" style="color:var(--warn)">Back to the checklist</a></p>
 <h1>Backtest audit</h1>
 <section id="verdict" class="verdict">
 <p class="label">not credible</p>

@@ -7,20 +7,21 @@ const MAX_CHARS = 2000;
 const TIMEOUT_MS = 90_000;
 const STATE_KEY = 'backtest-audit:chat';
 const GREETING =
-  'Hi, I’m an AI assistant. I can go through the seven questions with you, or tell you whether the paid audit fits your backtest.';
+  'Hi, I’m an AI assistant. I can go through the seven questions with you, or tell you whether the audit fits your backtest.';
 const SUGGESTIONS = [
   'My commission was set to zero. What now?',
   'What do I need to export from TradingView?',
-  'What does the paid audit add to the checklist?',
+  'What does the audit add to the checklist?',
+  'How do I get a free audit?',
 ];
 // Shown as a link by withLinks(). A visitor the assistant cannot answer still has a way forward.
 const ORDER_PAGE = document.querySelector<HTMLAnchorElement>(ORDER_LINK)?.href ?? 'Upwork order page';
 const ERRORS: Record<string, string> = {
   rate_limited: 'Too many messages in a short time. Try again in a minute.',
   turn_in_progress: 'The previous message is still being answered. Try again in a few seconds.',
-  budget_exhausted: `The assistant has reached its daily limit. You can message Guillermo from the ${ORDER_PAGE} instead.`,
+  budget_exhausted: `The assistant has reached its daily limit. Try again tomorrow, or ask about a paid audit from the ${ORDER_PAGE}.`,
 };
-const FALLBACK_ERROR = `The assistant is not available right now. Try again in a moment, or message Guillermo from the ${ORDER_PAGE}.`;
+const FALLBACK_ERROR = `The assistant is not available right now. Try again in a moment, or ask about a paid audit from the ${ORDER_PAGE}.`;
 
 type Message = { from: 'visitor' | 'assistant' | 'notice'; text: string };
 type State = { sessionId: string; messages: Message[] };

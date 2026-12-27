@@ -22,7 +22,7 @@
     />
     <meta property="og:url" content="https://pulso-envozalta.vercel.app/en/backtest-audit/" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:image" content="https://pulso-envozalta.vercel.app/backtest-audit/sample-verdict.png" />
+    <meta property="og:image" content="https://pulso-envozalta.vercel.app/backtest-audit/sample-verdict-dark.png" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="module" src="/src/backtest-audit/page.ts"></script>
@@ -40,9 +40,7 @@
 
     <main class="columna">
       <section class="rls-hero" aria-labelledby="titulo">
-        <div class="kicker">
-          [ trading // backtest audit ] <span class="kicker-cursor" aria-hidden="true">▌</span>
-        </div>
+        <div class="kicker">[ trading // backtest audit ]</div>
         <h1 id="titulo">
           <span class="h1-contexto">Your backtest looks great.</span>
           <span class="h1-pregunta">Could those trades have happened?</span>
@@ -52,21 +50,58 @@
         </p>
         <div class="acciones">
           <a class="boton" href="#checklist">Check your backtest ↓</a>
-          <a class="link-mono" href="#audit">What the paid audit does →</a>
+          <a class="link-mono" href="#price">The first three audits are free →</a>
         </div>
-        <figure class="muestra">
-          <a href="/backtest-audit/sample-report-not-credible.html">
-            <img
-              src="/backtest-audit/sample-verdict.png"
-              width="1600"
-              height="1200"
-              alt="Sample audit report on synthetic data: the equity curve rises steadily and the verdict is Not Credible, because 79 of 200 entries sit at the best price of their fill window and 121 of 200 trades never moved against their entry."
-            />
-          </a>
+        <!-- Drawn to scale from backtest-auditor/examples/buys_the_low: trade 10 with its bars
+             (2024-01-05 06:00 to 17:00 UTC), and the 200 entries in order. -->
+        <figure class="medicion">
+          <div class="medicion-plano">
+            <svg
+              viewBox="0 0 440 244"
+              role="img"
+              aria-label="Twelve hourly candles. Trade 10 buys at 104.0730, exactly the lowest price of a two-bar window that spans 1.8418."
+            >
+              <g>
+                <path class="vela" d="M20 14.0V32.2M20 38.9V56.5M14 32.2h12V38.9h-12z" />
+                <path class="vela" d="M46 28.5V38.9M46 82.4V104.4M40 38.9h12V82.4h-12z" />
+                <path class="vela sube" d="M72 17.0V47.1M72 82.4V115.4M66 47.1h12V82.4h-12z" />
+                <path class="vela" d="M98 35.5V47.1M98 91.6V109.1M92 47.1h12V91.6h-12z" />
+                <path class="vela" d="M124 85.2V91.6M124 113.0V115.8M118 91.6h12V113.0h-12z" />
+                <path class="vela sube en-ventana" d="M150 76.2V88.0M150 113.0V122.8M144 88.0h12V113.0h-12z" />
+                <path class="vela en-ventana" d="M176 73.2V88.0M176 171.1V214.0M170 88.0h12V171.1h-12z" />
+                <path class="vela sube" d="M202 135.5V148.4M202 171.1V188.0M196 148.4h12V171.1h-12z" />
+                <path class="vela" d="M228 140.9V148.4M228 171.7V191.1M222 148.4h12V171.7h-12z" />
+                <path class="vela sube" d="M254 160.6V167.3M254 171.7V174.6M248 167.3h12V171.7h-12z" />
+                <path class="vela" d="M280 128.8V167.3M280 170.3V193.1M274 167.3h12V170.3h-12z" />
+                <path class="vela sube" d="M306 142.6V162.2M306 170.3V179.9M300 162.2h12V170.3h-12z" />
+              </g>
+              <path class="cota" d="M186 73.2H372M186 214.0H372M364 73.2V214.0M360 77.2l8 -8M360 218.0l8 -8" />
+              <text class="cota-texto" x="376" y="155.6">1.8418</text>
+              <text class="cota-nombre" x="376" y="138.6">range</text>
+              <circle class="entrada" cx="176" cy="214.0" r="4" />
+              <text class="entrada-texto" x="176" y="237.0">bought here</text>
+            </svg>
+            <dl class="lectura">
+              <div><dt>Entry price</dt><dd>104.0730</dd></div>
+              <div><dt>Lowest price of the two bars</dt><dd>104.0730</dd></div>
+              <div class="lectura-final"><dt>Distance</dt><dd>0.0000</dd></div>
+            </dl>
+          </div>
+          <div class="medicion-regla">
+            <div class="regla-titulo"><span>200 entries, in order</span><span>79 at the two-bar low</span></div>
+              <svg viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
+                <path class="marca-ok" d="M5 24v-9M15 24v-9M25 24v-9M35 24v-9M55 24v-9M65 24v-9M85 24v-9M105 24v-9M115 24v-9M145 24v-9M155 24v-9M165 24v-9M175 24v-9M185 24v-9M195 24v-9M205 24v-9M215 24v-9M255 24v-9M265 24v-9M295 24v-9M305 24v-9M315 24v-9M345 24v-9M355 24v-9M375 24v-9M415 24v-9M445 24v-9M455 24v-9M505 24v-9M535 24v-9M545 24v-9M555 24v-9M565 24v-9M575 24v-9M605 24v-9M635 24v-9M685 24v-9M705 24v-9M715 24v-9M735 24v-9M755 24v-9M775 24v-9M795 24v-9M805 24v-9M825 24v-9M835 24v-9M845 24v-9M865 24v-9M875 24v-9M885 24v-9M895 24v-9M905 24v-9M915 24v-9M925 24v-9M935 24v-9M975 24v-9M995 24v-9" />
+                <path class="marca-min" d="M45 24v-20M75 24v-20M95 24v-20M125 24v-20M135 24v-20M225 24v-20M235 24v-20M245 24v-20M275 24v-20M285 24v-20M325 24v-20M335 24v-20M365 24v-20M385 24v-20M395 24v-20M405 24v-20M425 24v-20M435 24v-20M465 24v-20M475 24v-20M485 24v-20M495 24v-20M515 24v-20M525 24v-20M585 24v-20M595 24v-20M615 24v-20M625 24v-20M645 24v-20M655 24v-20M665 24v-20M675 24v-20M695 24v-20M725 24v-20M745 24v-20M765 24v-20M785 24v-20M815 24v-20M855 24v-20M945 24v-20M955 24v-20M965 24v-20M985 24v-20" />
+              </svg>
+              <svg viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
+                <path class="marca-ok" d="M15 24v-9M35 24v-9M55 24v-9M65 24v-9M75 24v-9M95 24v-9M115 24v-9M125 24v-9M135 24v-9M145 24v-9M155 24v-9M175 24v-9M205 24v-9M215 24v-9M225 24v-9M235 24v-9M265 24v-9M275 24v-9M295 24v-9M305 24v-9M325 24v-9M355 24v-9M365 24v-9M395 24v-9M415 24v-9M435 24v-9M445 24v-9M455 24v-9M465 24v-9M475 24v-9M485 24v-9M515 24v-9M525 24v-9M545 24v-9M555 24v-9M575 24v-9M585 24v-9M605 24v-9M625 24v-9M675 24v-9M685 24v-9M715 24v-9M725 24v-9M735 24v-9M745 24v-9M765 24v-9M775 24v-9M785 24v-9M805 24v-9M825 24v-9M835 24v-9M845 24v-9M855 24v-9M865 24v-9M875 24v-9M895 24v-9M915 24v-9M925 24v-9M935 24v-9M945 24v-9M955 24v-9M965 24v-9M975 24v-9M985 24v-9" />
+                <path class="marca-min" d="M5 24v-20M25 24v-20M45 24v-20M85 24v-20M105 24v-20M165 24v-20M185 24v-20M195 24v-20M245 24v-20M255 24v-20M285 24v-20M315 24v-20M335 24v-20M345 24v-20M375 24v-20M385 24v-20M405 24v-20M425 24v-20M495 24v-20M505 24v-20M535 24v-20M565 24v-20M595 24v-20M615 24v-20M635 24v-20M645 24v-20M655 24v-20M665 24v-20M695 24v-20M705 24v-20M755 24v-20M795 24v-20M815 24v-20M885 24v-20M905 24v-20M995 24v-20" />
+              </svg>
+          </div>
           <figcaption>
-            A smooth equity curve with a “not credible” verdict: 79 of its 200 entries got the
-            lowest price of two bars together, the one they filled on and the one that had just closed.
-            I made this one on purpose, with synthetic data.
+            Trade 10 of a sample I made on purpose, with synthetic data. It bought at the lowest price of
+            two bars together, the one it filled on and the one that had just closed. The tall marks
+            are the 79 of 200 entries that did the same. The verdict: “not credible”.
             <a href="/backtest-audit/sample-report-not-credible.html">Open the full sample report →</a>
           </figcaption>
         </figure>
@@ -74,10 +109,7 @@
 
       <section class="rls-seccion" id="checklist" aria-labelledby="h-checklist">
         <div class="kicker">[ 01 // free checklist ]</div>
-        <div class="titulo-con-nota">
-          <h2 id="h-checklist">Seven questions for your trade list</h2>
-          <span class="anotacion" aria-hidden="true">do it yourself</span>
-        </div>
+        <h2 id="h-checklist">Seven questions for your trade list</h2>
         <p>
           In TradingView, download the list of trades as a CSV from the strategy report and open it in a
           spreadsheet.
@@ -145,8 +177,8 @@
       </section>
 
       <section class="rls-seccion" id="audit" aria-labelledby="h-audit">
-        <div class="kicker">[ 02 // the paid audit ]</div>
-        <h2 id="h-audit">What the paid audit does</h2>
+        <div class="kicker">[ 02 // the audit ]</div>
+        <h2 id="h-audit">What the audit does</h2>
         <p>
           I run up to 11 of 12 checks on your trade list and the price bars it traded on. They cover the
           questions above and what is hard to do by hand: whether random entries would have done as
@@ -181,8 +213,17 @@
         </ul>
         <p class="secundario">
           As of December 2026, TradingView's free plan does not export chart data. If you cannot get the
-          price bars, message me before ordering. I do not ask for your strategy code. I delete my copies of your files when
-          the order closes. If you send a sample and do not order, I delete it too.
+          price bars, message me before ordering. I do not ask for your strategy code. I delete my copies of
+          your files when the order closes. If you send a sample and do not order, I delete it too. For a
+          free audit, I delete them when it is finished, or when I tell you it cannot be done.
+        </p>
+
+        <h3>What I have tested it on so far</h3>
+        <p>
+          Six real trade lists from one TradingView strategy, nine published MetaTrader 5 reports,
+          backtesting.py and freqtrade files from my own test runs, and real Bitcoin price bars from
+          Binance. Not yet on a TradingView trade list together with its own price bars: yours may be the
+          first.
         </p>
 
         <h3>What it cannot tell you</h3>
@@ -195,16 +236,39 @@
 
       <section class="rls-seccion" id="price" aria-labelledby="h-price">
         <div class="kicker">[ 03 // price ]</div>
-        <h2 id="h-price">Order it on Upwork</h2>
+        <h2 id="h-price">The first three audits are free</h2>
+        <p>
+          I want real cases to show, so the first three cost nothing. You get the same verdict, report,
+          reading and re-run as in a paid audit. One free audit per person, for one backtest.
+        </p>
+        <ul class="lista">
+          <li>
+            You send both files: the list of trades, with at least 30 closed trades, and its price bars. If
+            my tool cannot read a file, I tell you why.
+          </li>
+          <li>
+            In return, I may publish the verdict and the result of each check: counts, percentages and
+            ratios, including whether the list made money. I never publish your name, your email, your
+            strategy's name, your files, the symbol, the dates, any amount of money or any single trade.
+          </li>
+          <li>
+            Ask in the chat and leave your email. I answer by email: whether a free place is still open, how
+            to send the files and when the audit will be ready.
+          </li>
+        </ul>
+        <button class="boton" type="button" data-open-chat hidden>
+          Ask for a free audit <span aria-hidden="true">→</span>
+        </button>
+
+        <h3>Or order it on Upwork</h3>
         <div class="precio">
           <div class="precio-monto">
             <span class="precio-cifra">USD 129</span>
             <span class="precio-detalle">fixed price · one backtest · 4 days</span>
           </div>
           <p>
-            So far, the only real files I have run through it are six trade lists from one TradingView
-            strategy. I have not run it yet on a real price-bar file or on a real file from another
-            platform, so send me a sample of both files on Upwork before ordering.
+            Before ordering, send me a sample of both files on Upwork, so I can tell you whether my tool
+            reads them.
           </p>
           <div>
             <a
@@ -230,8 +294,8 @@
           >
         </p>
         <p>
-          I work with Claude Code, and your files go through it. All communication is in writing, on
-          Upwork. No voice or video calls.
+          I work with Claude Code, and your files go through it. All communication is in writing:
+          on Upwork, or by email for a free audit. No voice or video calls.
         </p>
       </section>
     </main>

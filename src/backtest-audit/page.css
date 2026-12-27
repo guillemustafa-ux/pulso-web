@@ -1,56 +1,233 @@
-/* Only what the shared offer-page styles do not cover. */
-.muestra {
-  margin: 0;
+/* Only what the shared offer-page styles do not cover. This page reads as an inspection
+   sheet: one entry is measured, rows are ruled, and only the price keeps a box.
+   The shared styles come in through @import, not from page.ts: the build emits them as a
+   separate file that loads after this one, and they would win over the rules below. */
+@import '../supabase-rls/page.css';
+
+/* plain pointer here; the light stylus belongs to the home.
+   The site's secondary gray is too dull for a page that is mostly labels and numbers, so
+   it is lighter here. Set on body, not :root, so it wins whatever the stylesheet order. */
+body {
+  --ceniza: #d1c7b8;
+  cursor: auto;
+}
+
+/* the free audit is asked for in the chat, so its button is a real button */
+button.boton {
+  align-self: flex-start;
+  background: transparent;
+}
+
+.boton[hidden] {
+  display: none;
+}
+
+/* ===== Measured entry ===== */
+.medicion {
+  margin: 14px 0 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 18px;
 }
 
-.muestra img {
+.medicion svg {
   display: block;
   width: 100%;
-  height: auto;
-  border: 1px solid var(--linea);
-  border-radius: 10px;
 }
 
-.muestra figcaption {
+.medicion-plano {
+  display: grid;
+  gap: 14px 28px;
+  align-items: center;
+  padding: 18px 0;
+  border-block: 1px solid var(--linea);
+}
+
+.medicion path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.vela {
+  stroke: var(--ceniza);
+}
+
+.vela:not(.sube) {
+  fill: var(--ceniza);
+}
+
+.en-ventana {
+  stroke: var(--hueso);
+}
+
+.en-ventana:not(.sube) {
+  fill: var(--hueso);
+}
+
+.cota {
+  stroke: var(--ember);
+}
+
+.entrada {
+  fill: var(--ember);
+}
+
+.medicion text {
+  font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 15px; /* the drawing shrinks on phones; 13px once it has room */
+}
+
+.cota-texto {
+  fill: var(--hueso);
+}
+
+.cota-nombre {
+  fill: var(--ceniza);
+}
+
+.entrada-texto {
+  fill: var(--ember);
+  text-anchor: middle;
+}
+
+.lectura {
+  margin: 0;
+  font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lectura div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.lectura div + div {
+  border-top: 1px solid var(--linea);
+}
+
+.lectura dt {
+  color: var(--ceniza);
+}
+
+.lectura dd {
+  margin: 0;
+}
+
+.lectura-final dd {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--ember);
+}
+
+.medicion-regla {
+  display: grid;
+  gap: 8px;
+}
+
+.regla-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 13px;
+  color: var(--ceniza);
+}
+
+.regla-titulo span + span {
+  color: var(--ember);
+}
+
+.medicion-regla svg {
+  height: 24px;
+  border-bottom: 1px solid var(--ceniza);
+}
+
+.marca-ok {
+  stroke: var(--ceniza);
+}
+
+.marca-min {
+  stroke: var(--ember);
+}
+
+.medicion figcaption {
   color: var(--ceniza);
   font-size: 15px;
 }
 
+/* ===== Ruled rows instead of cards ===== */
 .preguntas {
   margin: 0;
   padding: 0;
   list-style: none;
   counter-reset: pregunta;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  border-bottom: 1px solid var(--linea);
 }
 
 .preguntas li {
   counter-increment: pregunta;
-  padding: 16px 18px;
-  border: 1px solid var(--linea);
-  border-radius: 10px;
-  background: var(--placa);
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  padding: 18px 0;
+  border-top: 1px solid var(--linea);
+}
+
+.preguntas li::before {
+  content: counter(pregunta);
+  grid-row: span 2;
+  font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 14px;
+  line-height: 30px;
+  color: var(--ember);
 }
 
 .preguntas strong {
-  display: block;
   font-family: 'Bricolage Grotesque', 'Segoe UI Semibold', 'Segoe UI', system-ui, sans-serif;
   font-weight: 500;
   font-size: 18px;
   margin-bottom: 4px;
 }
 
-.preguntas strong::before {
-  content: counter(pregunta) '. ';
-  color: var(--ember);
-}
-
 .preguntas span {
   color: var(--ceniza);
   font-size: 15.5px;
+}
+
+.entregables {
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.entregables li {
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--linea);
+  border-radius: 0;
+  background: none;
+}
+
+@media (min-width: 640px) {
+  .medicion-plano {
+    grid-template-columns: 1.75fr 1fr;
+  }
+
+  .medicion text {
+    font-size: 13px;
+  }
+
+  .entregables li {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: baseline;
+  }
+
+  .entregables strong {
+    margin-bottom: 0;
+  }
 }

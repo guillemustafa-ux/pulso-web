@@ -11,7 +11,7 @@ const GREETING =
 const SUGGESTIONS = [
   'My commission was set to zero. What now?',
   'What do I need to export from TradingView?',
-  'Does the audit work with MetaTrader 5?',
+  'What does the paid audit add to the checklist?',
 ];
 // Shown as a link by withLinks(). A visitor the assistant cannot answer still has a way forward.
 const ORDER_PAGE = document.querySelector<HTMLAnchorElement>(ORDER_LINK)?.href ?? 'Upwork order page';

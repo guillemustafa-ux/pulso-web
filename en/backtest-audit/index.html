@@ -176,8 +176,50 @@
         </button>
       </section>
 
+      <section class="rls-seccion" id="losing-streak" aria-labelledby="h-streak">
+        <div class="kicker">[ 02 // free calculator ]</div>
+        <h2 id="h-streak">How many losses in a row are normal?</h2>
+        <p>
+          It depends on two numbers: your win rate and how many trades you take. The more trades you take, the
+          longer the worst streak tends to get, even with the same strategy.
+        </p>
+        <noscript><p>This calculator needs JavaScript.</p></noscript>
+        <form class="pedido" id="streak-form" aria-labelledby="h-streak" novalidate hidden>
+          <div class="campo">
+            <label for="s-win">Win rate, in %</label>
+            <input id="s-win" name="win" type="number" inputmode="decimal" min="1" max="99" step="any" value="40" autocomplete="off" required />
+          </div>
+          <div class="campo">
+            <label for="s-trades">Number of trades</label>
+            <input id="s-trades" name="trades" type="number" inputmode="numeric" min="1" max="10000" step="1" value="100" autocomplete="off" required />
+          </div>
+          <div class="campo pedido-ancho">
+            <label for="s-streak">Your longest losing streak <span>(optional)</span></label>
+            <input id="s-streak" name="streak" type="number" inputmode="numeric" min="1" step="1" autocomplete="off" />
+          </div>
+          <div class="pedido-ancho" role="status">
+            <p class="pedido-aviso" id="streak-notice"></p>
+            <dl class="lectura" id="streak-result">
+              <div class="lectura-final"><dt>At least half the time, the longest losing streak is no longer than</dt><dd id="streak-median"></dd></div>
+              <div><dt>At least 19 times in 20, it is no longer than</dt><dd id="streak-limit"></dd></div>
+              <div id="streak-own"><dt id="streak-own-label"></dt><dd id="streak-chance"></dd></div>
+            </dl>
+            <p id="streak-reading"></p>
+          </div>
+        </form>
+        <p class="secundario">
+          This is exact math, not a simulation, and it runs in your browser: your numbers are not sent anywhere. It
+          assumes that each trade wins or loses independently of the others. Real losses can come in clusters, and
+          then streaks run longer. The calculator says nothing about whether the strategy makes money.
+        </p>
+        <p>
+          The answer is only as good as the win rate you put in. If yours comes from a backtest, check the backtest
+          first. <a href="#price">The first three audits are free →</a>
+        </p>
+      </section>
+
       <section class="rls-seccion" id="audit" aria-labelledby="h-audit">
-        <div class="kicker">[ 02 // the audit ]</div>
+        <div class="kicker">[ 03 // the audit ]</div>
         <h2 id="h-audit">What the audit does</h2>
         <p>
           I run up to 11 of 12 checks on your trade list and the price bars it traded on. They cover the
@@ -235,7 +277,7 @@
       </section>
 
       <section class="rls-seccion" id="price" aria-labelledby="h-price">
-        <div class="kicker">[ 03 // price ]</div>
+        <div class="kicker">[ 04 // price ]</div>
         <h2 id="h-price">The first three audits are free</h2>
         <p>
           I want real cases to show, so the first three cost nothing. You get the same verdict, report,
@@ -393,7 +435,7 @@
       </section>
 
       <section class="rls-seccion" id="who" aria-labelledby="h-who">
-        <div class="kicker">[ 04 // who does it ]</div>
+        <div class="kicker">[ 05 // who does it ]</div>
         <h2 id="h-who">Who does the audit</h2>
         <p>
           I'm Guillermo Mustafa,

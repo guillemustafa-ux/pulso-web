@@ -272,6 +272,15 @@ button.boton:disabled {
   font-size: 15px;
 }
 
+/* ===== Losing-streak calculator ===== */
+#losing-streak {
+  scroll-margin-top: 84px;
+}
+
+#streak-reading:not(:empty) {
+  margin-top: 12px;
+}
+
 /* ===== Ruled rows instead of cards ===== */
 .preguntas {
   margin: 0;

@@ -10,14 +10,17 @@ if (readTab(SOURCE_KEY) === null) {
   writeTab(SOURCE_KEY, new URLSearchParams(location.search).has('tv') ? 'tv' : 'other');
 }
 
+export function visitSource(): string {
+  return readTab(SOURCE_KEY) ?? (new URLSearchParams(location.search).has('tv') ? 'tv' : 'other');
+}
+
 export function count(event: 'view' | 'chat' | 'order'): void {
   const key = `backtest-audit:counted:${event}`;
   if (sent.has(event) || readTab(key) !== null) return;
   sent.add(event);
   writeTab(key, '1');
-  const source = readTab(SOURCE_KEY) ?? (new URLSearchParams(location.search).has('tv') ? 'tv' : 'other');
   // keepalive lets the request finish while the browser leaves for Upwork. A lost count is not worth an error.
-  post('/visit', { siteId: SITE_ID, source, event }, { keepalive: true }).catch(() => {});
+  post('/visit', { siteId: SITE_ID, source: visitSource(), event }, { keepalive: true }).catch(() => {});
 }
 
 count('view');

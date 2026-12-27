@@ -12,14 +12,126 @@ body {
   cursor: auto;
 }
 
-/* the free audit is asked for in the chat, so its button is a real button */
+/* the form is sent with a real button */
 button.boton {
   align-self: flex-start;
   background: transparent;
 }
 
-.boton[hidden] {
+button.boton:disabled {
+  border-color: var(--linea);
+  color: var(--ceniza);
+  background: transparent;
+  cursor: default;
+}
+
+/* ===== Free audit form ===== */
+#free-audit {
+  scroll-margin-top: 84px; /* the site header stays on top */
+}
+
+.pedido {
+  display: grid;
+  gap: 22px 28px;
+  max-width: 720px;
+  padding: 22px 0;
+  border-block: 1px solid var(--linea);
+}
+
+.pedido[hidden],
+.pedido [hidden] {
   display: none;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 1.45;
+}
+
+.campo legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.campo label span,
+.pedido .campo-nota {
+  color: var(--ceniza);
+}
+
+.pedido .campo-nota {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* 16px keeps iOS from zooming the page when the field takes the focus */
+.campo input:not([type='radio'], [type='checkbox']),
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #7d6f5d;
+  border-radius: 8px;
+  background-color: var(--placa);
+  color: var(--hueso);
+  color-scheme: dark;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo label:has([type='radio'], [type='checkbox']) {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 5px 0;
+}
+
+.campo [type='radio'],
+.campo [type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--ember);
+  color-scheme: dark;
+}
+
+.pedido-envio {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pedido-aviso:not(:empty),
+.pedido-listo {
+  padding-left: 14px;
+  border-left: 2px solid var(--mostaza);
+}
+
+.pedido-aviso:empty {
+  display: none;
+}
+
+.pedido-listo {
+  border-color: var(--verde);
+}
+
+/* on a phone the chat button would cover the field being filled in */
+@media (max-width: 640px) {
+  body:has(.pedido:focus-within) .chat-abrir {
+    display: none;
+  }
 }
 
 /* ===== Measured entry ===== */
@@ -213,6 +325,15 @@ button.boton {
 }
 
 @media (min-width: 640px) {
+  .pedido {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .pedido-ancho {
+    grid-column: 1 / -1;
+  }
+
   .medicion-plano {
     grid-template-columns: 1.75fr 1fr;
   }

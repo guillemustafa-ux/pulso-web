@@ -108,6 +108,13 @@ function withLinks(node: HTMLElement, text: string): void {
     link.target = '_blank';
     link.rel = 'noopener';
     if (link.matches(ORDER_LINK)) link.textContent = 'Upwork order page';
+    if (link.hash === '#free-audit') {
+      // The form is on this page: go to it instead of opening the page again.
+      link.href = link.hash;
+      link.target = '';
+      link.textContent = 'free audit form';
+      link.addEventListener('click', close);
+    }
     node.append(link, part.slice(url.length));
   }
 }

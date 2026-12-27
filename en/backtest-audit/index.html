@@ -257,13 +257,108 @@
             if you choose to sign it.
           </li>
           <li>
-            Ask in the chat and leave your email. I answer by email: whether a free place is still open, how
-            to send the files and when the audit will be ready.
+            You fill in the form below, so I have everything the audit needs. I answer by email with how to
+            send the files and when the audit will be ready.
           </li>
         </ul>
-        <button class="boton" type="button" data-open-chat hidden>
-          Ask for a free audit <span aria-hidden="true">→</span>
-        </button>
+
+        <h3 id="free-audit">Ask for a free audit</h3>
+        <noscript><p>This form needs JavaScript.</p></noscript>
+        <form class="pedido" id="audit-form" aria-labelledby="free-audit" hidden>
+          <div class="campo">
+            <label for="f-email">Your email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+          </div>
+          <div class="campo">
+            <label for="f-platform">Where did you run the backtest?</label>
+            <select id="f-platform" name="platform" required>
+              <option value="">Choose one</option>
+              <option>TradingView</option>
+              <option>MetaTrader 5</option>
+              <option>backtesting.py</option>
+              <option>freqtrade</option>
+              <option value="Other">Another platform</option>
+            </select>
+          </div>
+          <div class="campo pedido-ancho" data-when="platform" data-is="Other">
+            <label for="f-platform-other">Which platform?</label>
+            <input id="f-platform-other" name="platformOther" maxlength="100" required />
+          </div>
+          <fieldset class="campo pedido-ancho" data-when="platform" data-is="TradingView|MetaTrader 5">
+            <legend>Are the column names of your export in English?</legend>
+            <label><input type="radio" name="english" value="yes" required /> Yes</label>
+            <label><input type="radio" name="english" value="no" /> No</label>
+          </fieldset>
+          <div class="campo">
+            <label for="f-trades">How many closed trades are in the list?</label>
+            <input id="f-trades" name="trades" type="number" inputmode="numeric" min="30" max="10000000" aria-describedby="n-trades" required />
+            <p class="campo-nota" id="n-trades">At least 30.</p>
+          </div>
+          <div class="campo">
+            <label for="f-versions">How many versions did you try?</label>
+            <input id="f-versions" name="versions" type="number" inputmode="numeric" min="1" max="10000000" aria-describedby="n-versions" required />
+            <p class="campo-nota" id="n-versions">
+              Count every set of parameters, optimizer runs included. An estimate is fine.
+            </p>
+          </div>
+          <div class="campo">
+            <label for="f-trades-zone">Time zone of the trade list</label>
+            <input id="f-trades-zone" name="tradesZone" list="zones" maxlength="60" autocomplete="off" aria-describedby="n-zones" required />
+          </div>
+          <div class="campo">
+            <label for="f-bars-zone">Time zone of the price bars</label>
+            <input id="f-bars-zone" name="barsZone" list="zones" maxlength="60" autocomplete="off" aria-describedby="n-zones" required />
+          </div>
+          <p class="campo-nota pedido-ancho" id="n-zones">
+            For example UTC or America/New_York. In TradingView, click the clock below the chart to see it. If
+            you don't know, write “Not sure”.
+          </p>
+          <datalist id="zones">
+            <option value="UTC"></option>
+            <option value="America/New_York"></option>
+            <option value="America/Chicago"></option>
+            <option value="Europe/London"></option>
+            <option value="Europe/Berlin"></option>
+            <option value="Asia/Kolkata"></option>
+            <option value="Asia/Tokyo"></option>
+            <option value="Exchange time"></option>
+            <option value="Not sure"></option>
+          </datalist>
+          <fieldset class="campo pedido-ancho">
+            <legend>Where do the price bars come from?</legend>
+            <label><input type="radio" name="sameFeed" value="yes" required /> The same chart or platform as the backtest</label>
+            <label><input type="radio" name="sameFeed" value="no" /> Another source</label>
+          </fieldset>
+          <div class="campo pedido-ancho" data-when="sameFeed" data-is="no">
+            <label for="f-bars-from">Which source?</label>
+            <input id="f-bars-from" name="barsFrom" maxlength="100" aria-describedby="n-bars-from" required />
+            <p class="campo-nota" id="n-bars-from">
+              Prices differ between sources, so an honest trade can fall outside its bar.
+            </p>
+          </div>
+          <div class="campo pedido-ancho">
+            <label for="f-notes">Anything else I should know? <span>(optional)</span></label>
+            <textarea id="f-notes" name="notes" rows="3" maxlength="500"></textarea>
+          </div>
+          <div class="campo pedido-ancho">
+            <label>
+              <input type="checkbox" name="haveFiles" required />
+              I have both files, the trade list and its price bars, for the same symbol, time frame and dates.
+            </label>
+            <label>
+              <input type="checkbox" name="agree" required />
+              I agree that you may publish the verdict and the result of each check, as described above.
+            </label>
+          </div>
+          <div class="pedido-ancho pedido-envio">
+            <button class="boton" type="submit">Send the request</button>
+            <p class="campo-nota">
+              Your answers reach me as a private Telegram message. This site does not store them. Don't paste
+              passwords or account numbers.
+            </p>
+          </div>
+          <p class="pedido-aviso pedido-ancho" role="alert"></p>
+        </form>
 
         <h3>Or order it on Upwork</h3>
         <div class="precio">
@@ -310,7 +405,7 @@
         <a href="/">← Back to pulso</a><span class="secundario">, where I build in public (in Spanish).</span>
       </p>
       <p class="secundario">
-        This page counts visits, chats and clicks to Upwork. The count uses no cookies and does not record
+        This page counts visits, chats, free audit requests and clicks to Upwork. The count uses no cookies and does not record
         who you are.
       </p>
       <div class="firma">pulso · 2026</div>

@@ -3,3 +3,4 @@ import './page.css';
 import './assistant.css';
 import './visits.ts';
 import './assistant.ts';
+import './request.ts';

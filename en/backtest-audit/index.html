@@ -197,7 +197,7 @@
           </li>
           <li>
             <strong>A one-page reading</strong>
-            <span>From me, in plain language.</span>
+            <span>In plain language, written with Claude and approved by me.</span>
           </li>
           <li>
             <strong>One re-run</strong>
@@ -215,7 +215,7 @@
           As of December 2026, TradingView's free plan does not export chart data. If you cannot get the
           price bars, message me before ordering. I do not ask for your strategy code. I delete my copies of
           your files when the order closes. If you send a sample and do not order, I delete it too. For a
-          free audit, I delete them when it is finished, or when I tell you it cannot be done.
+          free audit, they are deleted as soon as the tool has run.
         </p>
 
         <h3>What I have tested it on so far</h3>
@@ -257,8 +257,8 @@
             if you choose to sign it.
           </li>
           <li>
-            You fill in the form below, so I have everything the audit needs. I answer by email with how to
-            send the files and when the audit will be ready.
+            You attach both files to the form below. My tool audits them, I review the result, and you get it
+            by email.
           </li>
         </ul>
 
@@ -282,19 +282,33 @@
           </div>
           <div class="campo pedido-ancho" data-when="platform" data-is="Other">
             <label for="f-platform-other">Which platform?</label>
-            <input id="f-platform-other" name="platformOther" maxlength="100" required />
-          </div>
-          <fieldset class="campo pedido-ancho" data-when="platform" data-is="TradingView|MetaTrader 5">
-            <legend>Are the column names of your export in English?</legend>
-            <label><input type="radio" name="english" value="yes" required /> Yes</label>
-            <label><input type="radio" name="english" value="no" /> No</label>
-          </fieldset>
-          <div class="campo">
-            <label for="f-trades">How many closed trades are in the list?</label>
-            <input id="f-trades" name="trades" type="number" inputmode="numeric" min="30" max="10000000" aria-describedby="n-trades" required />
-            <p class="campo-nota" id="n-trades">At least 30.</p>
+            <input id="f-platform-other" name="platformOther" maxlength="100" aria-describedby="n-platform-other" required />
+            <p class="campo-nota" id="n-platform-other">
+              My tool has no reader for it, so your list has to be a CSV with these columns: side (long or short),
+              entry_time, exit_time, entry_price, exit_price, quantity, pnl.
+            </p>
           </div>
           <div class="campo">
+            <label for="f-trades-file">List of trades</label>
+            <input id="f-trades-file" name="tradesFile" type="file" accept=".csv,.html,.htm,.json,.zip" aria-describedby="n-trades-file" required />
+            <p class="campo-nota" id="n-trades-file">
+              With at least 30 closed trades. A CSV, the HTML report of MetaTrader 5, or the zip or JSON of freqtrade.
+            </p>
+          </div>
+          <div class="campo">
+            <label for="f-bars-file">Price bars</label>
+            <input id="f-bars-file" name="barsFile" type="file" accept=".csv" aria-describedby="n-bars-file" required />
+            <p class="campo-nota" id="n-bars-file">
+              A CSV with time, open, high, low and close, for the same symbol, time frame and dates.
+            </p>
+          </div>
+          <div class="campo pedido-ancho" data-when="platform" data-is="TradingView|MetaTrader 5">
+            <label>
+              <input type="checkbox" name="english" required />
+              The column names of my list of trades are in English. My tool does not read them in another language.
+            </label>
+          </div>
+          <div class="campo pedido-ancho">
             <label for="f-versions">How many versions did you try?</label>
             <input id="f-versions" name="versions" type="number" inputmode="numeric" min="1" max="10000000" aria-describedby="n-versions" required />
             <p class="campo-nota" id="n-versions">
@@ -310,8 +324,9 @@
             <input id="f-bars-zone" name="barsZone" list="zones" maxlength="60" autocomplete="off" aria-describedby="n-zones" required />
           </div>
           <p class="campo-nota pedido-ancho" id="n-zones">
-            For example UTC or America/New_York. In TradingView, click the clock below the chart to see it. If
-            you don't know, write “Not sure”.
+            For example America/New_York, UTC or UTC-3. A city is better than an offset, because it follows
+            daylight saving time. In TradingView, the clock below the chart shows it. MetaTrader 5 uses the time of
+            your broker's server.
           </p>
           <datalist id="zones">
             <option value="UTC"></option>
@@ -321,8 +336,6 @@
             <option value="Europe/Berlin"></option>
             <option value="Asia/Kolkata"></option>
             <option value="Asia/Tokyo"></option>
-            <option value="Exchange time"></option>
-            <option value="Not sure"></option>
           </datalist>
           <fieldset class="campo pedido-ancho">
             <legend>Where do the price bars come from?</legend>
@@ -342,19 +355,17 @@
           </div>
           <div class="campo pedido-ancho">
             <label>
-              <input type="checkbox" name="haveFiles" required />
-              I have both files, the trade list and its price bars, for the same symbol, time frame and dates.
-            </label>
-            <label>
               <input type="checkbox" name="agree" required />
               I agree that you may publish the verdict and the result of each check, as described above.
             </label>
           </div>
           <div class="pedido-ancho pedido-envio">
-            <button class="boton" type="submit">Send the request</button>
+            <button class="boton" type="submit">Send the files</button>
             <p class="campo-nota">
-              Your answers reach me as a private Telegram message. This site does not store them. Don't paste
-              passwords or account numbers.
+              Your files go to my server on Cloudflare and to a private GitHub job, where my tool reads them. They are
+              deleted as soon as it has run, or after a week if it cannot run. Claude gets your answers and the result, not the files. I get your answers
+              and the report as private Telegram messages. Cloudflare's recovery copies expire within 30 days. Don't
+              send passwords or account numbers.
             </p>
           </div>
           <p class="pedido-aviso pedido-ancho" role="alert"></p>
@@ -394,7 +405,8 @@
           >
         </p>
         <p>
-          I work with Claude Code, and your files go through it. All communication is in writing:
+          I work with Claude Code, and the files of a paid audit go through it. For a free audit, only your
+          answers and the result go through Claude. All communication is in writing:
           on Upwork, or by email for a free audit. No voice or video calls.
         </p>
       </section>

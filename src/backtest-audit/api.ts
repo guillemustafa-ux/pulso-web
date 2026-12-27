@@ -19,7 +19,7 @@ export function writeTab(key: string, value: string): void {
   }
 }
 
-// A text body keeps this a simple request, so the browser sends no preflight.
+// A text body, or a blob without a type, keeps this a simple request, so the browser sends no preflight.
 export function post(path: string, body: object, init: RequestInit = {}): Promise<Response> {
-  return fetch(API + path, { ...init, method: 'POST', body: JSON.stringify(body) });
+  return fetch(API + path, { ...init, method: 'POST', body: body instanceof Blob ? body : JSON.stringify(body) });
 }

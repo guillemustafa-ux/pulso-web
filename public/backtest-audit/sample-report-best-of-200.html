@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtest audit: trades.csv</title>
+<style>
+:root { --bg: #ffffff; --fg: #1d232b; --muted: #5b6573; --line: #d5dae1; --panel: #f5f7fa; --accent: #2f5d9e;
+  --pass: #1f7a3f; --warn: #9a6200; --fail: #b3261e; --na: #5b6573; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14181d; --fg: #e3e7ec; --muted: #9aa4b1; --line: #2e353e; --panel: #1b2027; --accent: #7fa7e0;
+    --pass: #5cc47f; --warn: #e0a83a; --fail: #f07a70; --na: #9aa4b1; }
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 980px; padding: 24px 16px 48px; background: var(--bg); color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1 { font-size: 1.6rem; margin: 0 0 16px; }
+h2 { font-size: 1.2rem; margin: 32px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 1.05rem; margin: 0 0 8px; }
+h4 { font-size: 0.95rem; margin: 16px 0 6px; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 0.9rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+.scroll { overflow-x: auto; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 8px 0; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.verdict { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.verdict .label { font-size: 1.4rem; font-weight: 700; margin: 0 0 4px; text-transform: capitalize; }
+.finding { border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 16px 0; }
+.status { display: inline-block; min-width: 7.5em; font-weight: 700; text-transform: uppercase; font-size: 0.8rem;
+  letter-spacing: 0.04em; }
+.status-pass { color: var(--pass); } .status-warn { color: var(--warn); }
+.status-fail { color: var(--fail); } .status-not_applicable { color: var(--na); }
+.muted { color: var(--muted); }
+svg { width: 100%; height: auto; max-width: 640px; display: block; margin: 8px 0; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .series { fill: none; stroke: var(--accent); stroke-width: 2; }
+svg .dot { fill: var(--accent); }
+svg .threshold { stroke: var(--fail); stroke-width: 1.5; }
+svg text { fill: var(--muted); font-size: 11px; font-family: system-ui, sans-serif; }
+footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 8px; }
+</style>
+</head>
+<body>
+<p style="margin:0 0 16px;padding:8px 12px;border:1px solid #b7791f;border-radius:6px;background:#fff8e1;color:#5c3d00;font-weight:600">Sample report &middot; synthetic data. <a href="/en/backtest-audit/" style="color:#5c3d00">Back to the checklist</a></p>
+<h1>Backtest audit</h1>
+<section id="verdict" class="verdict">
+<p class="label">not credible</p>
+<p>Not credible as an edge: 1 evidence check failed, so the returns show no edge beyond what noise gives; 11 of 12 checks could run.</p>
+<p class="muted">Rule V3. Findings behind it: <a href="#finding-stat.deflated_sharpe">stat.deflated_sharpe</a>.</p>
+</section>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>File</dt><dd>trades.csv</dd>
+<dt>Format</dt><dd>generic</dd>
+<dt>Trades</dt><dd>200</dd>
+<dt>Period (UTC)</dt><dd>2024-01-01 05:00 to 2024-04-09 18:00</dd>
+<dt>Symbols</dt><dd>SYNTH</dd>
+<dt>Time zone</dt><dd>UTC</dd>
+<dt>Declared variants tried (N)</dt><dd>200</dd>
+<dt>Seed</dt><dd>0</dd>
+<dt>Bars</dt><dd><ul><li>SYNTH: 2400 bars of 1 h, 2024-01-01 00:00 to 2024-04-10 00:00, times read in UTC</li></ul></dd>
+<dt>Open trades dropped</dt><dd>0</dd>
+<dt>Importer notes</dt><dd>none</dd>
+<dt>Tool version</dt><dd>0.1.0</dd>
+</dl>
+</section>
+<section id="equity">
+<h2>Equity</h2>
+<p class="muted">Cumulative net PnL, marked when each trade closes.</p>
+<svg viewBox="0 0 640 240" role="img" aria-label="Cumulative net PnL by exit time">
+<title>Cumulative net PnL by exit time</title>
+<line class="axis" x1="72" y1="196" x2="624" y2="196"/>
+<line class="axis" x1="72" y1="16" x2="72" y2="196"/>
+<polyline class="series" points="72.00,189.59 72.23,196.00 73.16,190.49 75.70,186.49 76.16,187.13 84.02,183.84 87.25,181.78 93.95,179.15 94.64,183.38 100.65,178.52 100.88,172.18 108.51,170.02 109.43,165.86 114.05,163.20 118.90,157.93 123.76,162.91 126.53,160.24 132.08,158.10 135.08,163.52 135.77,163.53 136.70,155.10 136.93,158.25 137.16,152.20 140.86,143.32 142.24,144.95 144.55,144.46 145.25,149.62 146.17,150.77 148.25,151.06 153.56,147.58 155.41,145.27 158.88,137.71 160.03,142.32 166.97,142.24 167.20,140.97 167.66,138.63 176.21,144.33 181.29,131.72 182.68,130.08 186.14,127.33 191.69,125.12 191.69,127.83 200.24,131.89 200.47,128.86 202.09,123.98 204.40,124.56 208.79,117.38 209.94,112.73 210.87,116.57 217.34,119.52 218.49,115.00 224.04,118.57 224.04,122.13 225.42,120.26 233.28,111.59 233.74,108.74 233.97,111.55 234.67,112.37 240.21,113.68 245.76,104.79 258.93,105.25 266.32,111.17 267.48,114.79 270.94,119.07 273.71,120.63 276.03,119.35 278.34,120.31 281.11,114.69 283.65,109.30 287.12,105.54 292.89,97.35 299.59,97.78 306.06,94.37 306.99,93.53 307.91,96.05 314.38,94.23 315.07,100.30 321.77,98.05 322.47,100.16 330.56,94.90 330.79,98.16 332.87,98.75 333.56,97.54 338.41,92.37 341.18,99.96 341.41,100.48 342.57,103.89 343.49,103.70 343.49,103.50 344.88,101.25 345.34,96.42 349.73,99.31 351.58,96.40 351.81,97.45 357.36,100.35 357.59,96.00 357.82,104.32 357.82,96.46 358.98,89.08 365.44,81.39 366.14,84.50 367.76,86.27 368.22,88.04 368.68,92.71 368.68,88.50 373.76,88.78 377.00,93.84 377.69,99.27 378.38,99.77 392.71,104.02 396.64,101.24 397.10,94.54 399.87,89.90 408.42,84.92 413.97,90.37 414.43,87.63 416.28,88.37 420.67,81.89 421.13,81.14 426.68,80.26 429.45,86.81 431.07,88.53 433.61,83.61 439.38,79.57 440.54,77.54 440.77,80.79 443.08,90.09 445.62,89.99 446.78,80.97 448.86,80.67 450.94,82.11 451.17,83.02 451.40,82.02 451.40,83.61 453.71,77.20 455.33,68.13 457.41,66.55 458.79,66.81 461.57,58.91 473.58,62.33 475.89,65.54 482.36,67.22 487.91,63.36 488.83,54.07 489.99,49.50 490.45,47.96 492.30,45.92 493.45,40.43 500.85,45.67 501.31,47.97 501.31,50.27 501.77,48.78 502.46,41.91 503.16,39.86 505.70,45.07 507.55,43.58 513.78,41.18 514.71,40.36 516.10,38.85 516.10,37.34 518.87,28.10 525.34,23.09 530.42,26.49 533.42,22.54 534.81,21.43 544.28,18.79 546.36,19.82 549.60,18.72 551.91,16.00 555.61,23.32 555.61,30.65 555.61,37.97 556.99,42.86 556.99,47.75 558.15,50.77 559.77,50.02 559.77,49.28 562.77,55.02 568.08,53.92 568.31,58.11 572.24,63.54 573.86,63.51 574.32,66.27 576.17,66.76 576.17,67.24 577.56,67.18 579.87,73.18 584.03,62.24 590.73,56.30 595.58,57.54 595.58,58.79 599.97,56.27 601.13,61.03 602.28,54.22 603.20,57.01 607.83,53.54 609.91,55.52 612.45,54.18 613.83,55.12 622.84,62.22 624.00,59.44"/>
+<text x="66" y="20" text-anchor="end">28.70629104</text>
+<text x="66" y="196" text-anchor="end">-1.060587658</text>
+<text x="72" y="212" text-anchor="start">2024-01-01</text>
+<text x="624" y="212" text-anchor="end">2024-04-09</text>
+<text x="348.00" y="234" text-anchor="middle">Exit time (UTC)</text>
+<text x="12" y="106.00" text-anchor="middle" transform="rotate(-90 12 106.00)">Net PnL (account currency)</text>
+</svg>
+</section>
+<section id="findings">
+<h2>Findings</h2>
+<div class="scroll"><table>
+<tr><th>Tier</th><th>Check</th><th>Title</th><th>Status</th><th>Summary</th></tr>
+<tr><td>integrity</td><td><a href="#finding-fill.at_extreme">fill.at_extreme</a></td><td>Entries at the bar's best price</td><td><span class="status status-pass">pass</span></td><td>0 of 200 covered entries (0.0%) are at the best price of their fill window (the bar a fill is stamped in, plus the bar that just closed when the stamp is exactly a bar's open); at the base rate of 0.04% the bars show, 0 or more happen by chance with probability 1.</td></tr>
+<tr><td>integrity</td><td><a href="#finding-fill.outside_bar">fill.outside_bar</a></td><td>Fills inside the bar's range</td><td><span class="status status-pass">pass</span></td><td>0 of 400 covered fills (0.0%) are outside the price range of their bar.</td></tr>
+<tr><td>integrity</td><td><a href="#finding-fill.same_bar">fill.same_bar</a></td><td>Profit from same-bar trades</td><td><span class="status status-pass">pass</span></td><td>0 of 200 classified trades (0.0%) open and close in the same bar; they carry 0 of a total net PnL of 21.5231, leaving 21.5231 without them.</td></tr>
+<tr><td>integrity</td><td><a href="#finding-fill.zero_adverse">fill.zero_adverse</a></td><td>Trades that never went against their entry</td><td><span class="status status-pass">pass</span></td><td>0 of 200 trades (0.0%) never moved against their entry price.</td></tr>
+<tr><td>evidence</td><td><a href="#finding-stat.deflated_sharpe">stat.deflated_sharpe</a></td><td>Deflated Sharpe ratio</td><td><span class="status status-fail">fail</span></td><td>On 100 daily returns, a Sharpe ratio of 0.201 per period gives a deflated Sharpe ratio of 0.2597 at N = 200, below 0.5: the observed Sharpe ratio is under the 0.2779 per period that the best of 200 noise strategies is expected to show, so the result is consistent with noise. Break-even: it stays significant up to N = 1. The observations are not independent (14 trades open before an earlier one closes, so their returns overlap): the confidence level is overstated.</td></tr>
+<tr><td>evidence</td><td><a href="#finding-stat.min_track_record">stat.min_track_record</a></td><td>Minimum track record length</td><td><span class="status status-warn">warn</span></td><td>The record has 100 daily observations; its Sharpe ratio of 0.201 per period needs 552, so it is 452 observations short (1.24 years). The observations are not independent (14 trades open before an earlier one closes, so their returns overlap): the confidence level is overstated.</td></tr>
+<tr><td>evidence</td><td><a href="#finding-stat.outcomes">stat.outcomes</a></td><td>Streaks, win rate and payoff</td><td><span class="status status-pass">pass</span></td><td>200 trades: win rate 0.55, profit factor 1.43, runs-test z 0. Nothing out of what independent, plausible trades give.</td></tr>
+<tr><td>evidence</td><td><a href="#finding-stat.random_entry">stat.random_entry</a></td><td>Edge over random entries</td><td><span class="status status-warn">warn</span></td><td>Mean gross return per trade 0.1411% against 80000 random-entry runs with mean -0.0009% (exits at the close, the harder convention to beat): it beats a share 0.9976 of them, so the chance that it beats the best of N = 200 is 0.617.</td></tr>
+<tr><td>realism</td><td><a href="#finding-cost.breakeven">cost.breakeven</a></td><td>Break-even extra cost</td><td><span class="status status-pass">pass</span></td><td>The mean net return of 10.11 bps per trade is erased by 10.11 bps of extra cost; the edge before commission is 3.53 times the commission of 3.998 bps.</td></tr>
+<tr><td>realism</td><td><a href="#finding-cost.zero_commission">cost.zero_commission</a></td><td>Commission charged</td><td><span class="status status-pass">pass</span></td><td>200 of 200 trades paid commission.</td></tr>
+<tr><td>realism</td><td><a href="#finding-engine.tick_model">engine.tick_model</a></td><td>Intrabar price model</td><td><span class="status status-not_applicable">not applicable</span></td><td>Not run: the input lacks the engine's tick model.</td></tr>
+<tr><td>realism</td><td><a href="#finding-fill.size_vs_volume">fill.size_vs_volume</a></td><td>Trade size against bar volume</td><td><span class="status status-pass">pass</span></td><td>0 of 400 covered fills (0.0%) are above 10% of the volume traded in their window, 0 above all of it; the largest is 0.0005 times the window volume.</td></tr>
+</table></div>
+<article id="finding-fill.at_extreme" class="finding">
+<h3><span class="status status-pass">pass</span> Entries at the bar's best price <code>fill.at_extreme</code></h3>
+<p class="muted">Tier: integrity</p>
+<p>0 of 200 covered entries (0.0%) are at the best price of their fill window (the bar a fill is stamped in, plus the bar that just closed when the stamp is exactly a bar's open); at the base rate of 0.04% the bars show, 0 or more happen by chance with probability 1.</p>
+<h4>Metrics</h4>
+<div class="scroll"><table>
+<tr><th>Metric</th><th>Value</th><th>Unit</th></tr>
+<tr><td>covered entries</td><td>200</td><td></td></tr>
+<tr><td>entries at the extreme</td><td>0</td><td></td></tr>
+<tr><td>share at the extreme</td><td>0</td><td></td></tr>
+<tr><td>base rate</td><td>0.0004182</td><td></td></tr>
+<tr><td>bars in span</td><td>2390</td><td></td></tr>
+<tr><td>tail probability</td><td>1</td><td></td></tr>
+<tr><td>exits at the extreme</td><td>0</td><td></td></tr>
+</table></div>
+<dl>
+<dt>Inputs required</dt><dd>trades, ohlcv</dd>
+<dt>Inputs missing</dt><dd>none</dd>
+<dt><strong>Cannot determine</strong></dt><dd>Whether an entry at the exact extreme knew the bar's range or was a resting limit order that the engine filled on touch. The order type and intrabar prices would settle it.</dd>
+<dt>Source</dt><dd>Engineering heuristic; no published source.</dd>
+</dl>
+</article>
+<article id="finding-fill.outside_bar" class="finding">
+<h3><span class="status status-pass">pass</span> Fills inside the bar's range <code>fill.outside_bar</code></h3>
+<p class="muted">Tier: integrity</p>
+<p>0 of 400 covered fills (0.0%) are outside the price range of their bar.</p>
+<h4>Metrics</h4>
+<div class="scroll"><table>
+<tr><th>Metric</th><th>Value</th><th>Unit</th></tr>
+<tr><td>covered fills</td><td>400</td><td></td></tr>
+<tr><td>fills not covered</td><td>0</td><td></td></tr>
+<tr><td>outside fills</td><td>0</td><td></td></tr>
+<tr><td>outside share</td><td>0</td><td></td></tr>
+<tr><td>best clock shift</td><td>0</td><td>h</td></tr>
+<tr><td>outside share at best shift</td><td>0</td><td></td></tr>
+</table></div>
+<h4>Fills outside their bar, by clock shift</h4>
+<svg viewBox="0 0 640 240" role="img" aria-label="Fills outside their bar, by clock shift">
+<title>Fills outside their bar, by clock shift</title>
+<line class="axis" x1="72" y1="196" x2="624" y2="196"/>
+<line class="axis" x1="72" y1="16" x2="72" y2="196"/>
+<line class="threshold" x1="72" y1="191.25" x2="624" y2="191.25" stroke-dasharray="6 4"/>
+<text x="624" y="187.25" text-anchor="end">0.02</text>
+<polyline class="series" points="72.00,16.00 91.71,31.00 111.43,33.40 131.14,34.60 150.86,34.41 170.57,39.59 190.29,34.81 210.00,45.56 229.71,49.51 249.43,46.91 269.14,55.22 288.86,73.04 308.57,92.64 328.29,148.48 348.00,196.00 367.71,196.00 387.43,153.83 407.14,86.70 426.86,67.70 446.57,56.41 466.29,41.77 486.00,36.61 505.71,30.64 525.43,27.05 545.14,26.46 564.86,29.02 584.57,23.80 604.29,20.80 624.00,22.60"/>
+<text x="66" y="20" text-anchor="end">0.7576</text>
+<text x="66" y="196" text-anchor="end">0</text>
+<text x="72" y="212" text-anchor="start">-14</text>
+<text x="624" y="212" text-anchor="end">14</text>
+<text x="348.00" y="234" text-anchor="middle">shift (h)</text>
+<text x="12" y="106.00" text-anchor="middle" transform="rotate(-90 12 106.00)">share of covered fills outside</text>
+</svg>
+<dl>
+<dt>Inputs required</dt><dd>trades, ohlcv</dd>
+<dt>Inputs missing</dt><dd>none</dd>
+<dt><strong>Cannot determine</strong></dt><dd>Why a fill is outside its bar: look-ahead, a wrong timestamp or time zone and a different data feed leave the same trace. The quotes of the feed the backtest ran on would settle it.</dd>
+<dt>Source</dt><dd>Engineering heuristic; no published source.</dd>
+</dl>
+</article>
+<article id="finding-fill.same_bar" class="finding">
+<h3><span class="status status-pass">pass</span> Profit from same-bar trades <code>fill.same_bar</code></h3>
+<p class="muted">Tier: integrity</p>
+<p>0 of 200 classified trades (0.0%) open and close in the same bar; they carry 0 of a total net PnL of 21.5231, leaving 21.5231 without them.</p>
+<h4>Metrics</h4>
+<div class="scroll"><table>
+<tr><th>Metric</th><th>Value</th><th>Unit</th></tr>
+<tr><td>classified trades</td><td>200</td><td></td></tr>
+<tr><td>unclassified trades</td><td>0</td><td></td></tr>
+<tr><td>same-bar trades</td><td>0</td><td></td></tr>
+<tr><td>same-bar share</td><td>0</td><td></td></tr>
+<tr><td>PnL of same-bar trades</td><td>0</td><td>account currency</td></tr>
+<tr><td>PnL of all trades</td><td>21.52311759</td><td>account currency</td></tr>
+<tr><td>PnL without same-bar trades</td><td>21.52311759</td><td>account currency</td></tr>
+</table></div>
+<dl>
+<dt>Inputs required</dt><dd>trades</dd>
+<dt>Inputs missing</dt><dd>none</dd>
+<dt><strong>Cannot determine</strong></dt><dd>The order of prices inside one bar: a bar's open, high, low and close do not say whether the high came before the low. Intrabar data would settle it.</dd>
+<dt>Source</dt><dd>Engineering heuristic; no published source.</dd>
+</dl>
+</article>
+<article id="finding-fill.zero_adverse" class="finding">
+<h3><span class="status status-pass">pass</span> Trades that never went against their entry <code>fill.zero_adverse</code></h3>
+<p class="muted">Tier: integrity</p>
+<p>0 of 200 trades (0.0%) never moved against their entry price.</p>
+<h4>Metrics</h4>
+<div class="scroll"><table>
+<tr><th>Metric</th><th>Value</th><th>Unit</th></tr>
+<tr><td>trades</td><td>200</td><td></td></tr>
+<tr><td>trades with no adverse excursion</td><td>0</td><td></td></tr>
+<tr><td>share with no adverse excursion</td><td>0</td><td></td></tr>
+</table></div>
+<dl>
+<dt>Inputs required</dt><dd>trades, excursions</dd>
+<dt>Inputs missing</dt><dd>none</dd>
+<dt><strong>Cannot determine</strong></dt><dd>Why a trade never went against its entry. A limit order filled at the turn and an entry that knew the low look the same, and excursions are as coarse as the bars the source computed them on.</dd>
+<dt>Source</dt><dd>Engineering heuristic; no published source.</dd>
+</dl>
+</article>
+<article id="finding-stat.deflated_sharpe" class="finding">
+<h3><span class="status status-fail">fail</span> Deflated Sharpe ratio <code>stat.deflated_sharpe</code></h3>
+<p class="muted">Tier: evidence</p>
+<p>On 100 daily returns, a Sharpe ratio of 0.201 per period gives a deflated Sharpe ratio of 0.2597 at N = 200, below 0.5: the observed Sharpe ratio is under the 0.2779 per period that the best of 200 noise strategies is expected to show, so the result is consistent with noise. Break-even: it stays significant up to N = 1. The observations are not independent (14 trades open before an earlier one closes, so their returns overlap): the confidence level is overstated.</p>
+<h4>Metrics</h4>
+<div class="scroll"><table>
+<tr><th>Metric</th><th>Value</th><th>Unit</th></tr>
+<tr><td>sampling frequency</td><td>daily</td><td></td></tr>
+<tr><td>observations (T)</td><td>100</td><td></td></tr>
+<tr><td>Sharpe ratio per period</td><td>0.201</td><td></td></tr>
+<tr><td>annualised Sharpe ratio</td><td>3.84</td><td></td></tr>
+<tr><td>skewness</td><td>-1.508</td><td></td></tr>
+<tr><td>kurtosis (raw)</td><td>11.79</td><td></td></tr>
+<tr><td>declared trials (N)</td><td>200</td><td></td></tr>
+<tr><td>trial Sharpe variance (V)</td><td>0.0101</td><td></td></tr>
+<tr><td>expected maximum Sharpe ratio</td><td>0.2779</td><td></td></tr>
+<tr><td>PSR(0)</td><td>0.9538</td><td></td></tr>
+<tr><td>DSR</td><td>0.2597</td><td></td></tr>
+<tr><td>break-even N</td><td>2</td><td></td></tr>
+<tr><td>largest / median entry notional</td><td>1.17</td><td></td></tr>
+</table></div>
+<h4>Deflated Sharpe ratio by number of trials</h4>
+<svg viewBox="0 0 640 240" role="img" aria-label="Deflated Sharpe ratio by number of trials">
+<title>Deflated Sharpe ratio by number of trials</title>
+<line class="axis" x1="72" y1="196" x2="624" y2="196"/>
+<line class="axis" x1="72" y1="16" x2="72" y2="196"/>
+<line class="threshold" x1="72" y1="16.85" x2="624" y2="16.85" stroke-dasharray="6 4"/>
+<text x="624" y="12.85" text-anchor="end">0.95</text>
+<polyline class="series" points="72.00,16.00 127.39,29.42 200.61,61.03 256.00,85.91 311.39,109.63 384.61,137.52 440.00,155.43 495.39,170.55 568.61,186.55 624.00,196.00"/>
+<text x="66" y="20" text-anchor="end">0.9538</text>
+<text x="66" y="196" text-anchor="end">0.1455</text>
+<text x="72" y="212" text-anchor="start">1</text>
+<text x="624" y="212" text-anchor="end">1000</text>
+<text x="348.00" y="234" text-anchor="middle">trials (N) (log scale)</text>
+<text x="12" y="106.00" text-anchor="middle" transform="rotate(-90 12 106.00)">DSR</text>
+</svg>
+<dl>
+<dt>Inputs required</dt><dd>trades</dd>
+<dt>Inputs missing</dt><dd>none</dd>
+<dt><strong>Cannot determine</strong></dt><dd>The true number of variants tried: N is declared, and correlated variants count for fewer than N independent ones. With one trade list the variance of the trial Sharpe ratios is the null value, and position sizing is normalised away. The trials matrix would settle it. The test treats the evidence observations as independent: overlapping positions, or trades that exit on the same day in a per-trade series, are serially dependent, so a pass on them is capped at warn.</dd>
+<dt>Source</dt><dd>Bailey &amp; López de Prado (2014), "The Deflated Sharpe Ratio"; Bailey &amp; López de Prado (2012), "The Sharpe Ratio Efficient Frontier".</dd>
+</dl>
+</article>
+<article id="finding-stat.min_track_record" class="finding">
+<h3><span class="status status-warn">warn</span> Minimum track record length <code>stat.min_track_record</code></h3>
+<p class="muted">Tier: evidence</p>
+<p>The record has 100 daily observations; its Sharpe ratio of 0.201 per period needs 552, so it is 452 observations short (1.24 years). The observations are not independent (14 trades open before an earlier one closes, so their returns overlap): the confidence level is overstated.</p>
+<h4>Metrics</h4>
+<div class="scroll"><table>
+<tr><th>Metric</th><th>Value</th><th>Unit</th></tr>
+<tr><td>sampling frequency</td><td>daily</td><td></td></tr>
+<tr><td>observations (T)</td><td>100</td><td></td></tr>
+<tr><td>Sharpe ratio per period</td><td>0.201</td><td></td></tr>
+<tr><td>benchmark Sharpe ratio (SR*)</td><td>0.2779</td><td></td></tr>
+<tr><td>minimum track record (observations)</td><td>552.4</td><td></td></tr>
+<tr><td>minimum track record (years)</td><td>1.513</td><td></td></tr>
+<tr><td>shortfall (observations)</td><td>452.4</td><td></td></tr>
+<tr><td>shortfall (years)</td><td>1.239</td><td></td></tr>
+</table></div>
+<dl>
+<dt>Inputs required</dt><dd>trades</dd>
+<dt>Inputs missing</dt><dd>none</dd>
+<dt><strong>Cannot determine</strong></dt><dd>Whether the Sharpe ratio will persist: the minimum track record length assumes it does, and it assumes independent observations, so on overlapping positions a pass is capped at warn.</dd>
+<dt>Source</dt><dd>Bailey &amp; López de Prado (2012), "The Sharpe Ratio Efficient Frontier".</dd>
+</dl>
+</article>
+<article id="finding-stat.outcomes" class="finding">
+<h3><span class="status status-pass">pass</span> Streaks, win rate and payoff <code>stat.outcomes</code></h3>
+<p class="muted">Tier: evidence</p>
+<p>200 trades: win rate 0.55, profit factor 1.43, runs-test z 0. Nothing out of what independent, plausible trades give.</p>
+<h4>Metrics</h4>
+<div class="scroll"><table>
+<tr><th>Metric</th><th>Value</th><th>Unit</th></tr>
+<tr><td>trades</td><td>200</td><td></td></tr>
+<tr><td>win rate</td><td>0.55</td><td></td></tr>
+<tr><td>payoff ratio</td><td>1.171</td><td></td></tr>
+<tr><td>profit factor</td><td>1.431</td><td></td></tr>
+<tr><td>longest winning streak</td><td>7</td><td></td></tr>
+<tr><td>longest losing streak</td><td>6</td><td></td></tr>
+<tr><td>runs-test z</td><td>0</td><td></td></tr>
+</table></div>
+<dl>
+<dt>Inputs required</dt><dd>trades</dd>
+<dt>Inputs missing</dt><dd>none</dd>
+<dt><strong>Cannot determine</strong></dt><dd>Why outcomes cluster or why almost every trade wins: a regime, a martingale that hides its tail and look-ahead produce the same profile.</dd>
+<dt>Source</dt><dd>Wald &amp; Wolfowitz (1940), "On a test whether two samples are from the same population", for the runs test; the win-rate and profit-factor thresholds are an engineering heuristic.</dd>
+</dl>
+</article>
+<article id="finding-stat.random_entry" class="finding">
+<h3><span class="status status-warn">warn</span> Edge over random entries <code>stat.random_entry</code></h3>
+<p class="muted">Tier: evidence</p>
+<p>Mean gross return per trade 0.1411% against 80000 random-entry runs with mean -0.0009% (exits at the close, the harder convention to beat): it beats a share 0.9976 of them, so the chance that it beats the best of N = 200 is 0.617.</p>
+<h4>Metrics</h4>
+<div class="scroll"><table>
+<tr><th>Metric</th><th>Value</th><th>Unit</th></tr>
+<tr><td>strategy mean return</td><td>0.001411</td><td></td></tr>
+<tr><td>null mean return</td><td>-8.669e-06</td><td></td></tr>
+<tr><td>null 95th percentile</td><td>0.0008169</td><td></td></tr>
+<tr><td>F</td><td>0.9976</td><td></td></tr>
+<tr><td>F (exit at the close)</td><td>0.9976</td><td></td></tr>
+<tr><td>F (exit at the open)</td><td>1</td><td></td></tr>
+<tr><td>null exit convention</td><td>close</td><td></td></tr>
+<tr><td>trials</td><td>200</td><td></td></tr>
+<tr><td>p_best</td><td>0.6169</td><td></td></tr>
+<tr><td>null runs</td><td>80000</td><td></td></tr>
+<tr><td>max attainable p_best</td><td>0.9975</td><td></td></tr>
+<tr><td>covered trades</td><td>200</td><td></td></tr>
+<tr><td>long trades</td><td>86</td><td></td></tr>
+<tr><td>short trades</td><td>114</td><td></td></tr>
+</table></div>
+<dl>
+<dt>Inputs required</dt><dd>trades, ohlcv</dd>
+<dt>Inputs missing</dt><dd>none</dd>
+<dt><strong>Cannot determine</strong></dt><dd>Whether an edge over random entries will persist. Null trades may overlap in time even when the strategy's never do. Above N = 250 the null sample cannot resolve the pass threshold reliably, so the status can depend on the seed, and above N = 5,129 it cannot certify a pass. A trade list does not say whether an exit filled at the open or at the close of its bar, so the null is run both ways and the convention that is harder to beat decides.</dd>
+<dt>Source</dt><dd>Engineering heuristic; no published source.</dd>
+</dl>
+</article>
+<article id="finding-cost.breakeven" class="finding">
+<h3><span class="status status-pass">pass</span> Break-even extra cost <code>cost.breakeven</code></h3>
+<p class="muted">Tier: realism</p>
+<p>The mean net return of 10.11 bps per trade is erased by 10.11 bps of extra cost; the edge before commission is 3.53 times the commission of 3.998 bps.</p>
+<h4>Metrics</h4>
+<div class="scroll"><table>
+<tr><th>Metric</th><th>Value</th><th>Unit</th></tr>
+<tr><td>mean net return per trade (bps)</td><td>10.11</td><td></td></tr>
+<tr><td>break-even extra cost (bps)</td><td>10.11</td><td></td></tr>
+<tr><td>trades reporting commission</td><td>200</td><td></td></tr>
+<tr><td>mean commission (bps)</td><td>3.998</td><td></td></tr>
+<tr><td>cost multiple (k)</td><td>3.53</td><td></td></tr>
+</table></div>
+<h4>Evidence</h4>
+<p>Showing 7 of 7 rows.</p>
+<div class="scroll"><table>
+<tr><th>extra cost (bps per round trip)</th><th>mean net return per trade (bps)</th><th>share of profit kept</th></tr>
+<tr><td>0</td><td>10.11411337</td><td>1</td></tr>
+<tr><td>1</td><td>9.114113374</td><td>0.9011282588</td></tr>
+<tr><td>2</td><td>8.114113374</td><td>0.8022565176</td></tr>
+<tr><td>5</td><td>5.114113374</td><td>0.505641294</td></tr>
+<tr><td>10</td><td>0.1141133743</td><td>0.01128258801</td></tr>
+<tr><td>20</td><td>-9.885886626</td><td>-0.977434824</td></tr>
+<tr><td>50</td><td>-39.88588663</td><td>-3.94358706</td></tr>
+</table></div>
+<dl>
+<dt>Inputs required</dt><dd>trades</dd>
+<dt>Inputs missing</dt><dd>none</dd>
+<dt><strong>Cannot determine</strong></dt><dd>What a realistic cost is for this market. 10 bps is about one round trip of crypto taker fees and far above the cost of FX majors or index futures.</dd>
+<dt>Source</dt><dd>Engineering heuristic; no published source.</dd>
+</dl>
+</article>
+<article id="finding-cost.zero_commission" class="finding">
+<h3><span class="status status-pass">pass</span> Commission charged <code>cost.zero_commission</code></h3>
+<p class="muted">Tier: realism</p>
+<p>200 of 200 trades paid commission.</p>
+<h4>Metrics</h4>
+<div class="scroll"><table>
+<tr><th>Metric</th><th>Value</th><th>Unit</th></tr>
+<tr><td>total commission</td><td>8.337608826</td><td>account currency</td></tr>
+<tr><td>mean commission (bps of entry notional)</td><td>3.998</td><td></td></tr>
+<tr><td>share with zero commission</td><td>0</td><td></td></tr>
+</table></div>
+<dl>
+<dt>Inputs required</dt><dd>trades, commission</dd>
+<dt>Inputs missing</dt><dd>none</dd>
+<dt><strong>Cannot determine</strong></dt><dd>Slippage and spread, which a trade list does not record, and whether the commission level matches the venue.</dd>
+<dt>Source</dt><dd>Engineering heuristic; no published source.</dd>
+</dl>
+</article>
+<article id="finding-engine.tick_model" class="finding">
+<h3><span class="status status-not_applicable">not applicable</span> Intrabar price model <code>engine.tick_model</code></h3>
+<p class="muted">Tier: realism</p>
+<p>Not run: the input lacks the engine's tick model.</p>
+<dl>
+<dt>Inputs required</dt><dd>trades, fill_model</dd>
+<dt>Inputs missing</dt><dd>fill_model</dd>
+<dt><strong>Cannot determine</strong></dt><dd>How tight the stops are against the bar's range, which needs bars at the tested timeframe.</dd>
+<dt>Source</dt><dd>Engineering heuristic; no published source.</dd>
+</dl>
+</article>
+<article id="finding-fill.size_vs_volume" class="finding">
+<h3><span class="status status-pass">pass</span> Trade size against bar volume <code>fill.size_vs_volume</code></h3>
+<p class="muted">Tier: realism</p>
+<p>0 of 400 covered fills (0.0%) are above 10% of the volume traded in their window, 0 above all of it; the largest is 0.0005 times the window volume.</p>
+<h4>Metrics</h4>
+<div class="scroll"><table>
+<tr><th>Metric</th><th>Value</th><th>Unit</th></tr>
+<tr><td>covered fills</td><td>400</td><td></td></tr>
+<tr><td>fills not covered</td><td>0</td><td></td></tr>
+<tr><td>max participation</td><td>0.0005</td><td></td></tr>
+<tr><td>median participation</td><td>0.0005</td><td></td></tr>
+<tr><td>fills above 10% of volume</td><td>0</td><td></td></tr>
+<tr><td>share above 10% of volume</td><td>0</td><td></td></tr>
+<tr><td>fills above 100% of volume</td><td>0</td><td></td></tr>
+</table></div>
+<dl>
+<dt>Inputs required</dt><dd>trades, ohlcv, volume</dd>
+<dt>Inputs missing</dt><dd>none</dd>
+<dt><strong>Cannot determine</strong></dt><dd>Queue position and real depth. Volume must be in the units of the trade quantity; MT5 tick volume is not traded volume.</dd>
+<dt>Source</dt><dd>Engineering heuristic; no published source.</dd>
+</dl>
+</article>
+</section>
+<section id="limits">
+<h2>What no audit of a trade list can determine</h2>
+<ol>
+<li>The mechanism behind a defect. A fill that does not fit its bar can come from look-ahead, repainting, a wrong timestamp or a wrong time zone; trades and prices cannot tell these apart.</li>
+<li>Repainting that never changed the logged trades.</li>
+<li>The true number of variants tried. N is whatever the user declares, and the default is 1.</li>
+<li>Survivorship and selection: the symbols, periods and strategies that were dropped before this trade list existed.</li>
+<li>Real liquidity and queue position. Trade size against bar volume is only a proxy.</li>
+<li>Probability of backtest overfitting (PBO/CSCV), White's Reality Check and Hansen's SPA: they need the returns of every trial side by side, not one trade list.</li>
+<li>Costs the source never recorded. Spread and slippage are in a trade list only if the engine put them in the fills.</li>
+<li>Swings inside a trade. Equity is marked when a trade closes, so a drawdown that recovered before the exit is not seen.</li>
+</ol>
+</section>
+<footer>backtest-auditor · Pulso · version 0.1.0</footer>
+</body>
+</html>

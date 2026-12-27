@@ -13,6 +13,7 @@ export default defineConfig({
       // Multi-page: the home SPA plus the static Supabase RLS pages (EN, ES and the chooser).
       input: {
         index: resolve(root, 'index.html'),
+        'en-backtest-audit': resolve(root, 'en/backtest-audit/index.html'),
         'en-supabase-rls': resolve(root, 'en/supabase-rls/index.html'),
         'es-supabase-rls': resolve(root, 'es/supabase-rls/index.html'),
         'supabase-rls': resolve(root, 'supabase-rls/index.html'),

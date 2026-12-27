@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Backtest checklist and credibility audit | pulso</title>
+    <meta
+      name="description"
+      content="Seven questions to ask your own backtest, free. And a fixed-price audit of your trade list with a clear verdict."
+    />
+    <link rel="canonical" href="https://pulso-envozalta.vercel.app/en/backtest-audit/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#191410" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="pulso" />
+    <meta property="og:title" content="Your backtest looks great. Could those trades have happened?" />
+    <meta
+      property="og:description"
+      content="Seven questions to ask your own backtest, free. And a fixed-price audit of your trade list with a clear verdict."
+    />
+    <meta property="og:url" content="https://pulso-envozalta.vercel.app/en/backtest-audit/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://pulso-envozalta.vercel.app/backtest-audit/sample-verdict.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="module" src="/src/backtest-audit/page.ts"></script>
+  </head>
+  <body>
+    <div class="fondo" aria-hidden="true">
+      <div class="fondo-grilla"></div>
+      <div class="fondo-luz"></div>
+      <div class="fondo-grano"></div>
+    </div>
+
+    <header class="barra">
+      <a class="marca" href="/"><span class="punto-latido" aria-hidden="true"></span>pulso</a>
+    </header>
+
+    <main class="columna">
+      <section class="rls-hero" aria-labelledby="titulo">
+        <div class="kicker">
+          [ trading // backtest audit ] <span class="kicker-cursor" aria-hidden="true">▌</span>
+        </div>
+        <h1 id="titulo">
+          <span class="h1-contexto">Your backtest looks great.</span>
+          <span class="h1-pregunta">Could those trades have happened?</span>
+        </h1>
+        <p class="rls-lead">
+          Seven questions to ask your own trade list. <strong>Free, no sign-up, nothing to upload.</strong>
+        </p>
+        <div class="acciones">
+          <a class="boton" href="#checklist">Check your backtest ↓</a>
+          <a class="link-mono" href="#audit">What the paid audit does →</a>
+        </div>
+        <figure class="muestra">
+          <a href="/backtest-audit/sample-report-not-credible.html">
+            <img
+              src="/backtest-audit/sample-verdict.png"
+              width="1600"
+              height="1200"
+              alt="Sample audit report on synthetic data: the equity curve rises steadily and the verdict is Not Credible, because 79 of 200 entries sit at the best price of their fill window and 121 of 200 trades never moved against their entry."
+            />
+          </a>
+          <figcaption>
+            A smooth equity curve with a “not credible” verdict: 79 of its 200 entries got the
+            lowest price of two bars together, the one they filled on and the one that had just closed.
+            I made this one on purpose, with synthetic data.
+            <a href="/backtest-audit/sample-report-not-credible.html">Open the full sample report →</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="rls-seccion" id="checklist" aria-labelledby="h-checklist">
+        <div class="kicker">[ 01 // free checklist ]</div>
+        <div class="titulo-con-nota">
+          <h2 id="h-checklist">Seven questions for your trade list</h2>
+          <span class="anotacion" aria-hidden="true">do it yourself</span>
+        </div>
+        <p>
+          In TradingView, download the list of trades as a CSV from the strategy report and open it in a
+          spreadsheet.
+        </p>
+        <ol class="preguntas">
+          <li>
+            <strong>Is commission set to zero?</strong>
+            <span>
+              Commission and slippage are in the script's Settings, Properties tab. Put in what your
+              broker charges and run it again.
+            </span>
+          </li>
+          <li>
+            <strong>Does the average trade survive a little more cost?</strong>
+            <span>
+              Divide net profit by the number of trades. If a slightly worse fill on each trade would
+              erase that number, the edge is thinner than the curve suggests.
+            </span>
+          </li>
+          <li>
+            <strong>How much profit comes from trades that open and close on the same bar?</strong>
+            <span>
+              Add up the result without them. By default, TradingView's broker emulator has to assume
+              whether the high or the low of a historical bar came first.
+            </span>
+          </li>
+          <li>
+            <strong>How many longs were filled at the exact low of their bar, or shorts at the exact high?</strong>
+            <span>
+              Look up 20 entries on the chart. Chance and limit orders explain some of them. If it is
+              a large share, find out why before you trust the rest.
+            </span>
+          </li>
+          <li>
+            <strong>How many trades never went against you?</strong>
+            <span>
+              In the adverse excursion column, look for trades at zero, or at no more than the entry
+              commission (about half of the trade's total), because the TradingView exports I checked count it
+              there. A list full of them deserves the same question.
+            </span>
+          </li>
+          <li>
+            <strong>How many versions did you try before this one?</strong>
+            <span>
+              Count settings, symbols and rule changes. Try enough of them and one will look good by
+              luck. <a href="/backtest-audit/sample-report-best-of-200.html">This sample report</a> is
+              the best of 200 random trade lists.
+            </span>
+          </li>
+          <li>
+            <strong>Are there at least 30 closed trades?</strong>
+            <span>
+              That is the minimum my audit works with. With fewer, it normally answers “insufficient
+              data”.
+            </span>
+          </li>
+        </ol>
+        <p>
+          A bad answer is a reason to look closer, not proof that the backtest is broken. Seven good
+          answers are not a verdict either.
+        </p>
+      </section>
+
+      <section class="rls-seccion" id="audit" aria-labelledby="h-audit">
+        <div class="kicker">[ 02 // the paid audit ]</div>
+        <h2 id="h-audit">What the paid audit does</h2>
+        <p>
+          I run up to 11 of 12 checks on your trade list and the price bars it traded on. They cover the
+          questions above and what is hard to do by hand: whether random entries would have done as
+          well, and whether the Sharpe ratio beats the best of many tries on noise.
+        </p>
+
+        <h3>What you get</h3>
+        <ul class="entregables">
+          <li>
+            <strong>A straight verdict</strong>
+            <span>Credible, questionable, not credible or insufficient data.</span>
+          </li>
+          <li>
+            <strong>An HTML report</strong>
+            <span>The numbers behind each finding, and which checks could not run, and why.</span>
+          </li>
+          <li>
+            <strong>A one-page reading</strong>
+            <span>From me, in plain language.</span>
+          </li>
+          <li>
+            <strong>One re-run</strong>
+            <span>Same backtest, if a file needs fixing: a wrong time zone or missing bars.</span>
+          </li>
+        </ul>
+
+        <h3>What I need from you</h3>
+        <ul class="lista">
+          <li>The list of trades as a CSV, with at least 30 closed trades.</li>
+          <li>The price bars as a CSV, for the same symbol, time frame and dates.</li>
+          <li>The time zone of both files, and how many versions you tried.</li>
+        </ul>
+        <p class="secundario">
+          As of December 2026, TradingView's free plan does not export chart data. If you cannot get the
+          price bars, message me before ordering. I do not ask for your strategy code. I delete my copies of your files when
+          the order closes. If you send a sample and do not order, I delete it too.
+        </p>
+
+        <h3>What it cannot tell you</h3>
+        <ul class="lista">
+          <li>The cause of a defect: look-ahead, repainting and a wrong time zone can leave the same trace.</li>
+          <li>Whether a “not credible” backtest is broken: an honest one with no edge can get that verdict too.</li>
+          <li>Whether the strategy will make money. It is not investment advice.</li>
+        </ul>
+      </section>
+
+      <section class="rls-seccion" id="price" aria-labelledby="h-price">
+        <div class="kicker">[ 03 // price ]</div>
+        <h2 id="h-price">Order it on Upwork</h2>
+        <div class="precio">
+          <div class="precio-monto">
+            <span class="precio-cifra">USD 129</span>
+            <span class="precio-detalle">fixed price · one backtest · 4 days</span>
+          </div>
+          <p>
+            So far, the only real files I have run through it are six trade lists from one TradingView
+            strategy. I have not run it yet on a real price-bar file or on a real file from another
+            platform, so send me a sample of both files on Upwork before ordering.
+          </p>
+          <div>
+            <a
+              class="boton"
+              href="https://www.upwork.com/services/product/consulting-hr-a-credibility-audit-of-your-trading-backtest-with-a-clear-verdict-2128660454803007984?ref=project_share"
+              target="_blank"
+              rel="noopener"
+            >Order on Upwork <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="rls-seccion" id="who" aria-labelledby="h-who">
+        <div class="kicker">[ 04 // who does it ]</div>
+        <h2 id="h-who">Who does the audit</h2>
+        <p>
+          I'm Guillermo Mustafa,
+          <a href="https://www.tradingview.com/u/GuilleMustafa/" target="_blank" rel="noopener"
+            >GuilleMustafa on TradingView</a
+          >. I publish open-source scripts that test trading ideas against chance.
+          <a href="https://guillemustafa-ux.github.io" target="_blank" rel="noopener"
+            >See the scripts and the rest of my work →</a
+          >
+        </p>
+        <p>
+          I work with Claude Code, and your files go through it. All communication is in writing, on
+          Upwork. No voice or video calls.
+        </p>
+      </section>
+    </main>
+
+    <footer class="rls-pie columna">
+      <p>
+        <a href="/">← Back to pulso</a><span class="secundario">, where I build in public (in Spanish).</span>
+      </p>
+      <div class="firma">pulso · 2026</div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chequeo y auditoría de backtests de trading | pulso</title>
+    <meta
+      name="description"
+      content="Siete preguntas para hacerle a tu backtest, gratis. Y una auditoría de tu lista de operaciones con un veredicto claro."
+    />
+    <link rel="canonical" href="https://pulso-envozalta.vercel.app/es/backtest-audit/" />
+    <link rel="alternate" hreflang="en" href="https://pulso-envozalta.vercel.app/en/backtest-audit/" />
+    <link rel="alternate" hreflang="es" href="https://pulso-envozalta.vercel.app/es/backtest-audit/" />
+    <link rel="alternate" hreflang="x-default" href="https://pulso-envozalta.vercel.app/en/backtest-audit/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#191410" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="pulso" />
+    <meta property="og:title" content="Tu backtest se ve bárbaro. ¿Esas operaciones se pudieron ejecutar?" />
+    <meta
+      property="og:description"
+      content="Siete preguntas para hacerle a tu backtest, gratis. Y una auditoría de tu lista de operaciones con un veredicto claro."
+    />
+    <meta property="og:url" content="https://pulso-envozalta.vercel.app/es/backtest-audit/" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://pulso-envozalta.vercel.app/backtest-audit/sample-verdict-dark.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="module" src="/src/backtest-audit/page.ts"></script>
+  </head>
+  <body>
+    <div class="fondo" aria-hidden="true">
+      <div class="fondo-grilla"></div>
+      <div class="fondo-luz"></div>
+      <div class="fondo-grano"></div>
+    </div>
+
+    <header class="barra">
+      <a class="marca" href="/"><span class="punto-latido" aria-hidden="true"></span>pulso</a>
+      <nav class="idioma" aria-label="Idioma">
+        <a href="/en/backtest-audit/" hreflang="en" lang="en">EN</a>
+        <span aria-current="page">ES</span>
+      </nav>
+    </header>
+
+    <main class="columna">
+      <section class="rls-hero" aria-labelledby="titulo">
+        <div class="kicker">[ trading // auditoría de backtests ]</div>
+        <h1 id="titulo">
+          <span class="h1-contexto">Tu backtest se ve bárbaro.</span>
+          <span class="h1-pregunta">¿Esas operaciones se pudieron ejecutar?</span>
+        </h1>
+        <p class="rls-lead">
+          Siete preguntas para hacerle a tu lista de operaciones.
+          <strong>Gratis, sin registrarte y sin subir nada.</strong>
+        </p>
+        <div class="acciones">
+          <a class="boton" href="#checklist">Chequeá tu backtest ↓</a>
+          <a class="link-mono" href="#price">Las primeras tres auditorías son gratis →</a>
+        </div>
+        <!-- Same drawing as the English page: see the note there for its source. -->
+        <figure class="medicion">
+          <div class="medicion-plano">
+            <svg
+              viewBox="0 0 440 244"
+              role="img"
+              aria-label="Doce velas de una hora. La operación 10 compra a 104.0730, justo el precio más bajo de una ventana de dos velas que mide 1.8418."
+            >
+              <g>
+                <path class="vela" d="M20 14.0V32.2M20 38.9V56.5M14 32.2h12V38.9h-12z" />
+                <path class="vela" d="M46 28.5V38.9M46 82.4V104.4M40 38.9h12V82.4h-12z" />
+                <path class="vela sube" d="M72 17.0V47.1M72 82.4V115.4M66 47.1h12V82.4h-12z" />
+                <path class="vela" d="M98 35.5V47.1M98 91.6V109.1M92 47.1h12V91.6h-12z" />
+                <path class="vela" d="M124 85.2V91.6M124 113.0V115.8M118 91.6h12V113.0h-12z" />
+                <path class="vela sube en-ventana" d="M150 76.2V88.0M150 113.0V122.8M144 88.0h12V113.0h-12z" />
+                <path class="vela en-ventana" d="M176 73.2V88.0M176 171.1V214.0M170 88.0h12V171.1h-12z" />
+                <path class="vela sube" d="M202 135.5V148.4M202 171.1V188.0M196 148.4h12V171.1h-12z" />
+                <path class="vela" d="M228 140.9V148.4M228 171.7V191.1M222 148.4h12V171.7h-12z" />
+                <path class="vela sube" d="M254 160.6V167.3M254 171.7V174.6M248 167.3h12V171.7h-12z" />
+                <path class="vela" d="M280 128.8V167.3M280 170.3V193.1M274 167.3h12V170.3h-12z" />
+                <path class="vela sube" d="M306 142.6V162.2M306 170.3V179.9M300 162.2h12V170.3h-12z" />
+              </g>
+              <path class="cota" d="M186 73.2H372M186 214.0H372M364 73.2V214.0M360 77.2l8 -8M360 218.0l8 -8" />
+              <text class="cota-texto" x="376" y="155.6">1.8418</text>
+              <text class="cota-nombre" x="376" y="138.6">rango</text>
+              <circle class="entrada" cx="176" cy="214.0" r="4" />
+              <text class="entrada-texto" x="176" y="237.0">compró acá</text>
+            </svg>
+            <dl class="lectura">
+              <div><dt>Precio de entrada</dt><dd>104.0730</dd></div>
+              <div><dt>Precio más bajo de las dos velas</dt><dd>104.0730</dd></div>
+              <div class="lectura-final"><dt>Distancia</dt><dd>0.0000</dd></div>
+            </dl>
+          </div>
+          <div class="medicion-regla">
+            <div class="regla-titulo"><span>200 entradas, en orden</span><span>79 en el mínimo de dos velas</span></div>
+              <svg viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
+                <path class="marca-ok" d="M5 24v-9M15 24v-9M25 24v-9M35 24v-9M55 24v-9M65 24v-9M85 24v-9M105 24v-9M115 24v-9M145 24v-9M155 24v-9M165 24v-9M175 24v-9M185 24v-9M195 24v-9M205 24v-9M215 24v-9M255 24v-9M265 24v-9M295 24v-9M305 24v-9M315 24v-9M345 24v-9M355 24v-9M375 24v-9M415 24v-9M445 24v-9M455 24v-9M505 24v-9M535 24v-9M545 24v-9M555 24v-9M565 24v-9M575 24v-9M605 24v-9M635 24v-9M685 24v-9M705 24v-9M715 24v-9M735 24v-9M755 24v-9M775 24v-9M795 24v-9M805 24v-9M825 24v-9M835 24v-9M845 24v-9M865 24v-9M875 24v-9M885 24v-9M895 24v-9M905 24v-9M915 24v-9M925 24v-9M935 24v-9M975 24v-9M995 24v-9" />
+                <path class="marca-min" d="M45 24v-20M75 24v-20M95 24v-20M125 24v-20M135 24v-20M225 24v-20M235 24v-20M245 24v-20M275 24v-20M285 24v-20M325 24v-20M335 24v-20M365 24v-20M385 24v-20M395 24v-20M405 24v-20M425 24v-20M435 24v-20M465 24v-20M475 24v-20M485 24v-20M495 24v-20M515 24v-20M525 24v-20M585 24v-20M595 24v-20M615 24v-20M625 24v-20M645 24v-20M655 24v-20M665 24v-20M675 24v-20M695 24v-20M725 24v-20M745 24v-20M765 24v-20M785 24v-20M815 24v-20M855 24v-20M945 24v-20M955 24v-20M965 24v-20M985 24v-20" />
+              </svg>
+              <svg viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
+                <path class="marca-ok" d="M15 24v-9M35 24v-9M55 24v-9M65 24v-9M75 24v-9M95 24v-9M115 24v-9M125 24v-9M135 24v-9M145 24v-9M155 24v-9M175 24v-9M205 24v-9M215 24v-9M225 24v-9M235 24v-9M265 24v-9M275 24v-9M295 24v-9M305 24v-9M325 24v-9M355 24v-9M365 24v-9M395 24v-9M415 24v-9M435 24v-9M445 24v-9M455 24v-9M465 24v-9M475 24v-9M485 24v-9M515 24v-9M525 24v-9M545 24v-9M555 24v-9M575 24v-9M585 24v-9M605 24v-9M625 24v-9M675 24v-9M685 24v-9M715 24v-9M725 24v-9M735 24v-9M745 24v-9M765 24v-9M775 24v-9M785 24v-9M805 24v-9M825 24v-9M835 24v-9M845 24v-9M855 24v-9M865 24v-9M875 24v-9M895 24v-9M915 24v-9M925 24v-9M935 24v-9M945 24v-9M955 24v-9M965 24v-9M975 24v-9M985 24v-9" />
+                <path class="marca-min" d="M5 24v-20M25 24v-20M45 24v-20M85 24v-20M105 24v-20M165 24v-20M185 24v-20M195 24v-20M245 24v-20M255 24v-20M285 24v-20M315 24v-20M335 24v-20M345 24v-20M375 24v-20M385 24v-20M405 24v-20M425 24v-20M495 24v-20M505 24v-20M535 24v-20M565 24v-20M595 24v-20M615 24v-20M635 24v-20M645 24v-20M655 24v-20M665 24v-20M695 24v-20M705 24v-20M755 24v-20M795 24v-20M815 24v-20M885 24v-20M905 24v-20M995 24v-20" />
+              </svg>
+          </div>
+          <figcaption>
+            La operación 10 de una muestra que armé a propósito, con datos sintéticos. Compró al precio más
+            bajo de dos velas juntas: la de la ejecución y la que acababa de cerrar. Las marcas altas son las
+            79 de 200 entradas que hicieron lo mismo. El veredicto: «not credible» (no creíble).
+            <a href="/backtest-audit/sample-report-not-credible.html">Abrí el informe completo, en inglés →</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="rls-seccion" id="checklist" aria-labelledby="h-checklist">
+        <div class="kicker">[ 01 // chequeo gratis ]</div>
+        <h2 id="h-checklist">Siete preguntas para tu lista de operaciones</h2>
+        <p>
+          En TradingView, descargá la lista de operaciones en CSV desde el informe de la estrategia y abrila en
+          una planilla.
+        </p>
+        <ol class="preguntas">
+          <li>
+            <strong>¿La comisión está en cero?</strong>
+            <span>
+              La comisión y el deslizamiento están en la configuración del script, pestaña Propiedades. Poné lo que
+              te cobra tu bróker y correlo de nuevo.
+            </span>
+          </li>
+          <li>
+            <strong>¿La operación promedio aguanta un poco más de costo?</strong>
+            <span>
+              Dividí la ganancia neta por la cantidad de operaciones. Si una ejecución apenas peor en cada una
+              borra ese número, la ventaja es más chica de lo que sugiere la curva.
+            </span>
+          </li>
+          <li>
+            <strong>¿Cuánta ganancia sale de operaciones que abren y cierran en la misma vela?</strong>
+            <span>
+              Sumá el resultado sin ellas. Por defecto, el emulador de bróker de TradingView tiene que suponer si en
+              una vela histórica vino primero el máximo o el mínimo.
+            </span>
+          </li>
+          <li>
+            <strong>¿Cuántas entradas en largo se ejecutaron en el mínimo exacto de su vela, o en corto en el máximo exacto?</strong>
+            <span>
+              Buscá 20 entradas en el gráfico. El azar y las órdenes límite explican algunas. Si son muchas,
+              averiguá por qué antes de confiar en el resto.
+            </span>
+          </li>
+          <li>
+            <strong>¿Cuántas operaciones nunca se te pusieron en contra?</strong>
+            <span>
+              En la columna de excursión adversa, buscá operaciones en cero, o que no pasen de la comisión de
+              entrada (cerca de la mitad de la comisión total de la operación), porque los archivos de TradingView que revisé
+              la cuentan ahí. Una lista llena de esas merece la misma pregunta.
+            </span>
+          </li>
+          <li>
+            <strong>¿Cuántas versiones probaste antes de esta?</strong>
+            <span>
+              Contá los cambios de parámetros, de símbolo y de reglas. Si probás suficientes, alguna va a verse bien
+              por suerte. <a href="/backtest-audit/sample-report-best-of-200.html">Este informe de muestra</a>, en
+              inglés, es la mejor de 200 listas de operaciones al azar.
+            </span>
+          </li>
+          <li>
+            <strong>¿Hay por lo menos 30 operaciones cerradas?</strong>
+            <span>
+              Es el mínimo con el que trabaja mi auditoría. Con menos, lo normal es que conteste «insufficient data» (datos insuficientes).
+            </span>
+          </li>
+        </ol>
+        <p>
+          Una mala respuesta es un motivo para mirar más de cerca, no una prueba de que el backtest esté roto. Siete
+          buenas respuestas tampoco son un veredicto.
+        </p>
+        <button class="chat-enlace" type="button" data-open-chat hidden>
+          ¿No sabés bien qué encontraste? Preguntale al asistente, es gratis →
+        </button>
+      </section>
+
+      <section class="rls-seccion" id="losing-streak" aria-labelledby="h-streak">
+        <div class="kicker">[ 02 // calculadora gratis ]</div>
+        <h2 id="h-streak">¿Cuántas pérdidas seguidas son normales?</h2>
+        <p>
+          Depende de dos números: tu porcentaje de aciertos y cuántas operaciones hacés. Cuantas más operaciones,
+          más larga tiende a ser la peor racha, incluso con la misma estrategia.
+        </p>
+        <noscript><p>Esta calculadora necesita JavaScript.</p></noscript>
+        <form class="pedido" id="streak-form" aria-labelledby="h-streak" novalidate hidden>
+          <div class="campo">
+            <label for="s-win">Porcentaje de aciertos</label>
+            <input id="s-win" name="win" type="number" inputmode="decimal" min="1" max="99" step="any" value="40" autocomplete="off" required />
+          </div>
+          <div class="campo">
+            <label for="s-trades">Cantidad de operaciones</label>
+            <input id="s-trades" name="trades" type="number" inputmode="numeric" min="1" max="10000" step="1" value="100" autocomplete="off" required />
+          </div>
+          <div class="campo pedido-ancho">
+            <label for="s-streak">Tu racha perdedora más larga <span>(opcional)</span></label>
+            <input id="s-streak" name="streak" type="number" inputmode="numeric" min="1" step="1" autocomplete="off" />
+          </div>
+          <div class="pedido-ancho" role="status">
+            <p class="pedido-aviso" id="streak-notice"></p>
+            <dl class="lectura" id="streak-result">
+              <div class="lectura-final"><dt>Al menos la mitad de las veces, la racha perdedora más larga no pasa de</dt><dd id="streak-median"></dd></div>
+              <div><dt>Al menos 19 de cada 20 veces, no pasa de</dt><dd id="streak-limit"></dd></div>
+              <div id="streak-own"><dt id="streak-own-label"></dt><dd id="streak-chance"></dd></div>
+            </dl>
+            <p id="streak-reading"></p>
+          </div>
+        </form>
+        <p class="secundario">
+          Es matemática exacta, no una simulación, y corre en tu navegador: tus números no se mandan a ningún lado.
+          Supone que cada operación gana o pierde sin depender de las otras. Las pérdidas reales pueden venir
+          agrupadas, y ahí las rachas son más largas. La calculadora no dice nada sobre si la estrategia gana plata.
+        </p>
+        <p>
+          La respuesta vale lo que valga el porcentaje de aciertos que pongas. Si el tuyo sale de un backtest,
+          revisá primero el backtest. <a href="#price">Las primeras tres auditorías son gratis →</a>
+        </p>
+      </section>
+
+      <section class="rls-seccion" id="audit" aria-labelledby="h-audit">
+        <div class="kicker">[ 03 // la auditoría ]</div>
+        <h2 id="h-audit">Qué hace la auditoría</h2>
+        <p>
+          Corro hasta 11 de 12 controles sobre tu lista de operaciones y las velas en las que operó. Cubren las
+          preguntas de arriba y lo que es difícil de hacer a mano: si a entradas al azar les habría ido igual de
+          bien, y si el ratio de Sharpe le gana al mejor de muchos intentos sobre ruido.
+        </p>
+
+        <h3>Qué recibís</h3>
+        <ul class="entregables">
+          <li>
+            <strong>Un veredicto directo</strong>
+            <span>Creíble, dudoso, no creíble o datos insuficientes.</span>
+          </li>
+          <li>
+            <strong>Un informe en HTML</strong>
+            <span>Los números detrás de cada hallazgo, y qué controles no se pudieron correr y por qué. En inglés.</span>
+          </li>
+          <li>
+            <strong>Una lectura de una página</strong>
+            <span>En palabras simples, escrita con Claude y aprobada por mí. Por ahora, también en inglés.</span>
+          </li>
+          <li>
+            <strong>Una segunda corrida</strong>
+            <span>Del mismo backtest, si hay que corregir un archivo: una zona horaria mal puesta o velas que faltan.</span>
+          </li>
+        </ul>
+
+        <h3>Qué necesito de vos</h3>
+        <ul class="lista">
+          <li>La lista de operaciones en CSV, con al menos 30 operaciones cerradas.</li>
+          <li>Las velas en CSV, del mismo símbolo, temporalidad y fechas.</li>
+          <li>La zona horaria de los dos archivos, y cuántas versiones probaste.</li>
+        </ul>
+        <p class="secundario">
+          A diciembre de 2026, el plan gratis de TradingView no exporta los datos del gráfico. Si no podés conseguir
+          las velas, escribime antes de contratar. No te pido el código de tu estrategia. Borro mis copias de tus
+          archivos cuando se cierra el pedido de Upwork. Si me mandás una muestra y no contratás, también la borro. En una
+          auditoría gratis, se borran apenas la herramienta termina de correr.
+        </p>
+
+        <h3>Con qué la probé hasta ahora</h3>
+        <p>
+          Seis listas reales de operaciones de una misma estrategia de TradingView, nueve informes publicados de
+          MetaTrader 5, archivos de backtesting.py y freqtrade de mis propias pruebas, y velas reales de Bitcoin de
+          Binance. Todavía no la corrí sobre una lista de TradingView o MetaTrader 5 junto con sus propias velas: la
+          tuya puede ser la primera.
+        </p>
+
+        <h3>Qué no te puede decir</h3>
+        <ul class="lista">
+          <li>La causa de un defecto: usar datos del futuro, el repintado y una zona horaria mal puesta pueden dejar la misma huella.</li>
+          <li>Si un backtest «no creíble» está roto: uno honesto y sin ventaja también puede recibir ese veredicto.</li>
+          <li>Si la estrategia va a ganar plata. No es asesoramiento de inversión.</li>
+        </ul>
+      </section>
+
+      <section class="rls-seccion" id="price" aria-labelledby="h-price">
+        <div class="kicker">[ 04 // precio ]</div>
+        <h2 id="h-price">Las primeras tres auditorías son gratis</h2>
+        <p>
+          Quiero casos reales para mostrar, así que las primeras tres no cuestan nada. Recibís el mismo veredicto,
+          informe, lectura y segunda corrida que en una paga. Una auditoría gratis por persona, para un solo backtest.
+        </p>
+        <ul class="lista">
+          <li>
+            Mandás los dos archivos: la lista, con al menos 30 operaciones cerradas, y sus velas. Si mi herramienta
+            no puede leer un archivo, te digo por qué.
+          </li>
+          <li>
+            A cambio, puedo publicar el veredicto y el resultado de cada control: conteos, porcentajes y ratios,
+            incluido si la lista ganó plata. Nunca publico tu mail, el nombre de tu estrategia, tus archivos, el
+            símbolo, las fechas, montos de plata ni operaciones sueltas.
+          </li>
+          <li>
+            Cuando termina, te pido una reseña para esta página: de 1 a 5 estrellas y un comentario, bueno o malo. Es
+            opcional. Aparece con el título del trabajo, «Free backtest audit», y con tu nombre solo si elegís
+            firmarla.
+          </li>
+          <li>
+            Adjuntás los dos archivos en el formulario de abajo. Mi herramienta los audita, yo reviso el resultado y
+            te llega por mail. <strong>Por ahora, el mail y el informe salen en inglés.</strong>
+          </li>
+        </ul>
+
+        <h3 id="free-audit">Pedí una auditoría gratis</h3>
+        <noscript><p>Este formulario necesita JavaScript.</p></noscript>
+        <form class="pedido" id="audit-form" aria-labelledby="free-audit" hidden>
+          <div class="campo">
+            <label for="f-email">Tu mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+          </div>
+          <div class="campo">
+            <label for="f-platform">¿Dónde corriste el backtest?</label>
+            <select id="f-platform" name="platform" required>
+              <option value="">Elegí una</option>
+              <option>TradingView</option>
+              <option>MetaTrader 5</option>
+              <option>backtesting.py</option>
+              <option>freqtrade</option>
+              <option value="Other">Otra plataforma</option>
+            </select>
+          </div>
+          <div class="campo pedido-ancho" data-when="platform" data-is="Other">
+            <label for="f-platform-other">¿Qué plataforma?</label>
+            <input id="f-platform-other" name="platformOther" maxlength="100" aria-describedby="n-platform-other" required />
+            <p class="campo-nota" id="n-platform-other">
+              Mi herramienta no tiene un lector para esa plataforma, así que tu lista tiene que ser un CSV con estas columnas:
+              side (long o short), entry_time, exit_time, entry_price, exit_price, quantity, pnl.
+            </p>
+          </div>
+          <div class="campo">
+            <label for="f-trades-file">Lista de operaciones</label>
+            <input id="f-trades-file" name="tradesFile" type="file" accept=".csv,.html,.htm,.json,.zip" aria-describedby="n-trades-file" required />
+            <p class="campo-nota" id="n-trades-file">
+              Con al menos 30 operaciones cerradas. Un CSV, el informe HTML de MetaTrader 5, o el zip o JSON de freqtrade.
+            </p>
+          </div>
+          <div class="campo">
+            <label for="f-bars-file">Velas</label>
+            <input id="f-bars-file" name="barsFile" type="file" accept=".csv" aria-describedby="n-bars-file" required />
+            <p class="campo-nota" id="n-bars-file">
+              Un CSV con las columnas time, open, high, low y close, del mismo símbolo, temporalidad y fechas.
+            </p>
+          </div>
+          <div class="campo pedido-ancho" data-when="platform" data-is="TradingView|MetaTrader 5">
+            <label>
+              <input type="checkbox" name="english" required />
+              Las columnas de mi lista de operaciones tienen los nombres en inglés. Si tu plataforma está en español,
+              pasala a inglés y exportá de nuevo: mi herramienta no los lee en otro idioma.
+            </label>
+          </div>
+          <div class="campo pedido-ancho">
+            <label for="f-versions">¿Cuántas versiones probaste?</label>
+            <input id="f-versions" name="versions" type="number" inputmode="numeric" min="1" max="10000000" aria-describedby="n-versions" required />
+            <p class="campo-nota" id="n-versions">
+              Contá cada combinación de parámetros, incluidas las del optimizador. Una estimación alcanza.
+            </p>
+          </div>
+          <div class="campo">
+            <label for="f-trades-zone">Zona horaria de la lista</label>
+            <input id="f-trades-zone" name="tradesZone" list="zones" maxlength="60" autocomplete="off" aria-describedby="n-zones" required />
+          </div>
+          <div class="campo">
+            <label for="f-bars-zone">Zona horaria de las velas</label>
+            <input id="f-bars-zone" name="barsZone" list="zones" maxlength="60" autocomplete="off" aria-describedby="n-zones" required />
+          </div>
+          <p class="campo-nota pedido-ancho" id="n-zones">
+            Por ejemplo America/New_York, UTC o UTC-3. Una ciudad es mejor que un número, porque sigue el horario de
+            verano. Las abreviaturas como CST nombran más de una zona, así que no se aceptan. En TradingView, la
+            muestra el reloj de abajo del gráfico. MetaTrader 5 usa la hora del servidor de tu bróker.
+          </p>
+          <datalist id="zones">
+            <option value="UTC"></option>
+            <option value="America/New_York"></option>
+            <option value="America/Chicago"></option>
+            <option value="Europe/London"></option>
+            <option value="Europe/Berlin"></option>
+            <option value="Asia/Kolkata"></option>
+            <option value="Asia/Tokyo"></option>
+          </datalist>
+          <fieldset class="campo pedido-ancho">
+            <legend>¿De dónde salen las velas?</legend>
+            <label><input type="radio" name="sameFeed" value="yes" required /> Del mismo gráfico o plataforma que el backtest</label>
+            <label><input type="radio" name="sameFeed" value="no" /> De otra fuente</label>
+          </fieldset>
+          <div class="campo pedido-ancho" data-when="sameFeed" data-is="no">
+            <label for="f-bars-from">¿Qué fuente?</label>
+            <input id="f-bars-from" name="barsFrom" maxlength="100" aria-describedby="n-bars-from" required />
+            <p class="campo-nota" id="n-bars-from">
+              Los precios cambian de una fuente a otra, así que una operación honesta puede quedar fuera de su vela.
+            </p>
+          </div>
+          <div class="campo pedido-ancho">
+            <label for="f-notes">¿Algo más que deba saber? <span>(opcional)</span></label>
+            <textarea id="f-notes" name="notes" rows="3" maxlength="500"></textarea>
+          </div>
+          <div class="campo pedido-ancho">
+            <label>
+              <input type="checkbox" name="agree" required />
+              Acepto que publiques el veredicto y el resultado de cada control, como se explica arriba.
+            </label>
+          </div>
+          <div class="pedido-ancho pedido-envio">
+            <button class="boton" type="submit">Mandar los archivos</button>
+            <p class="campo-nota">
+              Tus archivos van a mi servidor en Cloudflare y a un proceso privado en GitHub, donde los lee mi
+              herramienta. Se borran apenas termina de correr, o a la semana si no puede correr. Claude recibe tus
+              respuestas y el resultado, no los archivos. A mí me llegan tus respuestas y el informe como mensajes
+              privados de Telegram. Las copias de recuperación de Cloudflare vencen dentro de los 30 días. No mandes
+              contraseñas ni números de cuenta.
+            </p>
+          </div>
+          <p class="pedido-aviso pedido-ancho" role="alert"></p>
+        </form>
+
+        <h3>O contratala en Upwork</h3>
+        <div class="precio">
+          <div class="precio-monto">
+            <span class="precio-cifra">USD 129</span>
+            <span class="precio-detalle">precio fijo · un backtest · 4 días</span>
+          </div>
+          <p>
+            Antes de contratar, mandame por Upwork una muestra de los dos archivos, así te digo si mi herramienta los
+            lee. La ficha está en inglés; escribime en español sin problema.
+          </p>
+          <div>
+            <a
+              class="boton"
+              href="https://www.upwork.com/services/product/consulting-hr-a-credibility-audit-of-your-trading-backtest-with-a-clear-verdict-2128660454803007984?ref=project_share"
+              target="_blank"
+              rel="noopener"
+            >Contratar en Upwork <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="rls-seccion" id="who" aria-labelledby="h-who">
+        <div class="kicker">[ 05 // quién la hace ]</div>
+        <h2 id="h-who">Quién hace la auditoría</h2>
+        <p>
+          Soy Guillermo Mustafa,
+          <a href="https://www.tradingview.com/u/GuilleMustafa/" target="_blank" rel="noopener"
+            >GuilleMustafa en TradingView</a
+          >. Publico scripts de código abierto que comparan ideas de trading con el azar.
+          <a href="https://guillemustafa-ux.github.io" target="_blank" rel="noopener"
+            >Mirá los scripts y el resto de mi trabajo, en inglés →</a
+          >
+        </p>
+        <p>
+          Trabajo con Claude Code, y los archivos de una auditoría paga pasan por ahí. En una gratis, por Claude pasan
+          solo tus respuestas y el resultado. Toda la comunicación es por escrito: por Upwork, o por mail si es
+          gratis. Sin llamadas ni videollamadas.
+        </p>
+      </section>
+    </main>
+
+    <footer class="rls-pie columna">
+      <p>
+        <a href="/">← Volver a pulso</a><span class="secundario">, donde construyo en voz alta.</span>
+      </p>
+      <p class="secundario">
+        Esta página cuenta visitas, chats, pedidos de auditoría gratis y clics a Upwork. El conteo no usa cookies ni
+        guarda quién sos.
+      </p>
+      <div class="firma">pulso · 2026</div>
+    </footer>
+  </body>
+</html>

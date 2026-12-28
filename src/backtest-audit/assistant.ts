@@ -1,27 +1,36 @@
 // The chat of the backtest audit page. It talks to the agente-consultas Worker and has no dependencies.
 // Text from the visitor and the assistant only ever enters the page as text nodes and links.
 import { SITE_ID, post, readTab, writeTab } from './api.ts';
+import { t } from './lang.ts';
 import { ORDER_LINK, count } from './visits.ts';
 
 const MAX_CHARS = 2000;
 const TIMEOUT_MS = 90_000;
 const STATE_KEY = 'backtest-audit:chat';
-const GREETING =
-  'Hi, I’m an AI assistant. I can go through the seven questions with you, or tell you whether the audit fits your backtest.';
+const GREETING = t(
+  'Hi, I’m an AI assistant. I can go through the seven questions with you, or tell you whether the audit fits your backtest.',
+  'Hola, soy un asistente de IA. Puedo repasar las siete preguntas con vos, o decirte si la auditoría sirve para tu backtest.',
+);
 const SUGGESTIONS = [
-  'My commission was set to zero. What now?',
-  'What do I need to export from TradingView?',
-  'What does the audit add to the checklist?',
-  'How do I get a free audit?',
+  t('My commission was set to zero. What now?', 'Tenía la comisión en cero. ¿Y ahora?'),
+  t('What do I need to export from TradingView?', '¿Qué tengo que exportar de TradingView?'),
+  t('What does the audit add to the checklist?', '¿Qué suma la auditoría a las siete preguntas?'),
+  t('How do I get a free audit?', '¿Cómo pido una auditoría gratis?'),
 ];
 // Shown as a link by withLinks(). A visitor the assistant cannot answer still has a way forward.
-const ORDER_PAGE = document.querySelector<HTMLAnchorElement>(ORDER_LINK)?.href ?? 'Upwork order page';
+const ORDER_PAGE = document.querySelector<HTMLAnchorElement>(ORDER_LINK)?.href ?? t('Upwork order page', 'ficha de Upwork');
 const ERRORS: Record<string, string> = {
-  rate_limited: 'Too many messages in a short time. Try again in a minute.',
-  turn_in_progress: 'The previous message is still being answered. Try again in a few seconds.',
-  budget_exhausted: `The assistant has reached its daily limit. Try again tomorrow, or ask about a paid audit from the ${ORDER_PAGE}.`,
+  rate_limited: t('Too many messages in a short time. Try again in a minute.', 'Demasiados mensajes en poco tiempo. Probá de nuevo en un minuto.'),
+  turn_in_progress: t('The previous message is still being answered. Try again in a few seconds.', 'El asistente todavía está contestando el mensaje anterior. Probá de nuevo en unos segundos.'),
+  budget_exhausted: t(
+    `The assistant has reached its daily limit. Try again tomorrow, or ask about a paid audit from the ${ORDER_PAGE}.`,
+    `El asistente llegó a su límite de hoy. Probá mañana, o consultá por una auditoría paga en la ${ORDER_PAGE}.`,
+  ),
 };
-const FALLBACK_ERROR = `The assistant is not available right now. Try again in a moment, or ask about a paid audit from the ${ORDER_PAGE}.`;
+const FALLBACK_ERROR = t(
+  `The assistant is not available right now. Try again in a moment, or ask about a paid audit from the ${ORDER_PAGE}.`,
+  `El asistente no está disponible ahora. Probá en un momento, o consultá por una auditoría paga en la ${ORDER_PAGE}.`,
+);
 
 type Message = { from: 'visitor' | 'assistant' | 'notice'; text: string };
 type State = { sessionId: string; messages: Message[] };
@@ -58,33 +67,33 @@ function button(className: string, text: string, onClick?: () => void): HTMLButt
 }
 
 // ----- elements -----
-const launcher = button('chat-abrir', 'Ask about your backtest', () => open(launcher));
+const launcher = button('chat-abrir', t('Ask about your backtest', 'Preguntá sobre tu backtest'), () => open(launcher));
 launcher.prepend(el('span', 'punto-latido'));
 launcher.setAttribute('aria-haspopup', 'dialog');
 
-const title = el('h2', 'chat-titulo', 'Assistant');
+const title = el('h2', 'chat-titulo', t('Assistant', 'Asistente'));
 title.id = 'chat-titulo';
 const closeButton = button('chat-cerrar', '×', close);
-closeButton.setAttribute('aria-label', 'Close the assistant');
+closeButton.setAttribute('aria-label', t('Close the assistant', 'Cerrar el asistente'));
 const header = el('div', 'chat-cabeza');
 const headerText = el('div', '');
 headerText.append(
   title,
-  el('p', 'chat-aviso', 'An AI, not Guillermo. This chat is stored, so leave out account numbers and passwords.'),
+  el('p', 'chat-aviso', t('An AI, not Guillermo. This chat is stored, so leave out account numbers and passwords.', 'Es una IA, no Guillermo. Este chat se guarda: no pongas números de cuenta ni contraseñas.')),
 );
 header.append(headerText, closeButton);
 
 const log = el('div', 'chat-mensajes');
 log.setAttribute('role', 'log');
 log.tabIndex = 0;
-log.setAttribute('aria-label', 'Conversation');
+log.setAttribute('aria-label', t('Conversation', 'Conversación'));
 
 const input = el('textarea', 'chat-texto');
 input.rows = 1;
 input.maxLength = MAX_CHARS;
-input.placeholder = 'Type your question';
-input.setAttribute('aria-label', 'Your message');
-const sendButton = button('chat-enviar', 'Send');
+input.placeholder = t('Type your question', 'Escribí tu pregunta');
+input.setAttribute('aria-label', t('Your message', 'Tu mensaje'));
+const sendButton = button('chat-enviar', t('Send', 'Mandar'));
 const form = el('form', 'chat-formulario');
 form.append(input, sendButton);
 
@@ -107,12 +116,12 @@ function withLinks(node: HTMLElement, text: string): void {
     link.href = url;
     link.target = '_blank';
     link.rel = 'noopener';
-    if (link.matches(ORDER_LINK)) link.textContent = 'Upwork order page';
+    if (link.matches(ORDER_LINK)) link.textContent = t('Upwork order page', 'ficha de Upwork');
     if (link.hash === '#free-audit') {
       // The form is on this page: go to it instead of opening the page again.
       link.href = link.hash;
       link.target = '';
-      link.textContent = 'free audit form';
+      link.textContent = t('free audit form', 'formulario de la auditoría gratis');
       link.addEventListener('click', close);
     }
     node.append(link, part.slice(url.length));
@@ -174,7 +183,7 @@ async function send(raw: string): Promise<void> {
 
   const question: Message = { from: 'visitor', text };
   const bubble = show(question);
-  const typing = el('div', 'chat-mensaje chat-assistant chat-escribiendo', 'Writing…');
+  const typing = el('div', 'chat-mensaje chat-assistant chat-escribiendo', t('Writing…', 'Escribiendo…'));
   log.append(typing);
   log.scrollTop = log.scrollHeight;
 
@@ -184,7 +193,7 @@ async function send(raw: string): Promise<void> {
     state.sessionId = newSessionId();
     const notice: Message = {
       from: 'notice',
-      text: 'That conversation reached its limit, so this is a new one. The assistant no longer sees the messages above.',
+      text: t('That conversation reached its limit, so this is a new one. The assistant no longer sees the messages above.', 'Esa conversación llegó a su límite, así que esta es una nueva. El asistente ya no ve los mensajes de arriba.'),
     };
     bubble.before(show(notice));
     add(notice);

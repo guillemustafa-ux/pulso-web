@@ -1,15 +1,16 @@
 // The free audit form: it takes both files and everything else the audit needs to run by itself. The Worker checks it
 // again; it returns 204 only when the files are stored and Guillermo has been told.
 import { SITE_ID, post } from './api.ts';
+import { t } from './lang.ts';
 import { visitSource } from './visits.ts';
 
 const TIMEOUT_MS = 5 * 60_000; // two files over a slow connection
 const MAX_FILE_BYTES = 7 * 1024 * 1024; // compressed; the same limit as the Worker
-const NOT_SENT = 'Your request was not sent. Your answers are still here: try again in a moment.';
+const NOT_SENT = t('Your request was not sent. Your answers are still here: try again in a moment.', 'No se mandó tu pedido. Tus respuestas siguen acá: probá de nuevo en un momento.');
 const ERRORS: Record<string, string> = {
-  body_too_large: 'Your files are too large for this form. Try with fewer dates.',
-  rate_limited: 'Too many tries in a short time. Your answers are still here: try again in a minute.',
-  request_limit: 'The form has taken all the requests it can today. Try again tomorrow.',
+  body_too_large: t('Your files are too large for this form. Try with fewer dates.', 'Tus archivos son demasiado grandes para este formulario. Probá con un rango de fechas más corto.'),
+  rate_limited: t('Too many tries in a short time. Your answers are still here: try again in a minute.', 'Demasiados intentos en poco tiempo. Tus respuestas siguen acá: probá de nuevo en un minuto.'),
+  request_limit: t('The form has taken all the requests it can today. Try again tomorrow.', 'El formulario ya recibió todos los pedidos que puede tomar hoy. Probá mañana.'),
 };
 
 const form = document.querySelector<HTMLFormElement>('#audit-form')!;
@@ -77,7 +78,7 @@ async function send(answers: object): Promise<{ code: string; field: string } | 
 function explain(code: string, field: string): void {
   const wrong = code === 'bad_request' ? form.elements.namedItem(field) : null;
   if (wrong instanceof HTMLInputElement || wrong instanceof HTMLSelectElement || wrong instanceof HTMLTextAreaElement) {
-    notice.textContent = `Your request was not sent. Check this answer: ${wrong.labels?.[0]?.textContent?.trim()}`;
+    notice.textContent = `${t('Your request was not sent. Check this answer:', 'No se mandó tu pedido. Revisá esta respuesta:')} ${wrong.labels?.[0]?.textContent?.trim()}`;
     wrong.focus();
     return;
   }
@@ -93,19 +94,22 @@ form.addEventListener('submit', async (event) => {
   if (submit.disabled) return;
   notice.textContent = '';
   submit.disabled = true;
-  submit.textContent = 'Sending…';
+  submit.textContent = t('Sending…', 'Mandando…');
   const answers = readAnswers();
   const failure = await send(answers);
   if (failure) {
     submit.disabled = false;
-    submit.textContent = 'Send the files';
+    submit.textContent = t('Send the files', 'Mandar los archivos');
     explain(failure.code, failure.field);
     return;
   }
   const done = document.createElement('p');
   done.className = 'pedido-listo';
   done.tabIndex = -1;
-  done.textContent = `I have your files and the audit is running. I review the result before it goes out, and you will get it at ${answers.email}.`;
+  done.textContent = t(
+    `I have your files and the audit is running. I review the result before it goes out, and you will get it at ${answers.email}.`,
+    `Ya tengo tus archivos y la auditoría está corriendo. Reviso el resultado antes de mandarlo, y te va a llegar a ${answers.email}.`,
+  );
   form.replaceWith(done);
   done.focus();
 });

@@ -69,7 +69,7 @@ export default function Hero() {
           <Wordmark />
         </div>
         <p className="hero-bio">
-          Armo apps, bots y agentes de IA. El error es un eslabón clave: desde ahí se rearma todo.
+          Armo apps, bots y agentes de IA. Acá el error es un hallazgo.
         </p>
         <div className="acciones">
           <a className="boton" href="#latiendo">

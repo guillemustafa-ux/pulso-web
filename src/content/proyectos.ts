@@ -201,10 +201,10 @@ export const proyectos: Proyecto[] = [
     nombre: 'futures trading bot',
     descripcion:
       'Armé un bot de futuros algorítmico con apalancamiento dinámico y su propio motor de riesgo.',
-    estado: 'código',
+    estado: 'privado',
     kicker: 'terminado',
     imagen: '/img/proyectos/proj-futures.webp',
-    url: 'https://github.com/guillemustafa-ux/crypto-trading-bot',
+    footNote: 'código privado — sin link',
     detalles: ['apalancamiento dinámico', 'risk engine'],
   },
 ];

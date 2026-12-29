@@ -334,3 +334,20 @@ de 6 meses.
 Dictamen del guardian-de-marca (17/07): copy APTO para deploy con correcciones YA aplicadas
 en `proyectos.ts` (Exchange: evidencia en vez de promesa de Play; ulises deco: sin deficit
 framing). "PULSO · de Sol" apto tal cual; manifiesto, hero, footer y bitácora aptos.
+
+## v4 «nítido» — 28/12/2026 (manda sobre lo que diga v3 más arriba)
+
+Guille, 28/12/2026: la portada tiene que quedar «con la misma estética» que la auditoría y
+«todo pulso más definido, que nada quede esfumado».
+
+- **Prohibido:** sombras con desenfoque, resplandores, `blur`, `drop-shadow`, degradados,
+  máscaras, grano y apariciones por opacidad. Sí: líneas de 1px, colores sólidos y relieve sólido.
+- **Compartido en `src/styles/base.css`** por la portada y las páginas de oferta: `.barra`,
+  `.marca`, `.kicker`, `.boton`, `.link-mono`, `.lectura`. Se cambia ahí, no en cada página.
+- Filas con regla en vez de cajas. `--ceniza` es `#d1c7b8` en todo el sitio.
+- Se fueron: luz de fondo, grano, motas, brasas, fugaces, latidos perdidos, piso en perspectiva,
+  circuito de los títulos, reveal e inclinación 3D de las tarjetas.
+- Imágenes de proyectos: `.webp` de 1000×625, con lo tenue llevado a negro. Diez salen de
+  miniaturas de 313 px ampliadas: reemplazarlas si aparecen las originales.
+- Cursor de la portada: lapicera pluma fina, 24 px (pedido de Guille, 28/12). Sin rastro al mover; las chispas
+  solo saltan al tocar el logo.

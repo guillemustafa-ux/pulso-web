@@ -4,7 +4,7 @@ import SeccionHeader from './SeccionHeader';
 
 export default function Bitacora() {
   return (
-    <section id="bitacora" className="reveal">
+    <section id="bitacora">
       <SeccionHeader numero="03" nombre="bitácora" titulo="Lo que fue pasando" />
       <div className="bitacora-lista">
         {entradas.map((e) => (

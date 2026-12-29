@@ -37,7 +37,7 @@ export default function Muro() {
   };
 
   return (
-    <section id="muro" className="reveal">
+    <section id="muro">
       <SeccionHeader numero="04" nombre="muro de huellas" titulo="Los que pasaron por acá" />
       <p className="muro-intro">
         Dejá tu dibujo, tu firma, lo que quieras. Las últimas huellas quedan acá; todas

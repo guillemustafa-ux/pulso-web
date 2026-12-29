@@ -1,10 +1,8 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { Proyecto } from '../content/proyectos';
 import Lightbox from './Lightbox';
-import { useReducedMotion } from '../lib/useReducedMotion';
 
-// Anatomía v3: imagen revelada en "tinta del taller" (la original a color solo
-// en el lightbox), kicker + estado, título, badge/lockup, chips, link honesto.
+// Imagen en "tinta del taller" (a color al pasar el mouse y en el lightbox), kicker + estado, título, badge/lockup, chips, link honesto.
 const ESTADOS: Record<
   Proyecto['estado'],
   { texto: string; clase: string; dot: boolean }
@@ -17,41 +15,18 @@ const ESTADOS: Record<
 
 export default function ProyectoCard({ proyecto }: { proyecto: Proyecto }) {
   const [lightbox, setLightbox] = useState(false);
-  const cardRef = useRef<HTMLElement>(null);
-  const rm = useReducedMotion();
   const estado = ESTADOS[proyecto.estado];
 
   const clases = [
     'proyecto-card',
-    'reveal',
     proyecto.estado === 'en construcción' ? 'en-obra' : '',
     proyecto.estado === 'privado' ? 'apagada' : '',
   ]
     .filter(Boolean)
     .join(' ');
 
-  // Tilt 3D: la tarjeta se inclina siguiendo el cursor (solo puntero fino).
-  const onPointerMove = (e: React.PointerEvent) => {
-    if (rm || e.pointerType !== 'mouse') return;
-    const card = cardRef.current;
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
-    const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
-    card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-  };
-
-  const onPointerLeave = () => {
-    if (cardRef.current) cardRef.current.style.transform = '';
-  };
-
   return (
-    <article
-      ref={cardRef}
-      className={clases}
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-    >
+    <article className={clases}>
       {proyecto.imagen && (
         <button
           type="button"
@@ -59,12 +34,7 @@ export default function ProyectoCard({ proyecto }: { proyecto: Proyecto }) {
           onClick={() => setLightbox(true)}
           aria-label={`ver ${proyecto.nombre} en color`}
         >
-          <div
-            className="card-img-tinta"
-            role="img"
-            aria-label={proyecto.nombre}
-            style={{ backgroundImage: `url('${proyecto.imagen}')` }}
-          />
+          <img src={proyecto.imagen} alt="" loading="lazy" />
         </button>
       )}
 
@@ -98,7 +68,7 @@ export default function ProyectoCard({ proyecto }: { proyecto: Proyecto }) {
 
       {proyecto.url && (
         <a className="card-link" href={proyecto.url} target="_blank" rel="noopener noreferrer">
-          {proyecto.url.includes('github.com') ? 'ver el código →' : 'probar en vivo →'}
+          {proyecto.accion ?? (proyecto.url.includes('github.com') ? 'ver el código →' : 'probar en vivo →')}
         </a>
       )}
 

@@ -3,7 +3,7 @@ import SeccionHeader from './SeccionHeader';
 // Manifiesto — texto literal de pulso-marca/VOZ.md §1 (v2.1 del 17/07), cero reescritura
 export default function Manifiesto() {
   return (
-    <section id="manifiesto" className="manifiesto reveal">
+    <section id="manifiesto" className="manifiesto">
       <SeccionHeader numero="01" nombre="manifiesto" />
       <p className="manifiesto-lead">
         Pulso: un taller con la puerta abierta. Comparto mis proyectos como están en este

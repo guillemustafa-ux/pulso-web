@@ -21,7 +21,7 @@ export default function TarjetaEntrada({ entrada }: { entrada: Entrada }) {
   const [primero, ...resto] = entrada.cuerpo;
 
   return (
-    <article className="entrada reveal">
+    <article className="entrada">
       <div className="entrada-meta">
         <span className={`tipo-chip ${TIPO_CLASE[entrada.tipo]}`}>{entrada.tipo}</span>
         <span>

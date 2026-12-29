@@ -1,16 +1,16 @@
-// Nav fija del taller: anclas mono + el badge #buildinpublic con su latido.
+// La misma barra de las páginas de oferta (base.css), con las secciones a la derecha.
 export default function NavSuperior() {
   return (
-    <nav className="nav-superior" aria-label="Secciones">
+    <nav className="barra" aria-label="Secciones">
+      <a className="marca" href="/">
+        <span className="punto-latido" aria-hidden="true" />
+        pulso
+      </a>
       <div className="nav-links">
         <a href="#manifiesto">manifiesto</a>
         <a href="#latiendo">proyectos</a>
         <a href="#bitacora">bitácora</a>
         <a href="#muro">muro</a>
-      </div>
-      <div className="nav-badge">
-        <span className="nav-badge-dot" aria-hidden="true" />
-        #buildinpublic
       </div>
     </nav>
   );

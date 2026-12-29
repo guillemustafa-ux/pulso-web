@@ -50,12 +50,12 @@ img {
   display: block;
 }
 
-/* el cursor es un estilete de luz: punta ember, mango hueso (solo puntero fino) */
+/* el cursor es una lapicera pluma: la punta es el punto de clic (solo puntero fino) */
 @media (pointer: fine) {
   body {
     cursor:
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><line x1='10' y1='10' x2='24' y2='24' stroke='%23F3ECDD' stroke-width='3' stroke-linecap='round'/><line x1='3' y1='3' x2='11' y2='11' stroke='%23FF5B35' stroke-width='2.6' stroke-linecap='round'/><circle cx='3.2' cy='3.2' r='1.6' fill='%23FF5B35'/></svg>")
-        3 3,
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g transform='translate(1 1) rotate(-45)' stroke='%23191410' stroke-width='.6' stroke-linejoin='round'><path d='M-1.5 12H1.5L1.1 27Q0 28 -1.1 27Z' fill='%23FF5B35'/><path d='M0 0Q.9 4 2.5 7.4L1.5 12H-1.5L-2.5 7.4Q-.9 4 0 0Z' fill='%23F3ECDD'/><path d='M0 3.6V8' fill='none'/></g></svg>")
+        1 1,
       auto;
   }
 
@@ -84,8 +84,125 @@ section {
 
 .meta-mono {
   font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ceniza);
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  8% {
+    transform: scale(1.25);
+  }
+  16% {
+    transform: scale(1);
+  }
+}
+
+/* ===== Compartido por la portada y las páginas de oferta ===== */
+/* Barra superior: marca a la izquierda, sólida, con su regla */
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px clamp(20px, 4vw, 32px);
+  background: var(--carbon);
+  border-bottom: 1px solid var(--linea);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Bricolage Grotesque', 'Segoe UI Semibold', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--hueso);
+}
+
+.marca:hover {
+  color: var(--hueso);
+  text-decoration: none;
+}
+
+.punto-latido {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ember);
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+/* Rótulo de sección */
+.kicker {
+  font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 13px;
+  color: var(--ember);
+}
+
+/* Botón y enlace de acción */
+.boton {
+  display: inline-block;
+  padding: 13px 24px;
+  border: 1px solid var(--ember);
+  border-radius: 8px;
+  color: var(--hueso);
+  font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.boton:hover {
+  color: var(--hueso);
+  background: rgba(255, 91, 53, 0.12);
+  text-decoration: none;
+}
+
+.link-mono {
+  font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 14px;
+}
+
+/* Tabla de lectura: filas con regla y el dato final en brasa */
+.lectura {
+  margin: 0;
+  font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lectura div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.lectura div + div {
+  border-top: 1px solid var(--linea);
+}
+
+.lectura dt {
+  color: var(--ceniza);
+}
+
+.lectura dd {
+  margin: 0;
+}
+
+.lectura-final dd {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--ember);
 }
 
 /* Reduced motion: el taller se queda quieto pero entero — todo visible, nada girando.

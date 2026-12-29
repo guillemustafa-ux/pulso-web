@@ -4,11 +4,8 @@
    separate file that loads after this one, and they would win over the rules below. */
 @import '../supabase-rls/page.css';
 
-/* plain pointer here; the light stylus belongs to the home.
-   The site's secondary gray is too dull for a page that is mostly labels and numbers, so
-   it is lighter here. Set on body, not :root, so it wins whatever the stylesheet order. */
+/* plain pointer here; the pen belongs to the home */
 body {
-  --ceniza: #d1c7b8;
   cursor: auto;
 }
 
@@ -200,39 +197,6 @@ button.boton:disabled {
 .entrada-texto {
   fill: var(--ember);
   text-anchor: middle;
-}
-
-.lectura {
-  margin: 0;
-  font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.lectura div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 0;
-}
-
-.lectura div + div {
-  border-top: 1px solid var(--linea);
-}
-
-.lectura dt {
-  color: var(--ceniza);
-}
-
-.lectura dd {
-  margin: 0;
-}
-
-.lectura-final dd {
-  font-size: 24px;
-  line-height: 1;
-  color: var(--ember);
 }
 
 .medicion-regla {

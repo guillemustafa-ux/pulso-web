@@ -1,44 +1,31 @@
 import { useEffect, useRef } from 'react';
 import Wordmark from './Wordmark';
+import { proyectos } from '../content/proyectos';
+import { entradas } from '../lib/bitacora';
 import { useReducedMotion } from '../lib/useReducedMotion';
 
-// Brasas que suben desde el banco de trabajo (posición, tamaño, timing del prototipo).
-const BRASAS = [
-  { left: '18%', bottom: '12%', size: 4, color: 'var(--ember)', dur: 7, delay: 0 },
-  { left: '34%', bottom: '8%', size: 3, color: 'var(--ember-claro)', dur: 9, delay: 2 },
-  { left: '52%', bottom: '14%', size: 2.5, color: 'var(--mostaza)', dur: 11, delay: 4 },
-  { left: '68%', bottom: '10%', size: 4, color: 'var(--ember)', dur: 8, delay: 1 },
-  { left: '82%', bottom: '16%', size: 3, color: 'var(--ember-claro)', dur: 10, delay: 5.5 },
-  { left: '44%', bottom: '6%', size: 2, color: 'var(--ember)', dur: 12, delay: 7 },
-];
+const enVivo = proyectos.filter((p) => p.estado === 'live').length;
+const [, mes, dia] = entradas[0].fecha.split('-');
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const rm = useReducedMotion();
 
-  // Parallax: las capas [data-depth] siguen al cursor; la de depth 1 (el
-  // wordmark) además rota en perspectiva — el 3D CSS del taller.
+  // El wordmark rota en perspectiva siguiendo al cursor — el 3D CSS del taller.
   useEffect(() => {
     if (rm) return;
     const hero = heroRef.current;
-    if (!hero) return;
+    const wordmark = hero?.querySelector<HTMLElement>('.wordmark');
+    if (!hero || !wordmark) return;
     let raf = 0;
     const onMove = (e: PointerEvent) => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        const rect = hero.getBoundingClientRect();
-        if (rect.bottom <= 0) return;
+        if (hero.getBoundingClientRect().bottom <= 0) return;
         const dx = e.clientX / window.innerWidth - 0.5;
         const dy = e.clientY / window.innerHeight - 0.5;
-        hero.querySelectorAll<HTMLElement>('[data-depth]').forEach((el) => {
-          const d = parseFloat(el.dataset.depth ?? '0');
-          let t = `translate(${(dx * 18 * d).toFixed(1)}px, ${(dy * 10 * d).toFixed(1)}px)`;
-          if (d === 1) {
-            t = `perspective(700px) rotateY(${(dx * 9).toFixed(2)}deg) rotateX(${(-dy * 7).toFixed(2)}deg) ${t}`;
-          }
-          el.style.transform = t;
-        });
+        wordmark.style.transform = `perspective(900px) rotateY(${(dx * 9).toFixed(2)}deg) rotateX(${(-dy * 7).toFixed(2)}deg)`;
       });
     };
     window.addEventListener('pointermove', onMove);
@@ -64,52 +51,54 @@ export default function Hero() {
 
   return (
     <header className="hero" ref={heroRef}>
-      <div className="hero-brasas" aria-hidden="true">
-        {BRASAS.map((b, i) => (
-          <span
-            key={i}
-            className="brasa"
-            style={{
-              left: b.left,
-              bottom: b.bottom,
-              width: b.size,
-              height: b.size,
-              background: b.color,
-              boxShadow: `0 0 6px ${b.color}`,
-              animation: `emberrise ${b.dur}s linear ${b.delay}s infinite`,
-            }}
-          />
-        ))}
+      <div className="hero-texto">
+        <div className="kicker">[ la bitácora de guille // hecho en argentina ]</div>
+        <div
+          className="wordmark"
+          role="button"
+          tabIndex={0}
+          aria-label="volver a dibujar el latido"
+          onClick={beatAgain}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              beatAgain(e);
+            }
+          }}
+        >
+          <Wordmark />
+        </div>
+        <p className="hero-bio">
+          Creo mundos, sistemas, formas de contar — cultura y concepto que dan valor y potencian.
+          Con un equipo agéntico de IA que prueba, se equivoca, arregla y verifica. Una y otra
+          vez. Todo queda a la vista — demos, código y contratos verificados.
+        </p>
+        <div className="acciones">
+          <a className="boton" href="#latiendo">
+            mirá los proyectos ↓
+          </a>
+          <a className="link-mono" href="#bitacora">
+            leé la bitácora →
+          </a>
+        </div>
+        <div className="tagline-manual">se construye en voz alta</div>
       </div>
-      <div className="meta-mono hero-meta" data-depth="0.5">
-        <span>la bitácora de guille</span>
-        <span>#buildinpublic · hecho en argentina</span>
-      </div>
-      <div
-        className="wordmark"
-        data-depth="1"
-        role="button"
-        tabIndex={0}
-        aria-label="volver a dibujar el latido"
-        onClick={beatAgain}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            beatAgain(e);
-          }
-        }}
-      >
-        <Wordmark />
-      </div>
-      <p className="hero-bio" data-depth="0.7">
-        Creo mundos, sistemas, formas de contar — cultura y concepto que dan valor y potencian.
-        Con un equipo agéntico de IA que prueba, se equivoca, arregla y verifica. Una y otra
-        vez. Todo queda a la vista — demos, código y contratos verificados.
-      </p>
-      <div className="tagline-manual" data-depth="0.6">
-        <span className="tagline-sway">se construye en voz alta</span>
-      </div>
-      <div className="piso-red" aria-hidden="true" />
+      <dl className="lectura hero-lectura">
+        <div>
+          <dt>Proyectos</dt>
+          <dd>{proyectos.length}</dd>
+        </div>
+        <div>
+          <dt>Última entrada</dt>
+          <dd>
+            {dia}/{mes}
+          </dd>
+        </div>
+        <div className="lectura-final">
+          <dt>En vivo</dt>
+          <dd>{enVivo}</dd>
+        </div>
+      </dl>
     </header>
   );
 }

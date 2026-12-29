@@ -3,7 +3,7 @@ import MailCTA from './MailCTA';
 export default function Footer() {
   return (
     <footer className="cierre">
-      <div className="cierre-caja reveal">
+      <div className="cierre-caja">
         <p>
           El día a día sale en Instagram — pasate, comentá, preguntá, meté mano.{' '}
           <a

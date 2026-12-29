@@ -4,7 +4,7 @@ import SeccionHeader from './SeccionHeader';
 
 export default function Proyectos() {
   return (
-    <section id="latiendo" className="reveal">
+    <section id="latiendo">
       <SeccionHeader numero="02" nombre="lo que está latiendo" titulo="Proyectos" />
       <div className="proyectos-grid">
         {proyectos.map((p) => (

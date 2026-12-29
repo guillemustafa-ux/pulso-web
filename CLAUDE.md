@@ -351,3 +351,9 @@ Guille, 28/12/2026: la portada tiene que quedar «con la misma estética» que l
   miniaturas de 313 px ampliadas: reemplazarlas si aparecen las originales.
 - Cursor de la portada: lapicera pluma fina, 24 px (pedido de Guille, 28/12). Sin rastro al mover; las chispas
   solo saltan al tocar el logo.
+
+## El muro se quitó (28/12/2026)
+
+Decisión de Guille: la opción de dibujar «ya no va, así como está por lo menos». Se fueron
+`Muro`, `LienzoModal`, `pincel.tsx`, `api/huellas` y `api/borrar`. Lo de arriba sobre el muro
+es historia; para otra versión, recuperarlo del historial de git. La huella guardada sigue en Vercel Blob.

@@ -2,18 +2,17 @@ import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '../lib/useReducedMotion';
 
 // La línea de vida: rail fijo a la derecha que se llena de ember con el
-// scroll. Seis nodos = el recorrido del taller; el activo late. Reemplaza
+// scroll. Cinco nodos = el recorrido del taller; el activo late. Reemplaza
 // al guía (v3). Oculta en pantallas angostas (CSS).
 const NODOS = [
   { label: 'el latido', id: '' },
   { label: 'manifiesto', id: 'manifiesto' },
   { label: 'lo que está latiendo', id: 'latiendo' },
   { label: 'bitácora', id: 'bitacora' },
-  { label: 'muro de huellas', id: 'muro' },
   { label: 'se completa el ciclo', id: '__fin' },
 ];
 
-const IDS_SECCION = ['manifiesto', 'latiendo', 'bitacora', 'muro'];
+const IDS_SECCION = ['manifiesto', 'latiendo', 'bitacora'];
 
 export default function LineaDeVida() {
   const railRef = useRef<HTMLElement>(null);
@@ -41,7 +40,7 @@ export default function LineaDeVida() {
           const el = document.getElementById(id);
           if (el && el.offsetTop < mitad) activo = k + 1;
         });
-        if (p > 97) activo = 5;
+        if (p > 97) activo = 4;
 
         rail.querySelectorAll<HTMLElement>('.lv-nodo').forEach((btn, k) => {
           btn.classList.toggle('pasado', k <= activo);

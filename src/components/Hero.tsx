@@ -69,9 +69,7 @@ export default function Hero() {
           <Wordmark />
         </div>
         <p className="hero-bio">
-          Creo mundos, sistemas, formas de contar — cultura y concepto que dan valor y potencian.
-          Con un equipo agéntico de IA que prueba, se equivoca, arregla y verifica. Una y otra
-          vez. Todo queda a la vista — demos, código y contratos verificados.
+          Armo apps, bots y agentes de IA. El error es un eslabón clave: desde ahí se rearma todo.
         </p>
         <div className="acciones">
           <a className="boton" href="#latiendo">

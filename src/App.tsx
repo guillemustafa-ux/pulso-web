@@ -3,6 +3,7 @@ import Destacado from './components/Destacado';
 import Manifiesto from './components/Manifiesto';
 import Proyectos from './components/Proyectos';
 import Bitacora from './components/Bitacora';
+import Muro from './components/Muro';
 import Footer from './components/Footer';
 import UniversoFondo from './components/UniversoFondo';
 import NavSuperior from './components/NavSuperior';
@@ -25,6 +26,7 @@ export default function App() {
           <Bitacora />
         </main>
       </div>
+      <Muro />
       <Footer />
     </>
   );

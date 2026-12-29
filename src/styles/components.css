@@ -580,6 +580,268 @@
   background: rgba(255, 91, 53, 0.12);
 }
 
+/* ===== El muro: pared de ladrillos, sogas y postales de quienes pasan ===== */
+.muro {
+  max-width: none;
+  margin: 0;
+  padding: 88px 0 96px;
+  background: #211009 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Crect width='240' height='160' fill='%23211009'/%3E%3Crect x='2' y='2' width='76' height='36' fill='%23431c12'/%3E%3Crect x='82' y='2' width='76' height='36' fill='%234a2015'/%3E%3Crect x='162' y='2' width='76' height='36' fill='%234d2217'/%3E%3Crect x='-38' y='42' width='76' height='36' fill='%234d2217'/%3E%3Crect x='42' y='42' width='76' height='36' fill='%2353241a'/%3E%3Crect x='122' y='42' width='76' height='36' fill='%234a2015'/%3E%3Crect x='202' y='42' width='76' height='36' fill='%234d2217'/%3E%3Crect x='2' y='82' width='76' height='36' fill='%234a2015'/%3E%3Crect x='82' y='82' width='76' height='36' fill='%234d2217'/%3E%3Crect x='162' y='82' width='76' height='36' fill='%235a281b'/%3E%3Crect x='-38' y='122' width='76' height='36' fill='%23431c12'/%3E%3Crect x='42' y='122' width='76' height='36' fill='%234a2015'/%3E%3Crect x='122' y='122' width='76' height='36' fill='%2353241a'/%3E%3Crect x='202' y='122' width='76' height='36' fill='%23431c12'/%3E%3C/svg%3E");
+  border-top: 1px solid var(--linea);
+  overflow: hidden;
+}
+
+.muro-arriba {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  gap: 32px 72px;
+  align-items: center;
+}
+
+.muro-texto {
+  background: var(--carbon);
+  padding: 32px;
+}
+
+.muro-texto p {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--ceniza);
+}
+
+.postal {
+  position: relative;
+  background: var(--hueso);
+  color: var(--carbon);
+  padding: 20px 20px 16px;
+  box-shadow: 0 5px 0 #160b07;
+}
+
+.postal-sello {
+  float: right;
+  margin: 0 0 8px 14px;
+  padding: 8px 6px 5px;
+  border: 2px dashed #a13d20;
+  text-align: center;
+}
+
+.postal-sello img {
+  display: block;
+  width: 44px;
+  height: auto;
+}
+
+.postal-sello span {
+  display: block;
+  margin-top: 4px;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.postal-mensaje,
+.postal textarea,
+.postal-firma,
+.postal input {
+  font-family: 'Caveat', 'Segoe Script', 'Segoe Print', cursive;
+  font-weight: 500;
+  font-size: 25px;
+  line-height: 1.15;
+  color: var(--carbon);
+}
+
+.postal-mensaje {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.postal-firma {
+  clear: both;
+  margin: 0;
+  padding-top: 12px;
+  color: #a13d20;
+  overflow-wrap: anywhere;
+}
+
+.postal-dibujo {
+  display: block;
+  width: calc(100% - 96px);
+  mix-blend-mode: multiply;
+}
+
+.postal-rotulo {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.postal textarea {
+  display: block;
+  width: calc(100% - 82px);
+  resize: none;
+  border: 0;
+  padding: 0;
+  margin-top: 4px;
+  background: repeating-linear-gradient(transparent 0 30px, #a8987c 30px 32px);
+  line-height: 32px;
+  height: 128px;
+}
+
+.postal-pie {
+  clear: both;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  padding-top: 18px;
+}
+
+.postal-pie label {
+  flex: 1;
+  min-width: 0;
+}
+
+.postal input {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid #a8987c;
+  background: none;
+  padding: 2px 0;
+}
+
+.postal button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--carbon);
+  color: var(--hueso);
+  font: 500 16px 'IBM Plex Sans', sans-serif;
+}
+
+.postal button:hover {
+  background: #a13d20;
+}
+
+.postal button:disabled {
+  opacity: 0.6;
+}
+
+.postal :focus-visible {
+  outline: 3px solid #a13d20;
+  outline-offset: 4px;
+}
+
+.postal-nota {
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+
+.sogas {
+  margin-top: 72px;
+  display: grid;
+  gap: 56px;
+}
+
+.soga {
+  position: relative;
+}
+
+.soga > svg {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 34px;
+}
+
+.soga path {
+  fill: none;
+  stroke: #dcc79c;
+  stroke-width: 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.soga .hebra {
+  stroke: #8f6f42;
+  stroke-width: 6;
+  stroke-dasharray: 2 7;
+}
+
+.soga ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--columnas), minmax(0, 1fr));
+  align-items: start;
+}
+
+.muro-mas,
+.muro-mas:hover {
+  background: var(--carbon);
+}
+
+.muro-mas {
+  display: block;
+  width: fit-content;
+  margin: 56px auto 0;
+}
+
+/* deja libre el riel de la derecha */
+@media (min-width: 761px) {
+  .soga ul { padding: 0 72px; }
+}
+
+.soga li {
+  padding: 14px clamp(10px, 1.6vw, 24px) 0;
+  transform: translateY(var(--cae, 0));
+}
+
+.soga li .postal {
+  max-width: 340px;
+  min-height: 176px;
+  margin: 0 auto;
+  display: flow-root;
+  transform: rotate(var(--giro));
+  transform-origin: 50% -8px;
+}
+
+.broche {
+  position: absolute;
+  top: -22px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 42px;
+  background: linear-gradient(#5c4020 0 0) 50% 16px / 100% 5px no-repeat, #c99a57;
+  border-radius: 3px 3px 1px 1px;
+}
+
+.soga li.recien .postal {
+  animation: colgar 1.4s ease-out;
+}
+
+@keyframes colgar {
+  0% { transform: rotate(9deg); }
+  30% { transform: rotate(-6deg); }
+  60% { transform: rotate(3deg); }
+  100% { transform: rotate(var(--giro)); }
+}
+
+@media (max-width: 860px) {
+  .muro { padding: 56px 0 72px; }
+  .muro-arriba { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
+  .muro-texto { padding: 24px 20px; }
+}
+
+@media (max-width: 480px) {
+  .postal-pie { flex-direction: column; align-items: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soga li.recien .postal { animation: none; }
+}
+
 /* ===== Footer ===== */
 footer.cierre {
   border-top: 1px solid var(--linea);
@@ -737,6 +999,8 @@ footer.cierre {
   font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
   font-size: 13px;
   color: var(--ceniza);
+  background: var(--carbon);
+  padding: 3px 7px;
   white-space: nowrap;
   opacity: 0;
   transition: opacity 0.25s;

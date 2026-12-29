@@ -10,6 +10,7 @@ export default function NavSuperior() {
         <a href="#manifiesto">manifiesto</a>
         <a href="#latiendo">proyectos</a>
         <a href="#bitacora">bitácora</a>
+        <a href="#muro">el muro</a>
       </div>
     </nav>
   );

@@ -18,9 +18,9 @@ export type Proyecto = {
 export const proyectos: Proyecto[] = [
   {
     id: 'pulso-exchange',
-    nombre: 'pulso exchange',
+    nombre: 'pulso cripto',
     descripcion:
-      'Armé un exchange cripto de demostración, sin plata real: mercado en vivo, trading, staking on-chain y bots, todo sobre Sepolia testnet. Vos manejás tu seed, yo nunca te la pido. Los contratos están verificados en Etherscan. El paso a Google Play se está armando: el paquete ya está firmado y la ficha lista.',
+      'Armé un mercado cripto de demostración, sin plata real: precios en vivo, trading, staking on-chain y bots, todo sobre Sepolia testnet. Vos manejás tu seed, yo nunca te la pido. Los contratos están verificados en Etherscan. El paso a Google Play se está armando: el paquete ya está firmado y la ficha lista.',
     estado: 'live',
     kicker: 'terminado',
     imagen: '/img/proyectos/proj-exchange.webp',

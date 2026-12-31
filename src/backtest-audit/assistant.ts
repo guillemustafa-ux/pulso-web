@@ -18,18 +18,18 @@ const SUGGESTIONS = [
   t('How do I get a free audit?', '¿Cómo pido una auditoría gratis?'),
 ];
 // Shown as a link by withLinks(). A visitor the assistant cannot answer still has a way forward.
-const ORDER_PAGE = document.querySelector<HTMLAnchorElement>(ORDER_LINK)?.href ?? t('Upwork order page', 'ficha de Upwork');
+const ORDER_PAGE = document.querySelector<HTMLAnchorElement>(ORDER_LINK)?.href ?? 'Upwork';
 const ERRORS: Record<string, string> = {
   rate_limited: t('Too many messages in a short time. Try again in a minute.', 'Demasiados mensajes en poco tiempo. Probá de nuevo en un minuto.'),
   turn_in_progress: t('The previous message is still being answered. Try again in a few seconds.', 'El asistente todavía está contestando el mensaje anterior. Probá de nuevo en unos segundos.'),
   budget_exhausted: t(
-    `The assistant has reached its daily limit. Try again tomorrow, or ask about a paid audit from the ${ORDER_PAGE}.`,
-    `El asistente llegó a su límite de hoy. Probá mañana, o consultá por una auditoría paga en la ${ORDER_PAGE}.`,
+    `The assistant has reached its daily limit. Try again tomorrow, or ask about a paid audit on ${ORDER_PAGE}.`,
+    `El asistente llegó a su límite de hoy. Probá mañana, o consultá por una auditoría paga en ${ORDER_PAGE}.`,
   ),
 };
 const FALLBACK_ERROR = t(
-  `The assistant is not available right now. Try again in a moment, or ask about a paid audit from the ${ORDER_PAGE}.`,
-  `El asistente no está disponible ahora. Probá en un momento, o consultá por una auditoría paga en la ${ORDER_PAGE}.`,
+  `The assistant is not available right now. Try again in a moment, or ask about a paid audit on ${ORDER_PAGE}.`,
+  `El asistente no está disponible ahora. Probá en un momento, o consultá por una auditoría paga en ${ORDER_PAGE}.`,
 );
 
 type Message = { from: 'visitor' | 'assistant' | 'notice'; text: string };
@@ -116,12 +116,14 @@ function withLinks(node: HTMLElement, text: string): void {
     link.href = url;
     link.target = '_blank';
     link.rel = 'noopener';
-    if (link.matches(ORDER_LINK)) link.textContent = t('Upwork order page', 'ficha de Upwork');
+    // The assistant answers in the visitor's language, which may not be the page's: the label must not take sides.
+    if (link.matches(ORDER_LINK)) link.textContent = 'Upwork';
     if (link.hash === '#free-audit') {
+      const english = link.pathname.startsWith('/en/');
       // The form is on this page: go to it instead of opening the page again.
       link.href = link.hash;
       link.target = '';
-      link.textContent = t('free audit form', 'formulario de la auditoría gratis');
+      link.textContent = english ? 'free audit form' : 'formulario de la auditoría gratis';
       link.addEventListener('click', close);
     }
     node.append(link, part.slice(url.length));

@@ -1,6 +1,6 @@
 import SeccionHeader from './SeccionHeader';
 
-// Manifiesto — texto literal de pulso-marca/VOZ.md §1 (v2.1 del 17/07), cero reescritura
+// Manifiesto — texto literal de pulso-marca/VOZ.md §1 (v2.1 del 17/07, con el cambio a pulso cripto del 31/12), cero reescritura
 export default function Manifiesto() {
   return (
     <section id="manifiesto" className="manifiesto">
@@ -11,9 +11,9 @@ export default function Manifiesto() {
       </p>
       <div className="manifiesto-cuerpo">
         <p>
-          Acá vas a ver todo lo que ando construyendo: un exchange que todavía no es exchange, un
-          bot que manda alertas a las seis de la mañana, un sistema pensado para servirle a otra
-          persona antes que a mi propio ego. Te lo cuento como se lo contaría a un amigo.
+          Acá vas a ver todo lo que ando construyendo: un mercado cripto que todavía no mueve plata
+          real, un bot que manda alertas a las seis de la mañana, un sistema pensado para servirle
+          a otra persona antes que a mi propio ego. Te lo cuento como se lo contaría a un amigo.
         </p>
         <p>
           Trabajo con un equipo agéntico de IA completo. Lo digo sin vueltas, lo reivindico y lo

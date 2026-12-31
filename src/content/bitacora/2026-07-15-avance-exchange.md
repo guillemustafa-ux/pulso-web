@@ -1,8 +1,8 @@
 ---
 fecha: 2026-07-15
 tipo: resultado
-titulo: la web de pulso exchange está viva
-proyecto: pulso exchange
+titulo: la web de pulso cripto está viva
+proyecto: pulso cripto
 imagen: /img/captura-exchange.png
 ---
 La web ya se puede probar: entrás y tenés el sidebar completo — Mercado, Trading, Staking, Bots — corriendo con datos reales sobre Sepolia testnet, sin pedirte nunca la seed.

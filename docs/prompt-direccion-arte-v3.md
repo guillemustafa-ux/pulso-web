@@ -39,12 +39,12 @@ profundidad — sin perder la calidez ni volverme una landing cripto genérica.
 ## Los dos problemas de diseño que hay que resolver de verdad
 
 **Problema 1 — la diferenciación con la hija.**
-PULSO Exchange (un proyecto propio del canal) YA ES violeta #7c5cff / turquesa #1ECBC0,
+Pulso Cripto (un proyecto propio del canal) YA ES violeta #7c5cff / turquesa #1ECBC0,
 oscura, glassy, neón — lenguaje de producto financiero. La identidad actual del canal se
 construyó explícitamente en oposición a eso, para que la madre no se confunda con la hija.
 Si el canal se vuelve "oscuro futurista" sin más, se come esa diferenciación.
 Necesito una propuesta que sea futurista pero con una cara propia y distinta de la de
-Exchange. El turquesa #1ECBC0 queda reservado: aparece SOLO como filete de 2-3px bajo el
+Pulso Cripto. El turquesa #1ECBC0 queda reservado: aparece SOLO como filete de 2-3px bajo el
 badge "nació en pulso". Nunca como color del canal.
 
 **Problema 2 — qué pasa con Apeles.**
@@ -102,7 +102,7 @@ Elementos flotantes y de interacción:
 1. **Concepto visual madre** en una frase — el equivalente futurista de "un latido a mano,
    no un monitor de hospital". Y qué se descarta deliberadamente, y por qué.
 2. **Paleta completa** con hex y rol de cada color, incluyendo cómo convive con el ember y
-   cómo se diferencia de Exchange.
+   cómo se diferencia de Pulso Cripto.
 3. **Tipografía** (títulos / cuerpo / mono / acento manuscrito o su reemplazo), con
    justificación — no defaults sin razón.
 4. **Materialidad y fondo**: qué reemplaza a la trama de tela y al grano de papel.

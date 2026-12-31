@@ -13,7 +13,7 @@ se portó literal). Deploy previsto: Vercel. Comandos: `npm run dev`, `npm run b
 
 Base identidad del canal: papel `#F3ECDD`, tinta `#221A12`, noche `#211911`, ember `#FF5B35`
 (firma, nunca cambia), mostaza `#F2B705`, turquesa `#1ECBC0` SOLO en el filete del badge
-"nació en pulso" de Exchange. Tipos: Bricolage Grotesque (títulos), IBM Plex Sans/Mono, Caveat
+"nació en pulso" de Pulso Cripto. Tipos: Bricolage Grotesque (títulos), IBM Plex Sans/Mono, Caveat
 (anotaciones/tagline). Animación del latido del hero dibujándose (0.8s); desde v2.1 se suma
 movimiento de interacción (ver abajo).
 
@@ -35,8 +35,8 @@ Extensiones v2 pedidas por Guille (concepto "la gran tela"):
 Extensiones v2.1 (feedback de Guille del 16/07, tras su revisión visual):
 
 - **Paleta repartida en las tarjetas**: nuevo token `--ocre: #e09a4a`; aa smart wallet =
-  terminado con `tinte: 'ocre'` (`.terminado.tinte-ocre`), exchange queda neutra (el "alguno
-  neutro como el fondo"), ulises mostaza, Sol verde. Orden del array: exchange → sol → aa →
+  terminado con `tinte: 'ocre'` (`.terminado.tinte-ocre`), pulso cripto queda neutra (el "alguno
+  neutro como el fondo"), ulises mostaza, Sol verde. Orden del array: pulso cripto → sol → aa →
   ulises, para que el verde caiga cerca del medio.
 - **Hero centrado**: `.hero-zona` (min-height ~66vh, flex centrado) — el wordmark vive cerca
   del medio de la pantalla, no pegado arriba.
@@ -200,13 +200,13 @@ desktop (1280) + mobile (390). Chequear siempre: latido clavado sobre "ul", turq
 
 Guille pidió rediseño de TODO el sitio hacia una estética futurista, conservando lema, voz,
 latido y ember. El prompt de encargo quedó en `docs/prompt-direccion-arte-v3.md` (incluye
-las dos tensiones que había que resolver: no colisionar con la cara de Exchange, y qué pasa
+las dos tensiones que había que resolver: no colisionar con la cara de Pulso Cripto, y qué pasa
 con Apeles). OJO: el mockup `mockups/v3-brasa.html` que se menciona abajo NUNCA se guardó
 en el repo — la dirección de arte evolucionó en otra conversación al handoff "taller
 nocturno" (ver sección v3 TALLER NOCTURNO), que es lo que quedó PORTADO al sitio real.
 
 - **Concepto madre**: "el taller quedó a oscuras y se sigue trabajando" — **brasa, no
-  neón**. Así esquiva el choque con PULSO Exchange (violeta/turquesa, frío, glassy): el
+  neón**. Así esquiva el choque con Pulso Cripto (violeta/turquesa, frío, glassy): el
   ember no es un neón, es una brasa de luz cálida y tenue.
 - **Tokens v3**: `--carbon #191410` (fondo, negro CÁLIDO, nunca azulado), `--placa #241C13`
   (superficies), `--linea #3A3022` (bordes), `--hueso #F3ECDD` (texto — el viejo papel
@@ -306,7 +306,7 @@ de 6 meses.
 
 ## Pendientes
 
-1. Guille: pegar la URL en la bio de IG (@pulso.envozalta) — reemplaza el link a Exchange.
+1. Guille: pegar la URL en la bio de IG (@pulso.envozalta) — reemplaza el link a Pulso Cripto.
 2. FormSubmit: al llegar el primer mail, activar la cuenta y reemplazar el mail plano del
    endpoint en `MailCTA.tsx` por el alias random que dan (no dejar el Gmail expuesto).
 3. **pulso-marca/IDENTIDAD.md quedó MINTIENDO**: describe papel, tela e hilo de sisal, y el
@@ -332,7 +332,7 @@ de 6 meses.
    quedó vigente — el texto portado sigue siendo el v2.1 literal.
 
 Dictamen del guardian-de-marca (17/07): copy APTO para deploy con correcciones YA aplicadas
-en `proyectos.ts` (Exchange: evidencia en vez de promesa de Play; ulises deco: sin deficit
+en `proyectos.ts` (Pulso Cripto: evidencia en vez de promesa de Play; ulises deco: sin deficit
 framing). "PULSO · de Sol" apto tal cual; manifiesto, hero, footer y bitácora aptos.
 
 ## v4 «nítido» — 28/12/2026 (manda sobre lo que diga v3 más arriba)

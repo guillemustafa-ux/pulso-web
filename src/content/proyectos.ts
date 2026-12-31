@@ -10,7 +10,7 @@ export type Proyecto = {
   url?: string;
   accion?: string; // texto del link; si falta: "ver el código →" en GitHub, "probar en vivo →" en el resto
   footNote?: string; // nota mono al pie ("vive puertas adentro — sin link")
-  nacioEnPulso?: boolean; // true SOLO Exchange → badge "nació en pulso" + filete turquesa
+  nacioEnPulso?: boolean; // true SOLO pulso cripto → badge "nació en pulso" + filete turquesa
   esPulsoDeX?: string; // nombre de la persona → lockup "PULSO · de X" (encargo sin marca propia)
   detalles?: string[]; // chips técnicos
 };

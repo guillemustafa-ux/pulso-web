@@ -1,17 +1,22 @@
 // Anonymous counters: one view, one chat and one click to Upwork per tab at most. The Worker stores a day,
-// a source and a number. TradingView opens the signature link without a referrer, so the link carries ?tv.
+// a source and a number. TradingView opens the signature link without a referrer, so each link carries its own
+// mark: ?tv, ?x, ?li (LinkedIn), ?ig and ?pulso (the two Instagram accounts) or ?web (portfolio).
 import { SITE_ID, post, readTab, writeTab } from './api.ts';
 
 const SOURCE_KEY = 'backtest-audit:source';
+const MARKS = ['tv', 'x', 'li', 'ig', 'pulso', 'web'];
 export const ORDER_LINK = 'a[href*="upwork.com/services/product/"]';
 const sent = new Set<string>();
 
-if (readTab(SOURCE_KEY) === null) {
-  writeTab(SOURCE_KEY, new URLSearchParams(location.search).has('tv') ? 'tv' : 'other');
+function sourceFromLink(): string {
+  const params = new URLSearchParams(location.search);
+  return MARKS.find((mark) => params.has(mark)) ?? 'other';
 }
 
+if (readTab(SOURCE_KEY) === null) writeTab(SOURCE_KEY, sourceFromLink());
+
 export function visitSource(): string {
-  return readTab(SOURCE_KEY) ?? (new URLSearchParams(location.search).has('tv') ? 'tv' : 'other');
+  return readTab(SOURCE_KEY) ?? sourceFromLink();
 }
 
 export function count(event: 'view' | 'chat' | 'order'): void {

@@ -45,7 +45,7 @@ export default function MailCTA() {
           value={mail}
           onChange={(e) => setMail(e.target.value)}
         />
-        <button type="submit" disabled={estado === 'enviando'}>
+        <button type="submit" data-medir="mandar mail" disabled={estado === 'enviando'}>
           {estado === 'enviando' ? 'enviando…' : 'avisame'}
         </button>
       </div>

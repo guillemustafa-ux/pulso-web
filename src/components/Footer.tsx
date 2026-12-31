@@ -15,6 +15,9 @@ export default function Footer() {
           </a>
         </p>
         <MailCTA />
+        <p className="meta-mono">
+          Esta página cuenta visitas, de qué sitio y país llegan y los clics en links. No usa cookies ni guarda quién sos.
+        </p>
         <div className="meta-mono cierre-firma">pulso · se construye en voz alta · 2026</div>
       </div>
     </footer>

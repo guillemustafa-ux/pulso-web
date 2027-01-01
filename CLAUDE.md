@@ -368,3 +368,13 @@ sogas, broches, postales de papel y el dibujo «Del primer muro» (`PRIMERA`, fi
 - Puntero: flecha con un símbolo de matemática que cambia al moverse (`PunteroMate.tsx` y `base.css`).
   Reemplaza a la lapicera pluma en toda la portada.
 - Lo demás sigue igual: `/postcards` del Worker `agente-consultas` y el visto bueno en Telegram.
+
+## La página profesional, unificada (01/01/2027)
+
+`/en|es/backtest-audit/` suma lo bueno del portfolio viejo. `src/backtest-audit/page.css` cambia los colores solo ahí
+(negro, rojo, blanco y plateado, de la guía de marca). El fondo que se aclara con el mouse lo pidió Guille: es la excepción a «nítido».
+
+- **Sale un script:** una entrada arriba de todo en `scripts-list.ts`. Cambia la lista y la cuenta en los dos idiomas.
+- **Cambia un dato de Upwork o TradingView:** `figures.ts`, con la fecha de lectura.
+- **Reseñas:** en los dos `index.html`, sección `#reviews`. Textuales, con su traducción en castellano.
+- `#checklist`, `#losing-streak`, `#audit`, `#price` y `#free-audit` están enlazados desde perfiles y desde el asistente: no se renombran.

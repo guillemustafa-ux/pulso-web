@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chequeo y auditoría de backtests de trading | pulso</title>
+    <title>Auditoría de backtests y Pine Script | Guillermo Mustafá</title>
     <meta
       name="description"
-      content="Siete preguntas para hacerle a tu backtest, gratis. Y una auditoría de tu lista de operaciones con un veredicto claro."
+      content="Reviso backtests de trading para encontrar lo que los hace verse mejor de lo que son. Siete preguntas gratis, un simulador de costos, 19 scripts abiertos de TradingView y las primeras tres auditorías gratis."
     />
     <link rel="canonical" href="https://pulso-envozalta.vercel.app/es/backtest-audit/" />
     <link rel="alternate" hreflang="en" href="https://pulso-envozalta.vercel.app/en/backtest-audit/" />
@@ -14,14 +14,14 @@
     <link rel="alternate" hreflang="x-default" href="https://pulso-envozalta.vercel.app/en/backtest-audit/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#191410" />
+    <meta name="theme-color" content="#0F0D0B" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="pulso" />
     <meta property="og:title" content="Tu backtest se ve bárbaro. ¿Esas operaciones se pudieron ejecutar?" />
     <meta
       property="og:description"
-      content="Siete preguntas para hacerle a tu backtest, gratis. Y una auditoría de tu lista de operaciones con un veredicto claro."
+      content="Reviso backtests de trading para encontrar lo que los hace verse mejor de lo que son. Siete preguntas gratis, un simulador de costos, 19 scripts abiertos de TradingView y las primeras tres auditorías gratis."
     />
     <meta property="og:url" content="https://pulso-envozalta.vercel.app/es/backtest-audit/" />
     <meta property="og:locale" content="es_AR" />
@@ -35,31 +35,176 @@
   <body>
     <div class="fondo" aria-hidden="true">
       <div class="fondo-grilla"></div>
+      <div class="fondo-luz"></div>
     </div>
 
     <header class="barra">
       <a class="marca" href="/"><span class="punto-latido" aria-hidden="true"></span>pulso</a>
-      <nav class="idioma" aria-label="Idioma">
+      <div class="barra-lado">
+        <nav class="idioma" aria-label="Idioma">
         <a href="/en/backtest-audit/" hreflang="en" lang="en">EN</a>
         <span aria-current="page">ES</span>
       </nav>
+        <a class="boton lleno" href="#free-audit">Auditoría gratis</a>
+      </div>
     </header>
 
+    <nav class="indice" id="indice" aria-label="Secciones">
+        <a href="#top">Inicio</a>
+        <a href="#reviews">Reseñas</a>
+        <a href="#audit">La auditoría</a>
+        <a href="#price">Precio</a>
+        <a href="#checklist">Chequeos gratis</a>
+        <a href="#scripts">Scripts</a>
+        <a href="#proofs">Pruebas</a>
+        <a href="#services">Servicios</a>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="#who">Quién soy</a>
+    </nav>
+    <button class="indice-abrir" type="button" aria-expanded="false" aria-controls="indice" hidden><span aria-hidden="true">☰</span> <span>Índice</span></button>
+
     <main class="columna">
-      <section class="rls-hero" aria-labelledby="titulo">
-        <div class="kicker">[ trading // auditoría de backtests ]</div>
-        <h1 id="titulo">
+      <section class="rls-hero" id="top" aria-labelledby="titulo">
+        <div class="hero-texto">
+          <div class="kicker">[ trading // auditoría de backtests ]</div>
+          <h1 id="titulo">
           <span class="h1-contexto">Tu backtest se ve bárbaro.</span>
           <span class="h1-pregunta">¿Esas operaciones se pudieron ejecutar?</span>
         </h1>
-        <p class="rls-lead">
-          Siete preguntas para hacerle a tu lista de operaciones.
-          <strong>Gratis, sin registrarte y sin subir nada.</strong>
-        </p>
-        <div class="acciones">
-          <a class="boton" href="#checklist">Chequeá tu backtest ↓</a>
-          <a class="link-mono" href="#price">Las primeras tres auditorías son gratis →</a>
+          <p class="rls-lead">Soy Guille Mustafá. Busco lo que hace que un backtest se vea mejor de lo que es. <strong>Revisá el tuyo con siete preguntas gratis, o mandame los archivos.</strong></p>
+          <div class="acciones">
+            <a class="boton lleno" href="#free-audit">Pedí una auditoría gratis</a>
+            <a class="boton" href="#checklist">Revisalo vos ↓</a>
+          </div>
+          <p class="secundario bajo-boton">Las primeras tres auditorías de backtest son gratis. <a href="#send">Mirá qué mandar →</a></p>
+          <p class="enlaces">
+            <a href="https://www.upwork.com/freelancers/~01fa3c5136b53674c8" target="_blank" rel="noopener">Contratame en Upwork</a>
+            <a href="https://www.tradingview.com/u/GuilleMustafa/" target="_blank" rel="noopener">Scripts en TradingView</a>
+            <a href="https://github.com/guillemustafa-ux" target="_blank" rel="noopener">Código en GitHub</a>
+          </p>
         </div>
+
+        <!-- The statuses and figures come from the two sample reports in /backtest-audit/. flow.ts moves it. -->
+        <figure class="corrida" id="corrida">
+          <p class="solo-lector">Animación de una corrida real de mi herramienta sobre dos listas de muestra con datos sintéticos. Cada una pasa por doce controles y recibe un veredicto. Las dos salen no creíbles.</p>
+          <div class="corrida-botones">
+            <button type="button" data-muestra="0" aria-pressed="true">Demasiado buena</button>
+            <button type="button" data-muestra="1" aria-pressed="false">La mejor de 200</button>
+          </div>
+          <div class="corrida-paso" aria-hidden="true">
+            <span class="corrida-rotulo">1. Entra tu backtest</span>
+            <svg class="corrida-curva" viewBox="0 0 400 92" preserveAspectRatio="none"><path d="" /></svg>
+          </div>
+          <div class="corrida-paso" aria-hidden="true">
+            <span class="corrida-rotulo">2. Pasa por los controles</span>
+            <div class="corrida-celdas"></div>
+            <p class="corrida-lectura"></p>
+          </div>
+          <div class="corrida-paso corrida-final" aria-hidden="true">
+            <span class="corrida-rotulo">3. Sale el veredicto</span>
+            <p class="corrida-veredicto"></p>
+            <p class="corrida-motivo"></p>
+          </div>
+          <figcaption>
+            <span>Dos corridas reales de mi herramienta, sobre listas de muestra que armé con datos sintéticos.</span>
+            <span class="corrida-pie">
+              <a class="corrida-informe" href="/backtest-audit/sample-report-not-credible.html">Abrir este informe, en inglés →</a>
+              <button class="corrida-pausa" type="button" data-pausa="Pausa" data-sigue="Seguir" hidden>Pausa</button>
+            </span>
+          </figcaption>
+        </figure>
+
+        <!-- Filled in by figures.ts, the only file to touch when a figure changes. -->
+        <div class="cifras">
+          <ul class="credenciales" id="figures"></ul>
+          <p class="secundario">Leído en Upwork y TradingView el <span id="figures-date"></span>. <a href="https://www.upwork.com/freelancers/~01fa3c5136b53674c8" target="_blank" rel="noopener">Comprobalo en Upwork →</a></p>
+        </div>
+      </section>
+
+
+      <section class="rls-seccion partida" id="reviews" aria-labelledby="h-reviews">
+        <div class="cabeza">
+          <div class="kicker">[ reseñas de clientes ]</div>
+          <h2 id="h-reviews">Qué dicen mis clientes</h2>
+          <p>Todas están en mi perfil de Upwork, donde las podés comprobar. Van en inglés, como las escribieron, con mi traducción abajo.</p>
+          <p><a href="https://www.upwork.com/freelancers/~01fa3c5136b53674c8" target="_blank" rel="noopener">Comprobalas en Upwork →</a></p>
+        </div>
+        <div class="cuerpo">
+          <div class="resenas">
+            <figure class="resena">
+              <div class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+              <blockquote lang="en">Guillermo is the best freelancer I have ever worked with here on Upwork. He knows exactly what he’s doing in a professional, thorough, and fast manner. I recommend him without hesitation and hope to hire him again in the future.</blockquote>
+              <p class="traduccion"><span>Traducción mía:</span> «Guillermo es el mejor freelancer con el que trabajé en Upwork. Sabe exactamente lo que hace, de forma profesional, minuciosa y rápida. Lo recomiendo sin dudarlo y espero volver a contratarlo»</p>
+              <figcaption>Cristiano L. · cliente en Upwork · precio fijo · octubre de 2026</figcaption>
+            </figure>
+            <figure class="resena">
+              <div class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+              <blockquote lang="en">Guillermo is ultimate developer I saw here on Upwork - he started with my project before even getting started with proper plan and did it with minor budget as well. He's that go to guy for your any project -- will surely Re-hire him in future for further projects. Kudos!</blockquote>
+              <p class="traduccion"><span>Traducción mía:</span> «Guillermo es el mejor desarrollador que vi acá en Upwork. Arrancó con mi proyecto antes de que hubiera un plan armado, y además lo hizo con un presupuesto chico. Es a quien hay que llamar para cualquier proyecto. Seguro lo vuelvo a contratar para los próximos. ¡Felicitaciones!»</p>
+              <figcaption>Cliente en Upwork · bot de Telegram · julio de 2026</figcaption>
+            </figure>
+            <figure class="resena corta">
+              <div class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+              <figcaption>5 estrellas, sin comentario · Cliente en Upwork · comparar un paper con resultados · diciembre de 2026</figcaption>
+            </figure>
+          </div>
+          <div class="muro-pase">
+            <h3>¿Trabajamos juntos?</h3>
+            <p>Tu reseña le sirve al próximo que tenga que decidir, sea buena o mala. En Upwork la dejás cuando se cierra el contrato. Después de una auditoría gratis, te pido una para esta página.</p>
+            <p><a class="link-mono" href="/#muro">Escribí en el muro →</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rls-seccion partida" id="audit" aria-labelledby="h-audit">
+        <div class="cabeza">
+          <div class="kicker">[ la auditoría ]</div>
+          <h2 id="h-audit">Qué hace la auditoría</h2>
+          <p>
+          Corro hasta 11 de 12 controles sobre tu lista de operaciones y las velas en las que operó. Cubren las siete preguntas de más abajo y lo que es difícil de hacer a mano: si a entradas al azar les habría ido igual de
+          bien, y si el ratio de Sharpe le gana al mejor de muchos intentos sobre ruido.
+        </p>
+        </div>
+        <div class="cuerpo">
+          <h3>Cómo es</h3>
+          <ol class="preguntas etapas">
+            <li><strong>Mandás dos archivos</strong><span>La lista de operaciones y sus velas. El código de tu estrategia, no.</span></li>
+            <li><strong>Mi herramienta corre los controles</strong><span>Hasta 11 de 12, según lo que traigan los archivos.</span></li>
+            <li><strong>Yo reviso el resultado</strong><span>Y apruebo una lectura de una página, en palabras simples.</span></li>
+            <li><strong>Recibís un veredicto</strong><span>Creíble, dudoso, no creíble o datos insuficientes.</span></li>
+          </ol>
+          <h3 id="send">Qué necesito de vos</h3>
+          <ul class="lista">
+          <li>La lista de operaciones en CSV, con al menos 30 operaciones cerradas.</li>
+          <li>Las velas en CSV, del mismo símbolo, temporalidad y fechas.</li>
+          <li>La zona horaria de los dos archivos, y cuántas versiones probaste.</li>
+        </ul>
+          <p class="secundario">
+          A diciembre de 2026, el plan gratis de TradingView no exporta los datos del gráfico. Si no podés conseguir
+          las velas, escribime antes de contratar. No te pido el código de tu estrategia. Borro mis copias de tus
+          archivos cuando se cierra el pedido de Upwork. Si me mandás una muestra y no contratás, también la borro. En una
+          auditoría gratis, se borran apenas la herramienta termina de correr.
+        </p>
+          <div class="plegables">
+            <details><summary>Qué recibís</summary><ul class="entregables">
+          <li>
+            <strong>Un veredicto directo</strong>
+            <span>Creíble, dudoso, no creíble o datos insuficientes.</span>
+          </li>
+          <li>
+            <strong>Un informe en HTML</strong>
+            <span>Los números detrás de cada hallazgo, y qué controles no se pudieron correr y por qué. En inglés.</span>
+          </li>
+          <li>
+            <strong>Una lectura de una página</strong>
+            <span>En palabras simples, escrita con Claude y aprobada por mí. Por ahora, también en inglés.</span>
+          </li>
+          <li>
+            <strong>Una segunda corrida</strong>
+            <span>Del mismo backtest, si hay que corregir un archivo: una zona horaria mal puesta o velas que faltan.</span>
+          </li>
+        </ul></details>
+            <details><summary>Qué ve un control</summary>
         <!-- Same drawing as the English page: see the note there for its source. -->
         <figure class="medicion">
           <div class="medicion-plano">
@@ -112,184 +257,33 @@
             <a href="/backtest-audit/sample-report-not-credible.html">Abrí el informe completo, en inglés →</a>
           </figcaption>
         </figure>
-      </section>
-
-      <section class="rls-seccion" id="checklist" aria-labelledby="h-checklist">
-        <div class="kicker">[ 01 // chequeo gratis ]</div>
-        <h2 id="h-checklist">Siete preguntas para tu lista de operaciones</h2>
-        <p>
-          En TradingView, descargá la lista de operaciones en CSV desde el informe de la estrategia y abrila en
-          una planilla.
-        </p>
-        <ol class="preguntas">
-          <li>
-            <strong>¿La comisión está en cero?</strong>
-            <span>
-              La comisión y el deslizamiento están en la configuración del script, pestaña Propiedades. Poné lo que
-              te cobra tu bróker y correlo de nuevo.
-            </span>
-          </li>
-          <li>
-            <strong>¿La operación promedio aguanta un poco más de costo?</strong>
-            <span>
-              Dividí la ganancia neta por la cantidad de operaciones. Si una ejecución apenas peor en cada una
-              borra ese número, la ventaja es más chica de lo que sugiere la curva.
-            </span>
-          </li>
-          <li>
-            <strong>¿Cuánta ganancia sale de operaciones que abren y cierran en la misma vela?</strong>
-            <span>
-              Sumá el resultado sin ellas. Por defecto, el emulador de bróker de TradingView tiene que suponer si en
-              una vela histórica vino primero el máximo o el mínimo.
-            </span>
-          </li>
-          <li>
-            <strong>¿Cuántas entradas en largo se ejecutaron en el mínimo exacto de su vela, o en corto en el máximo exacto?</strong>
-            <span>
-              Buscá 20 entradas en el gráfico. El azar y las órdenes límite explican algunas. Si son muchas,
-              averiguá por qué antes de confiar en el resto.
-            </span>
-          </li>
-          <li>
-            <strong>¿Cuántas operaciones nunca se te pusieron en contra?</strong>
-            <span>
-              En la columna de excursión adversa, buscá operaciones en cero, o que no pasen de la comisión de
-              entrada (cerca de la mitad de la comisión total de la operación), porque los archivos de TradingView que revisé
-              la cuentan ahí. Una lista llena de esas merece la misma pregunta.
-            </span>
-          </li>
-          <li>
-            <strong>¿Cuántas versiones probaste antes de esta?</strong>
-            <span>
-              Contá los cambios de parámetros, de símbolo y de reglas. Si probás suficientes, alguna va a verse bien
-              por suerte. <a href="/backtest-audit/sample-report-best-of-200.html">Este informe de muestra</a>, en
-              inglés, es la mejor de 200 listas de operaciones al azar.
-            </span>
-          </li>
-          <li>
-            <strong>¿Hay por lo menos 30 operaciones cerradas?</strong>
-            <span>
-              Es el mínimo con el que trabaja mi auditoría. Con menos, lo normal es que conteste «insufficient data» (datos insuficientes).
-            </span>
-          </li>
-        </ol>
-        <p>
-          Una mala respuesta es un motivo para mirar más de cerca, no una prueba de que el backtest esté roto. Siete
-          buenas respuestas tampoco son un veredicto.
-        </p>
-        <button class="chat-enlace" type="button" data-open-chat hidden>
-          ¿No sabés bien qué encontraste? Preguntale al asistente, es gratis →
-        </button>
-      </section>
-
-      <section class="rls-seccion" id="losing-streak" aria-labelledby="h-streak">
-        <div class="kicker">[ 02 // calculadora gratis ]</div>
-        <h2 id="h-streak">¿Cuántas pérdidas seguidas son normales?</h2>
-        <p>
-          Depende de dos números: tu porcentaje de aciertos y cuántas operaciones hacés. Cuantas más operaciones,
-          más larga tiende a ser la peor racha, incluso con la misma estrategia.
-        </p>
-        <noscript><p>Esta calculadora necesita JavaScript.</p></noscript>
-        <form class="pedido" id="streak-form" aria-labelledby="h-streak" novalidate hidden>
-          <div class="campo">
-            <label for="s-win">Porcentaje de aciertos</label>
-            <input id="s-win" name="win" type="number" inputmode="decimal" min="1" max="99" step="any" value="40" autocomplete="off" required />
-          </div>
-          <div class="campo">
-            <label for="s-trades">Cantidad de operaciones</label>
-            <input id="s-trades" name="trades" type="number" inputmode="numeric" min="1" max="10000" step="1" value="100" autocomplete="off" required />
-          </div>
-          <div class="campo pedido-ancho">
-            <label for="s-streak">Tu racha perdedora más larga <span>(opcional)</span></label>
-            <input id="s-streak" name="streak" type="number" inputmode="numeric" min="1" step="1" autocomplete="off" />
-          </div>
-          <div class="pedido-ancho" role="status">
-            <p class="pedido-aviso" id="streak-notice"></p>
-            <dl class="lectura" id="streak-result">
-              <div class="lectura-final"><dt>Al menos la mitad de las veces, la racha perdedora más larga no pasa de</dt><dd id="streak-median"></dd></div>
-              <div><dt>Al menos 19 de cada 20 veces, no pasa de</dt><dd id="streak-limit"></dd></div>
-              <div id="streak-own"><dt id="streak-own-label"></dt><dd id="streak-chance"></dd></div>
-            </dl>
-            <p id="streak-reading"></p>
-          </div>
-        </form>
-        <p class="secundario">
-          Es matemática exacta, no una simulación, y corre en tu navegador: tus números no se mandan a ningún lado.
-          Supone que cada operación gana o pierde sin depender de las otras. Las pérdidas reales pueden venir
-          agrupadas, y ahí las rachas son más largas. La calculadora no dice nada sobre si la estrategia gana plata.
-        </p>
-        <p>
-          La respuesta vale lo que valga el porcentaje de aciertos que pongas. Si el tuyo sale de un backtest,
-          revisá primero el backtest. <a href="#price">Las primeras tres auditorías son gratis →</a>
-        </p>
-      </section>
-
-      <section class="rls-seccion" id="audit" aria-labelledby="h-audit">
-        <div class="kicker">[ 03 // la auditoría ]</div>
-        <h2 id="h-audit">Qué hace la auditoría</h2>
-        <p>
-          Corro hasta 11 de 12 controles sobre tu lista de operaciones y las velas en las que operó. Cubren las
-          preguntas de arriba y lo que es difícil de hacer a mano: si a entradas al azar les habría ido igual de
-          bien, y si el ratio de Sharpe le gana al mejor de muchos intentos sobre ruido.
-        </p>
-
-        <h3>Qué recibís</h3>
-        <ul class="entregables">
-          <li>
-            <strong>Un veredicto directo</strong>
-            <span>Creíble, dudoso, no creíble o datos insuficientes.</span>
-          </li>
-          <li>
-            <strong>Un informe en HTML</strong>
-            <span>Los números detrás de cada hallazgo, y qué controles no se pudieron correr y por qué. En inglés.</span>
-          </li>
-          <li>
-            <strong>Una lectura de una página</strong>
-            <span>En palabras simples, escrita con Claude y aprobada por mí. Por ahora, también en inglés.</span>
-          </li>
-          <li>
-            <strong>Una segunda corrida</strong>
-            <span>Del mismo backtest, si hay que corregir un archivo: una zona horaria mal puesta o velas que faltan.</span>
-          </li>
-        </ul>
-
-        <h3>Qué necesito de vos</h3>
-        <ul class="lista">
-          <li>La lista de operaciones en CSV, con al menos 30 operaciones cerradas.</li>
-          <li>Las velas en CSV, del mismo símbolo, temporalidad y fechas.</li>
-          <li>La zona horaria de los dos archivos, y cuántas versiones probaste.</li>
-        </ul>
-        <p class="secundario">
-          A diciembre de 2026, el plan gratis de TradingView no exporta los datos del gráfico. Si no podés conseguir
-          las velas, escribime antes de contratar. No te pido el código de tu estrategia. Borro mis copias de tus
-          archivos cuando se cierra el pedido de Upwork. Si me mandás una muestra y no contratás, también la borro. En una
-          auditoría gratis, se borran apenas la herramienta termina de correr.
-        </p>
-
-        <h3>Con qué la probé hasta ahora</h3>
-        <p>
+            </details>
+            <details><summary>Con qué la probé hasta ahora</summary><p>
           Seis listas reales de operaciones de una misma estrategia de TradingView, nueve informes publicados de
           MetaTrader 5, archivos de backtesting.py y freqtrade de mis propias pruebas, y velas reales de Bitcoin de
           Binance. Todavía no la corrí sobre una lista de TradingView o MetaTrader 5 junto con sus propias velas: la
           tuya puede ser la primera.
-        </p>
-
-        <h3>Qué no te puede decir</h3>
-        <ul class="lista">
+        </p></details>
+            <details><summary>Qué no te puede decir</summary><ul class="lista">
           <li>La causa de un defecto: usar datos del futuro, el repintado y una zona horaria mal puesta pueden dejar la misma huella.</li>
           <li>Si un backtest «no creíble» está roto: uno honesto y sin ventaja también puede recibir ese veredicto.</li>
           <li>Si la estrategia va a ganar plata. No es asesoramiento de inversión.</li>
-        </ul>
+        </ul></details>
+          </div>
+        </div>
       </section>
 
-      <section class="rls-seccion" id="price" aria-labelledby="h-price">
-        <div class="kicker">[ 04 // precio ]</div>
-        <h2 id="h-price">Las primeras tres auditorías son gratis</h2>
-        <p>
+      <section class="rls-seccion partida" id="price" aria-labelledby="h-price">
+        <div class="cabeza">
+          <div class="kicker">[ precio ]</div>
+          <h2 id="h-price">Las primeras tres auditorías son gratis</h2>
+          <p>
           Quiero casos reales para mostrar, así que las primeras tres no cuestan nada. Recibís el mismo veredicto,
           informe, lectura y segunda corrida que en una paga. Una auditoría gratis por persona, para un solo backtest.
         </p>
-        <ul class="lista">
+        </div>
+        <div class="cuerpo">
+          <ul class="lista">
           <li>
             Mandás los dos archivos: la lista, con al menos 30 operaciones cerradas, y sus velas. Si mi herramienta
             no puede leer un archivo, te digo por qué.
@@ -440,25 +434,291 @@
             >Contratar en Upwork <span aria-hidden="true">→</span></a>
           </div>
         </div>
+        </div>
       </section>
 
-      <section class="rls-seccion" id="who" aria-labelledby="h-who">
-        <div class="kicker">[ 05 // quién la hace ]</div>
-        <h2 id="h-who">Quién hace la auditoría</h2>
-        <p>
-          Soy Guillermo Mustafá,
-          <a href="https://www.tradingview.com/u/GuilleMustafa/" target="_blank" rel="noopener"
-            >GuilleMustafa en TradingView</a
-          >. Publico scripts de código abierto que comparan ideas de trading con el azar.
-          <a href="https://guillemustafa-ux.github.io" target="_blank" rel="noopener"
-            >Mirá los scripts y el resto de mi trabajo, en inglés →</a
-          >
+      <section class="rls-seccion partida" id="checklist" aria-labelledby="h-checklist">
+        <div class="cabeza">
+          <div class="kicker">[ gratis // siete preguntas ]</div>
+          <h2 id="h-checklist">Siete preguntas para tu lista de operaciones</h2>
+          <p>
+          En TradingView, descargá la lista de operaciones en CSV desde el informe de la estrategia y abrila en
+          una planilla.
         </p>
-        <p>
-          Trabajo con Claude Code, y los archivos de una auditoría paga pasan por ahí. En una gratis, por Claude pasan
-          solo tus respuestas y el resultado. Toda la comunicación es por escrito: por Upwork, o por mail si es
-          gratis. Sin llamadas ni videollamadas.
+          <p>Elegí una respuesta en cada una. La cuenta del final se actualiza sola, y nada sale de tu navegador.</p>
+        </div>
+        <div class="cuerpo">
+          <form id="check-form" aria-labelledby="h-checklist">
+        <ol class="preguntas con-opciones">
+          <li>
+            <strong>¿La comisión está en cero?</strong>
+            <span>
+              La comisión y el deslizamiento están en la configuración del script, pestaña Propiedades. Poné lo que
+              te cobra tu bróker y correlo de nuevo. Una orden que se ejecuta justo al precio de la señal, sin deslizamiento, es el mismo problema.
+            </span>
+            <div class="opciones" role="radiogroup" aria-label="Tu respuesta">
+              <label><input type="radio" name="q1" id="q1-flag" value="flag" /> Sí, en cero</label>
+              <label><input type="radio" name="q1" id="q1-ok" value="ok" /> No, lo que cobra mi bróker</label>
+              <label><input type="radio" name="q1" id="q1-dunno" value="dunno" /> No sé</label>
+            </div>
+          </li>
+          <li>
+            <strong>¿La operación promedio aguanta un poco más de costo?</strong>
+            <span>
+              Dividí la ganancia neta por la cantidad de operaciones. Si una ejecución apenas peor en cada una
+              borra ese número, la ventaja es más chica de lo que sugiere la curva.
+            </span>
+            <div class="opciones" role="radiogroup" aria-label="Tu respuesta">
+              <label><input type="radio" name="q2" id="q2-flag" value="flag" /> No</label>
+              <label><input type="radio" name="q2" id="q2-ok" value="ok" /> Sí</label>
+              <label><input type="radio" name="q2" id="q2-dunno" value="dunno" /> No sé</label>
+            </div>
+          </li>
+          <li>
+            <strong>¿Cuánta ganancia sale de operaciones que abren y cierran en la misma vela?</strong>
+            <span>
+              Sumá el resultado sin ellas. Por defecto, el emulador de bróker de TradingView tiene que suponer si en
+              una vela histórica vino primero el máximo o el mínimo. Lo mismo pasa con un stop y un objetivo que entran en la misma vela.
+            </span>
+            <div class="opciones" role="radiogroup" aria-label="Tu respuesta">
+              <label><input type="radio" name="q3" id="q3-flag" value="flag" /> Casi toda</label>
+              <label><input type="radio" name="q3" id="q3-ok" value="ok" /> Poca o nada</label>
+              <label><input type="radio" name="q3" id="q3-dunno" value="dunno" /> No sé</label>
+            </div>
+          </li>
+          <li>
+            <strong>¿Cuántas entradas en largo se ejecutaron en el mínimo exacto de su vela, o en corto en el máximo exacto?</strong>
+            <span>
+              Buscá 20 entradas en el gráfico. El azar y las órdenes límite explican algunas. Si son muchas,
+              averiguá por qué antes de confiar en el resto. Puede querer decir que el script repinta o que lee datos posteriores a la señal.
+            </span>
+            <div class="opciones" role="radiogroup" aria-label="Tu respuesta">
+              <label><input type="radio" name="q4" id="q4-flag" value="flag" /> Una buena parte</label>
+              <label><input type="radio" name="q4" id="q4-ok" value="ok" /> Algunas</label>
+              <label><input type="radio" name="q4" id="q4-dunno" value="dunno" /> No sé</label>
+            </div>
+          </li>
+          <li>
+            <strong>¿Cuántas operaciones nunca se te pusieron en contra?</strong>
+            <span>
+              En la columna de excursión adversa, buscá operaciones en cero, o que no pasen de la comisión de
+              entrada (cerca de la mitad de la comisión total de la operación), porque los archivos de TradingView que revisé
+              la cuentan ahí. Una lista llena de esas merece la misma pregunta.
+            </span>
+            <div class="opciones" role="radiogroup" aria-label="Tu respuesta">
+              <label><input type="radio" name="q5" id="q5-flag" value="flag" /> Muchas</label>
+              <label><input type="radio" name="q5" id="q5-ok" value="ok" /> Pocas o ninguna</label>
+              <label><input type="radio" name="q5" id="q5-dunno" value="dunno" /> No sé</label>
+            </div>
+          </li>
+          <li>
+            <strong>¿Cuántas versiones probaste antes de esta?</strong>
+            <span>
+              Contá los cambios de parámetros, de símbolo y de reglas. Si probás suficientes, alguna va a verse bien
+              por suerte. <a href="/backtest-audit/sample-report-best-of-200.html">Este informe de muestra</a>, en
+              inglés, es la mejor de 200 listas de operaciones al azar.
+            </span>
+            <div class="opciones" role="radiogroup" aria-label="Tu respuesta">
+              <label><input type="radio" name="q6" id="q6-flag" value="flag" /> Muchas, y en las mismas fechas</label>
+              <label><input type="radio" name="q6" id="q6-ok" value="ok" /> Pocas, o la probé en fechas que no había visto</label>
+              <label><input type="radio" name="q6" id="q6-dunno" value="dunno" /> No sé</label>
+            </div>
+          </li>
+          <li>
+            <strong>¿Hay por lo menos 30 operaciones cerradas?</strong>
+            <span>
+              Es el mínimo con el que trabaja mi auditoría. Con menos, lo normal es que conteste «insufficient data» (datos insuficientes).
+            </span>
+            <div class="opciones" role="radiogroup" aria-label="Tu respuesta">
+              <label><input type="radio" name="q7" id="q7-flag" value="flag" /> No</label>
+              <label><input type="radio" name="q7" id="q7-ok" value="ok" /> Sí</label>
+              <label><input type="radio" name="q7" id="q7-dunno" value="dunno" /> No sé</label>
+            </div>
+          </li>
+        </ol>
+          </form>
+          <div class="resultado" id="check-result" role="status" hidden>
+            <div class="resultado-celdas" aria-hidden="true"></div>
+            <p class="resultado-cifra"></p>
+            <p class="resultado-texto"></p>
+            <div class="acciones">
+              <a class="boton lleno" href="#free-audit">Pedí una auditoría gratis</a>
+            </div>
+          </div>
+          <p>
+          Una mala respuesta es un motivo para mirar más de cerca, no una prueba de que el backtest esté roto. Siete
+          buenas respuestas tampoco son un veredicto.
         </p>
+          <button class="chat-enlace" type="button" data-open-chat hidden>
+          ¿No sabés bien qué encontraste? Preguntale al asistente, es gratis →
+        </button>
+        </div>
+      </section>
+
+      <section class="rls-seccion partida" id="costs" aria-labelledby="h-costs">
+        <div class="cabeza">
+          <div class="kicker">[ gratis // simulador de costos ]</div>
+          <h2 id="h-costs">¿La señal aguanta los costos?</h2>
+          <p>Las mismas 40 operaciones, sin costos, con costos normales y con el doble. Tocá cada botón.</p>
+        </div>
+        <div class="cuerpo">
+          <div class="costos" id="costs-demo">
+            <div class="costos-botones" role="group" aria-label="Costos de operar">
+              <span>Costos de operar</span>
+              <button type="button" data-k="0" aria-pressed="false">0x</button>
+              <button type="button" data-k="1" aria-pressed="true">1x</button>
+              <button type="button" data-k="2" aria-pressed="false">2x</button>
+            </div>
+            <svg viewBox="0 0 640 180" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" x2="640" y1="120" y2="120" />
+              <path class="costos-otra" data-curva="0" d="" />
+              <path class="costos-otra" data-curva="1" d="" />
+              <path class="costos-otra" data-curva="2" d="" />
+              <path class="costos-curva" d="" />
+            </svg>
+            <p class="costos-lectura" role="status"><b></b><span></span></p>
+          </div>
+          <p class="secundario">Datos de ejemplo: 40 operaciones inventadas, con un costo fijo en cada una. Para probarlo con tu señal, usá <a href="https://www.tradingview.com/script/kQRPTxtz-Cost-Ladder-Does-a-Signal-Survive-0x-1x-and-2x-Costs/" target="_blank" rel="noopener">Cost Ladder, mi script abierto</a>.</p>
+          <div class="llamada">
+            <h3>¿Querés este control en tu estrategia?</h3>
+            <a class="boton lleno" href="#free-audit">Pedí una auditoría gratis</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="rls-seccion partida" id="losing-streak" aria-labelledby="h-streak">
+        <div class="cabeza">
+          <div class="kicker">[ gratis // rachas perdedoras ]</div>
+          <h2 id="h-streak">¿Cuántas pérdidas seguidas son normales?</h2>
+          <p>
+          Depende de dos números: tu porcentaje de aciertos y cuántas operaciones hacés. Cuantas más operaciones,
+          más larga tiende a ser la peor racha, incluso con la misma estrategia.
+        </p>
+        </div>
+        <div class="cuerpo">
+          <noscript><p>Esta calculadora necesita JavaScript.</p></noscript>
+        <form class="pedido" id="streak-form" aria-labelledby="h-streak" novalidate hidden>
+          <div class="campo">
+            <label for="s-win">Porcentaje de aciertos</label>
+            <input id="s-win" name="win" type="number" inputmode="decimal" min="1" max="99" step="any" value="40" autocomplete="off" required />
+          </div>
+          <div class="campo">
+            <label for="s-trades">Cantidad de operaciones</label>
+            <input id="s-trades" name="trades" type="number" inputmode="numeric" min="1" max="10000" step="1" value="100" autocomplete="off" required />
+          </div>
+          <div class="campo pedido-ancho">
+            <label for="s-streak">Tu racha perdedora más larga <span>(opcional)</span></label>
+            <input id="s-streak" name="streak" type="number" inputmode="numeric" min="1" step="1" autocomplete="off" />
+          </div>
+          <div class="pedido-ancho" role="status">
+            <p class="pedido-aviso" id="streak-notice"></p>
+            <dl class="lectura" id="streak-result">
+              <div class="lectura-final"><dt>Al menos la mitad de las veces, la racha perdedora más larga no pasa de</dt><dd id="streak-median"></dd></div>
+              <div><dt>Al menos 19 de cada 20 veces, no pasa de</dt><dd id="streak-limit"></dd></div>
+              <div id="streak-own"><dt id="streak-own-label"></dt><dd id="streak-chance"></dd></div>
+            </dl>
+            <p id="streak-reading"></p>
+          </div>
+        </form>
+          <p class="secundario">
+          Es matemática exacta, no una simulación, y corre en tu navegador: tus números no se mandan a ningún lado.
+          Supone que cada operación gana o pierde sin depender de las otras. Las pérdidas reales pueden venir
+          agrupadas, y ahí las rachas son más largas. La calculadora no dice nada sobre si la estrategia gana plata.
+        </p>
+          <p>
+          La respuesta vale lo que valga el porcentaje de aciertos que pongas. Si el tuyo sale de un backtest,
+          revisá primero el backtest. <a href="#free-audit">Las primeras tres auditorías son gratis →</a>
+        </p>
+        </div>
+      </section>
+
+      <section class="rls-seccion partida" id="scripts" aria-labelledby="h-scripts">
+        <div class="cabeza">
+          <div class="kicker">[ código abierto ]</div>
+          <h2 id="h-scripts">Mis scripts de TradingView <span class="cuenta" id="scripts-count"></span></h2>
+          <p>Cada uno compara una idea de trading con el azar, o mide algo que el gráfico puede esconder. Son todos gratis y de código abierto. Están en inglés.</p>
+          <p><a class="link-mono" href="https://www.tradingview.com/u/GuilleMustafa/" target="_blank" rel="noopener">Mirá mi perfil en TradingView →</a></p>
+        </div>
+        <div class="cuerpo">
+          <noscript><p>La lista necesita JavaScript. Todos los scripts están en mi perfil de TradingView.</p></noscript>
+          <!-- Filled in by scripts.ts from scripts-list.ts, the only file to touch when a script comes out. -->
+          <ul class="scripts" id="scripts-list"></ul>
+          <button class="boton" id="scripts-more" type="button" aria-expanded="false" aria-controls="scripts-list" hidden></button>
+        </div>
+      </section>
+
+      <section class="rls-seccion partida" id="proofs" aria-labelledby="h-proofs">
+        <div class="cabeza">
+          <div class="kicker">[ pruebas ]</div>
+          <h2 id="h-proofs">Pruebas que podés correr</h2>
+          <p>Código que afirma algo y te deja comprobarlo en tu computadora, sin ninguna cuenta. En inglés.</p>
+          <p><a class="link-mono" href="https://github.com/guillemustafa-ux" target="_blank" rel="noopener">Mirá todo mi código en GitHub →</a></p>
+        </div>
+        <div class="cuerpo">
+          <ul class="entregables">
+            <li><strong><a href="https://github.com/guillemustafa-ux/backtest-audit-proof" target="_blank" rel="noopener">Auditoría de un backtest</a></strong><span>Un backtest ingenuo encuentra una ventaja en datos que no la tienen. La auditoría lo desarma pieza por pieza.</span></li>
+            <li><strong><a href="https://github.com/guillemustafa-ux/backtest-to-production-proof" target="_blank" rel="noopener">Del backtest a las órdenes</a></strong><span>Una estrategia, del backtest ingenuo a las órdenes sin conexión, y cuánto de lo prometido aguanta en cada paso.</span></li>
+            <li><strong><a href="https://github.com/guillemustafa-ux/bidask-execution-proof" target="_blank" rel="noopener">Compra y venta</a></strong><span>Un backtest de 1 segundo, corrido de nuevo con precios reales de compra, venta y libro de órdenes, sacando una suposición por vez.</span></li>
+            <li><strong><a href="https://github.com/guillemustafa-ux/ibkr-reconnect-proof" target="_blank" rel="noopener">Se corta la conexión</a></strong><span>Órdenes que no se mandan dos veces cuando Interactive Brokers corta la conexión.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="rls-seccion partida" id="services" aria-labelledby="h-services">
+        <div class="cabeza">
+          <div class="kicker">[ otros trabajos ]</div>
+          <h2 id="h-services">Qué más armo</h2>
+          <p>El alcance queda por escrito antes de empezar, cada entrega viene con una prueba que podés correr, y el código es tuyo.</p>
+        </div>
+        <div class="cuerpo">
+          <ul class="entregables">
+            <li><strong>Pine Script v6</strong><span>Indicadores, estrategias y alertas a partir de tus reglas, con un chequeo para ver que no usen datos del futuro. <a href="https://www.upwork.com/freelancers/~01fa3c5136b53674c8" target="_blank" rel="noopener">Contratame en Upwork →</a></span></li>
+            <li><strong>De la alerta a la orden</strong><span>Alertas de TradingView que llegan a un bróker o un exchange. Hasta ahora, en cuentas demo, de papel o testnet. <a href="https://www.upwork.com/freelancers/~01fa3c5136b53674c8" target="_blank" rel="noopener">Contratame en Upwork →</a></span></li>
+            <li><strong>MetaTrader 4 y 5</strong><span>Indicadores y Expert Advisors, probados en cuentas demo. <a href="https://www.upwork.com/freelancers/~01fa3c5136b53674c8" target="_blank" rel="noopener">Contratame en Upwork →</a></span></li>
+            <li><strong>Bots para negocios</strong><span>Bots de WhatsApp y Telegram que contestan, toman turnos y le pasan la charla a una persona. <a href="https://www.upwork.com/freelancers/~01fa3c5136b53674c8" target="_blank" rel="noopener">Contratame en Upwork →</a></span></li>
+            <li><strong>Integraciones y agentes de IA</strong><span>HubSpot y Xero sin duplicados, arreglo de flujos de n8n y agentes que esperan la aprobación de una persona. <a href="https://www.upwork.com/freelancers/~01fa3c5136b53674c8" target="_blank" rel="noopener">Contratame en Upwork →</a></span></li>
+            <li><strong>Seguridad para apps en Supabase</strong><span>Una prueba para saber si un cliente puede ver los datos de otro. <a href="/es/supabase-rls/">Chequeo gratis →</a></span></li>
+            <li><strong>Contratos inteligentes</strong><span>Proyectos propios, todos en redes de prueba. En inglés. <a href="https://guillemustafa-ux.github.io/web3.html" target="_blank" rel="noopener">Miralos →</a></span></li>
+          </ul>
+          <div class="acciones">
+            <a class="boton" href="https://www.upwork.com/freelancers/~01fa3c5136b53674c8" target="_blank" rel="noopener">Contratame en Upwork <span aria-hidden="true">→</span></a>
+            <button class="chat-enlace" type="button" data-open-chat hidden>Preguntale antes al asistente, es gratis →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="rls-seccion partida" id="faq" aria-labelledby="h-faq">
+        <div class="cabeza">
+          <div class="kicker">[ preguntas frecuentes ]</div>
+          <h2 id="h-faq">Preguntas frecuentes</h2>
+        </div>
+        <div class="cuerpo">
+          <div class="plegables">
+            <details><summary>¿Tu código repinta?</summary><p>Las estrategias y alertas que escribo están hechas para no repintar, y lo podés comprobar. Si un script público incluye una versión que repinta o que usa datos del futuro, está rotulada y al lado de la honesta.</p></details>
+            <details><summary>¿Cómo calculás las ejecuciones y los costos?</summary><p>La comisión y el deslizamiento salen de los números de tu bróker, no de los valores por defecto. Cuando un stop y un objetivo entran en la misma vela, lo resuelvo con datos de una temporalidad menor y no con una suposición.</p></details>
+            <details><summary>¿De quién es el código?</summary><p>Tuyo. Te lo entrego con cada etapa.</p></details>
+            <details><summary>¿Mi estrategia está segura con vos?</summary><p>El código, las estrategias y los datos de mis clientes son privados, con o sin documento. No publico nada que salga del trabajo de un cliente sin permiso por escrito. También firmo acuerdos de confidencialidad: mandame el tuyo y lo firmo después de leerlo.</p></details>
+            <details><summary>¿Garantizás ganancias?</summary><p>No. Un backtest es una afirmación sobre el pasado. Yo te muestro cuánto de eso aguanta los costos, el tamaño de la muestra y la ejecución real, y vos decidís.</p></details>
+            <details><summary>¿Hacés llamadas?</summary><p>No. Es todo por escrito: por Upwork, o por mail si la auditoría es gratis. Si querés charlarlo, lo hacemos en un chat de texto en vivo. Suelo contestar dentro del día hábil.</p></details>
+            <details><summary>¿Tengo que contratarte por Upwork?</summary><p>Para la auditoría gratis, no: la pedís con el formulario de esta página. Los trabajos pagos van por Upwork.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="rls-seccion partida" id="who" aria-labelledby="h-who">
+        <div class="cabeza">
+          <div class="kicker">[ quién la hace ]</div>
+          <h2 id="h-who">Guillermo Mustafá</h2>
+        </div>
+        <div class="cuerpo">
+          <p>Soy desarrollador independiente en Buenos Aires. Antes del software pasé más de 15 años en ventas, así que primero pregunto por el negocio.</p>
+          <p>Trabajo con Claude Code, y los archivos de una auditoría paga pasan por ahí. En una gratis, por Claude pasan solo tus respuestas y el resultado.</p>
+          <div class="muro-pase">
+            <h3>Dejá tu huella</h3>
+            <p>Esta página es parte de Pulso, donde construyo en voz alta. Cada mensaje del muro dibuja su propia línea de pulso.</p>
+            <p><a class="link-mono" href="/#muro">Escribí en el muro →</a><span class="secundario"></span></p>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -466,11 +726,14 @@
       <p>
         <a href="/">← Volver a pulso</a><span class="secundario">, donde construyo en voz alta.</span>
       </p>
+      <p class="redes">
+        <a href="https://www.upwork.com/freelancers/~01fa3c5136b53674c8" target="_blank" rel="noopener">Upwork</a> <a href="https://www.tradingview.com/u/GuilleMustafa/" target="_blank" rel="noopener">TradingView</a> <a href="https://github.com/guillemustafa-ux" target="_blank" rel="noopener">GitHub</a> <a href="https://x.com/guillemustafaux" target="_blank" rel="noopener">X</a> <a href="https://www.instagram.com/guillemusta.trading" target="_blank" rel="noopener">Instagram</a>
+      </p>
       <p class="secundario">
         Esta página cuenta visitas, chats, pedidos de auditoría gratis y clics en links, y de qué sitio y país llegan las
         visitas. El conteo no usa cookies ni guarda quién sos.
       </p>
-      <div class="firma">pulso · 2026</div>
+      <div class="firma">Guillermo Mustafá · pulso · 2027</div>
     </footer>
   </body>
 </html>

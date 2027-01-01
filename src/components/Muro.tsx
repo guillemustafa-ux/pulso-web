@@ -1,73 +1,158 @@
-import { useEffect, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from 'react';
 import SeccionHeader from './SeccionHeader';
+import { trazar } from '../lib/pulso';
+import { useReducedMotion } from '../lib/useReducedMotion';
 
-// El muro: la pared donde cada visitante deja su huella: una carta colgada
-// de una soga (en el código, «postal»; en lo que se lee, «huella»). Es el espacio de
-// ellos, separado de la voz del canal. La postal nueva la ve al instante quien la
+// El muro: la pared donde cada visitante deja su huella. Cada mensaje dibuja su propia
+// línea (lib/pulso.ts): la última va en grande y las anteriores, en placas. Es el espacio
+// de ellos, separado de la voz del canal. La huella nueva la ve al instante quien la
 // escribió; el resto, cuando Guille le da el visto bueno en Telegram (Worker
-// `agente-consultas`, `/postcards`). Cada soga cruza la pared de lado a lado;
-// cuando se llena, la siguiente sale más abajo.
-type Postal = { id: number; name: string; createdAt: string; message?: string; imagen?: string };
+// `agente-consultas`, `/postcards`; en el código sigue llamándose «postal»).
+type Postal = { id: number; name: string; createdAt: string; message: string };
 
 const API: string = import.meta.env.VITE_ASSISTANT_API ?? 'https://agente-consultas.guille-mustafa.workers.dev';
 
-// El único dibujo que quedó en el muro anterior, de julio de 2026.
-const PRIMERA: Postal = {
-  id: 0,
-  name: 'Del primer muro',
-  createdAt: '2026-07-17T17:56:27Z',
-  imagen: 'https://niv63j6jrrse76x5.public.blob.vercel-storage.com/huellas/2026-07-17/huella-NcOdfoTfd6YBxgzuc6bZUKYeJIdEki.png',
-};
-
 const ERRORES: Record<string, string> = {
-  no_links: 'La pared no acepta enlaces. Sacalo y colgala de nuevo.',
-  rate_limited: 'Esperá un minuto y volvé a colgarla.',
+  no_links: 'La pared no acepta enlaces. Sacalo y probá de nuevo.',
+  rate_limited: 'Esperá un minuto y probá de nuevo.',
   wall_full_today: 'Hoy ya no entran más huellas. Mañana hay lugar.',
 };
-const NO_SALIO = 'No se pudo colgar. Tu texto sigue acá: probá de nuevo.';
+const NO_SALIO = 'No se pudo dejar la huella. Tu texto sigue acá: probá de nuevo.';
 
 const LETRAS = 180;
-const COMBA = 26; // cuánto cae la soga en el centro, en px
-const ANCHOS: [string, number][] = [
-  ['(min-width: 1180px)', 4],
-  ['(min-width: 860px)', 3],
-  ['(min-width: 600px)', 2],
-];
+const TANDA = 6; // huellas anteriores que se muestran por vez
+const RITMO = 70; // ms por letra cuando la línea se lee sola
 
-const porSoga = () => ANCHOS.find(([q]) => window.matchMedia(q).matches)?.[1] ?? 1;
 const fecha = (iso: string) =>
   new Date(iso).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: '2-digit' });
 
-function Sello({ dia }: { dia: string }) {
+function Linea({ texto, minimo, className }: { texto: string; minimo: number; className: string }) {
+  const { d, ancho } = trazar(texto, 3, minimo);
   return (
-    <span className="postal-sello">
-      <img src="/eslabon-oscuro.svg" alt="" width={44} height={30} />
-      <span>{dia}</span>
-    </span>
+    <svg className={className} viewBox={`0 0 ${ancho} 100`} preserveAspectRatio="none" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+// La última huella, en grande. Un punto recorre la línea y marca en el mensaje la letra
+// que está leyendo; con el mouse o el dedo se recorre a mano.
+function Ultima({ postal }: { postal: Postal }) {
+  const { d, ancho, pos } = trazar(postal.message, 5);
+  const caja = useRef<HTMLElement>(null);
+  const punto = useRef<HTMLSpanElement>(null);
+  const letras = useRef<HTMLSpanElement>(null);
+  const cuadro = useRef(0);
+  const marcada = useRef<Element | null>(null);
+  const rm = useReducedMotion();
+
+  const soltar = () => {
+    cancelAnimationFrame(cuadro.current);
+    marcada.current?.classList.remove('leida');
+    marcada.current = null;
+    if (punto.current) punto.current.hidden = true;
+  };
+
+  const marcar = (k: number) => {
+    const p = pos[Math.max(0, Math.min(pos.length - 1, k))];
+    if (!p || !punto.current) return;
+    punto.current.hidden = false;
+    punto.current.style.left = `${(p.x / ancho) * 100}%`;
+    punto.current.style.top = `${p.y}%`;
+    const letra = letras.current?.children[p.letra] ?? null;
+    if (letra === marcada.current) return;
+    marcada.current?.classList.remove('leida');
+    letra?.classList.add('leida');
+    marcada.current = letra;
+  };
+
+  const leer = () => {
+    soltar();
+    let inicio = 0;
+    const paso = (t: number) => {
+      inicio ||= t;
+      const k = Math.floor((t - inicio) / RITMO);
+      if (k >= pos.length) return soltar();
+      marcar(k);
+      cuadro.current = requestAnimationFrame(paso);
+    };
+    cuadro.current = requestAnimationFrame(paso);
+  };
+
+  const aMano = (e: PointerEvent<HTMLDivElement>) => {
+    cancelAnimationFrame(cuadro.current);
+    const r = e.currentTarget.getBoundingClientRect();
+    marcar(Math.round(((e.clientX - r.left) / r.width) * ancho - 5.5));
+  };
+
+  // Se lee sola una vez, cuando aparece en pantalla.
+  useEffect(() => {
+    if (rm || !caja.current) return;
+    const ojo = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        ojo.disconnect();
+        leer();
+      },
+      { threshold: 0.4 },
+    );
+    ojo.observe(caja.current);
+    return () => {
+      ojo.disconnect();
+      cancelAnimationFrame(cuadro.current);
+    };
+    // El padre remonta el componente (key) cuando cambia la huella.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [rm]);
+
+  return (
+    <article className="muro-ultima" ref={caja} aria-label="La última huella">
+      <div className="muro-onda" onPointerMove={aMano} onPointerLeave={soltar} aria-hidden="true">
+        <svg viewBox={`0 0 ${ancho} 100`} preserveAspectRatio="none">
+          <path d={d} />
+        </svg>
+        <span className="muro-punto" ref={punto} hidden />
+      </div>
+      <div className="muro-ultima-texto">
+        <p className="muro-mensaje">
+          <span className="muro-sr">{postal.message}</span>
+          <span ref={letras} aria-hidden="true">
+            {[...postal.message].map((c, i) => (
+              <i key={i}>{c}</i>
+            ))}
+          </span>
+        </p>
+        <div>
+          <p className="muro-autor">{postal.name}</p>
+          <p className="muro-dia">{fecha(postal.createdAt)}</p>
+          <button type="button" onClick={leer}>
+            Volver a leerla
+          </button>
+        </div>
+        <p className="muro-regla">
+          Las vocales suben, las consonantes bajan y cada espacio vuelve a cero. Otro mensaje, otra línea.
+        </p>
+      </div>
+    </article>
   );
 }
 
 export default function Muro() {
-  const [postales, setPostales] = useState<Postal[]>([PRIMERA]);
-  const [columnas, setColumnas] = useState(porSoga);
+  const [postales, setPostales] = useState<Postal[]>([]);
   const [mensaje, setMensaje] = useState('');
   const [nombre, setNombre] = useState('');
-  const [estado, setEstado] = useState<'lista' | 'enviando' | 'colgada'>('lista');
+  const [estado, setEstado] = useState<'lista' | 'enviando' | 'dejada'>('lista');
   const [error, setError] = useState('');
-  const [nueva, setNueva] = useState(-1);
-  const [aLaVista, setALaVista] = useState(3); // sogas
+  const [aLaVista, setALaVista] = useState(TANDA);
 
   useEffect(() => {
     fetch(`${API}/postcards`)
       .then((r) => r.json())
-      .then((d) => setPostales([...(d.postcards ?? []), PRIMERA]))
+      .then((d) => setPostales(d.postcards ?? []))
       .catch(() => {});
-    const medir = () => setColumnas(porSoga());
-    window.addEventListener('resize', medir);
-    return () => window.removeEventListener('resize', medir);
   }, []);
 
-  const colgar = async (e: FormEvent) => {
+  const dejar = async (e: FormEvent) => {
     e.preventDefault();
     if (estado === 'enviando') return;
     setEstado('enviando');
@@ -85,17 +170,16 @@ export default function Muro() {
         return;
       }
       setPostales((p) => [d.postcard, ...p]);
-      setNueva(d.postcard.id);
       setMensaje('');
-      setEstado('colgada');
+      setEstado('dejada');
     } catch {
       setError(NO_SALIO);
       setEstado('lista');
     }
   };
 
-  const sogas: Postal[][] = [];
-  for (let i = 0; i < postales.length; i += columnas) sogas.push(postales.slice(i, i + columnas));
+  const [ultima, ...anteriores] = postales;
+  const quedan = LETRAS - mensaje.length;
 
   return (
     <section id="muro" className="muro">
@@ -103,87 +187,71 @@ export default function Muro() {
         <div className="muro-texto">
           <SeccionHeader numero="04" nombre="el muro" titulo="Esta pared es tuya" />
           <p>
-            Dejá tu huella: qué te trajo, qué opinás, en qué la pifiaste y qué aprendiste. Queda colgada acá, con tu
-            nombre.
+            Dejá tu huella: qué te trajo, qué opinás, en qué la pifiaste y qué aprendiste. Lo que escribís dibuja tu
+            propio pulso y queda acá, con tu nombre.
           </p>
         </div>
-        <form className="postal postal-blanca" onSubmit={colgar}>
-          <Sello dia="hoy" />
-          <label className="postal-rotulo" htmlFor="postal-mensaje">
-            Tu mensaje
-          </label>
-          <textarea
-            id="postal-mensaje"
-            rows={4}
-            maxLength={LETRAS}
-            required
-            value={mensaje}
-            onChange={(e) => {
-              setMensaje(e.target.value);
-              setEstado('lista');
-            }}
-          />
-          <div className="postal-pie">
-            <label>
-              <span className="postal-rotulo">Tu nombre</span>
-              <input
-                type="text"
-                maxLength={30}
-                required
-                autoComplete="given-name"
-                value={nombre}
-                onChange={(e) => setNombre(e.target.value)}
-              />
-            </label>
-            <button type="submit" disabled={estado === 'enviando'}>
-              {estado === 'enviando' ? 'Colgando…' : 'Dejar mi huella'}
-            </button>
+        <form className="huella-form" onSubmit={dejar}>
+          <Linea className="huella-viva" texto={mensaje} minimo={72} />
+          <div className="huella-campos">
+            <label htmlFor="huella-mensaje">Tu mensaje</label>
+            <textarea
+              id="huella-mensaje"
+              rows={3}
+              maxLength={LETRAS}
+              required
+              value={mensaje}
+              onChange={(e) => {
+                setMensaje(e.target.value);
+                setError('');
+                if (estado === 'dejada') setEstado('lista');
+              }}
+            />
+            <div className="huella-pie">
+              <div>
+                <label htmlFor="huella-nombre">Tu nombre</label>
+                <input
+                  id="huella-nombre"
+                  type="text"
+                  maxLength={30}
+                  required
+                  autoComplete="given-name"
+                  value={nombre}
+                  onChange={(e) => setNombre(e.target.value)}
+                />
+              </div>
+              <button type="submit" disabled={estado === 'enviando'}>
+                {estado === 'enviando' ? 'Enviando…' : 'Dejar mi huella'}
+              </button>
+            </div>
+            <p className="huella-nota" role="status">
+              {error ||
+                (estado === 'dejada'
+                  ? 'Ya está en tu pared. Los demás la ven cuando yo le dé el visto bueno.'
+                  : `La lee cualquiera que pase. ${quedan === 1 ? 'Queda 1 letra' : `Quedan ${quedan} letras`}.`)}
+            </p>
           </div>
-          <p className="postal-nota" role="status">
-            {error ||
-              (estado === 'colgada'
-                ? 'Ya está en tu soga. Los demás la ven cuando yo le dé el visto bueno.'
-                : `La lee cualquiera que pase. Quedan ${LETRAS - mensaje.length} letras.`)}
-          </p>
         </form>
       </div>
 
-      <div className="sogas">
-        {sogas.slice(0, aLaVista).map((fila, f) => (
-          <div className="soga" key={f}>
-            <svg viewBox={`0 0 100 ${COMBA + 8}`} preserveAspectRatio="none" aria-hidden="true">
-              <path d={`M0 4Q50 ${4 + COMBA * 2} 100 4`} />
-              <path className="hebra" d={`M0 4Q50 ${4 + COMBA * 2} 100 4`} />
-            </svg>
-            <ul style={{ '--columnas': columnas } as CSSProperties}>
-              {fila.map((p, i) => {
-                const t = (i + 0.5) / columnas;
-                const giro = [-1.6, 1.1, -0.7, 1.8, -1.2][(f * columnas + i) % 5];
-                return (
-                  <li
-                    key={p.id}
-                    className={p.id === nueva ? 'recien' : undefined}
-                    style={{ '--cae': `${4 * t * (1 - t) * COMBA}px`, '--giro': `${giro}deg` } as CSSProperties}
-                  >
-                    <article className="postal">
-                      <span className="broche" aria-hidden="true" />
-                      <Sello dia={fecha(p.createdAt)} />
-                      {p.imagen ? (
-                        <img className="postal-dibujo" src={p.imagen} alt="Dibujo de un visitante" loading="lazy" />
-                      ) : (
-                        <p className="postal-mensaje">{p.message}</p>
-                      )}
-                      <p className="postal-firma">{p.name}</p>
-                    </article>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-      </div>
-      {sogas.length > aLaVista && (
-        <button type="button" className="boton muro-mas" onClick={() => setALaVista(aLaVista + 3)}>
+      {ultima && <Ultima key={ultima.id} postal={ultima} />}
+
+      {anteriores.length > 0 && (
+        <ul className="huellas">
+          {anteriores.slice(0, aLaVista).map((p) => (
+            <li key={p.id}>
+              <Linea className="huella-linea" texto={p.message} minimo={60} />
+              <p>{p.message}</p>
+              <p className="huella-quien">
+                <span>{p.name}</span>
+                <span>{fecha(p.createdAt)}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {anteriores.length > aLaVista && (
+        <button type="button" className="boton muro-mas" onClick={() => setALaVista(aLaVista + TANDA)}>
           Ver más huellas
         </button>
       )}

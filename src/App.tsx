@@ -9,6 +9,7 @@ import UniversoFondo from './components/UniversoFondo';
 import NavSuperior from './components/NavSuperior';
 import LineaDeVida from './components/LineaDeVida';
 import ChispasCursor from './components/ChispasCursor';
+import PunteroMate from './components/PunteroMate';
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
       <NavSuperior />
       <LineaDeVida />
       <ChispasCursor />
+      <PunteroMate />
       <div className="wrap">
         <Hero />
         <main>

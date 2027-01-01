@@ -357,3 +357,14 @@ Guille, 28/12/2026: la portada tiene que quedar «con la misma estética» que l
 Decisión de Guille: la opción de dibujar «ya no va, así como está por lo menos». Se fueron
 `Muro`, `LienzoModal`, `pincel.tsx`, `api/huellas` y `api/borrar`. Lo de arriba sobre el muro
 es historia; para otra versión, recuperarlo del historial de git. La huella guardada sigue en Vercel Blob.
+
+## El muro, tercera versión (01/01/2027)
+
+Guille: «La onda hippie no va acá», «Es más futurista» y sin la pluma del mouse. Se fueron ladrillos,
+sogas, broches, postales de papel y el dibujo «Del primer muro» (`PRIMERA`, fijo en `Muro.tsx`).
+
+- Cada mensaje dibuja su línea (`src/lib/pulso.ts`): vocales suben, consonantes bajan, espacio a cero.
+  La última va en grande sobre una banda de brasa (excepción acordada a «ember, jamás área»).
+- Puntero: flecha con un símbolo de matemática que cambia al moverse (`PunteroMate.tsx` y `base.css`).
+  Reemplaza a la lapicera pluma en toda la portada.
+- Lo demás sigue igual: `/postcards` del Worker `agente-consultas` y el visto bueno en Telegram.
